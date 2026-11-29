@@ -1,3 +1,19 @@
+---
+id: effects-motion
+title: "Text Effect · TextMotion"
+summary: "레이어 이동, Canvas 다시 그리기, 가변 폰트의 호출 횟수와 첫 줄 폭을 비교합니다."
+category: effects
+language: ko
+last_verified: null
+verification:
+  source: true
+  build: true
+  emulator: true
+  samsung_device: false
+keywords: ["Shadow", "Gradient", "Stroke", "Marquee", "TextMotion", "FrameMetrics", "Perfetto"]
+related: ["effects-selection-toolbar", "measurement"]
+---
+
 # Text Effect · TextMotion
 
 **Effects** 탭은 위쪽에서 두 렌더러의 결과를 보여주고, 별도 설정 영역에서 효과와 파라미터를 바꿉니다. Motion을 선택하면 Compose의 `TextMotion.Static` / `Animated`를 바꿀 수 있습니다. View 쪽에서는 같은 실험 조건으로 subpixel·linear text·hinting 플래그를 조절합니다.

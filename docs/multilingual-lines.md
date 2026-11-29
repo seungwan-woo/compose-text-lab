@@ -1,3 +1,19 @@
+---
+id: multilingual-lines
+title: "ICU · BiDi · 다국어 줄바꿈"
+summary: "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다."
+category: line-breaking
+language: ko
+last_verified: null
+verification:
+  source: true
+  build: true
+  emulator: true
+  samsung_device: false
+keywords: ["ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode"]
+related: ["measurement", "text-input"]
+---
+
 # ICU · BiDi · 다국어 줄바꿈
 
 **Lines** 탭은 한국어·영어 혼합, 일본어 괄호·문장부호, 아랍어·라틴 문자·숫자, 독일어 복합어, Emoji ZWJ를 제공합니다. **Sample locale**은 샘플에 맞는 언어를 적용합니다. **System locale** 또는 언어 태그를 선택해 같은 문장을 다른 언어 정책으로 비교할 수 있습니다.

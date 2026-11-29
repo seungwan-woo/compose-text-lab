@@ -1,10 +1,26 @@
+---
+id: selection-toolbar
+title: "텍스트 선택과 플로팅 툴바"
+summary: "선택 메뉴, 편집 상태와 플랫폼 ActionMode가 관찰되는 경로를 비교합니다."
+category: selection
+language: ko
+last_verified: "2026-11-23"
+verification:
+  source: true
+  build: true
+  emulator: true
+  samsung_device: false
+keywords: ["SelectionContainer", "ActionMode", "Remote Selection Toolbar", "ContextMenu", "Clipboard"]
+related: ["text-input", "oem-compatibility"]
+---
+
 # Text Selection & Floating Toolbar
 
 ANDROID TEXT ENGINEERING · 04 · 2026.11.23
 
 **Compose Text Context Menu vs View ActionMode**
 
-Compose와 View는 기본 선택 메뉴를 제공하지만, 선택 상태를 관리하고 메뉴를 구성하는 API가 다릅니다. 이 앱은 Android 17 · API 37.2에서 화면과 공개 API로 관찰한 결과를 비교합니다. [선택 메뉴 캡처](https://seungwan-woo.github.io/compose-text-lab/#captures)
+Compose와 View는 기본 선택 메뉴를 제공하지만, 선택 상태를 관리하고 메뉴를 구성하는 API가 다릅니다. 이 앱은 Android 17 · API 37.2에서 화면과 공개 API로 관찰한 결과를 비교합니다. [선택 메뉴 캡처](https://seungwan-woo.github.io/compose-text-lab/lab/#captures)
 
 ## API 대응과 구현 범위
 

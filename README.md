@@ -1,5 +1,7 @@
 # Compose Text Lab
 
+**Android Text Engineering** 기술 포털에서 한국어 기술 문서, API 검색, OEM 호환성, 실험 캡처와 디버그 APK를 함께 볼 수 있습니다. [기술 포털](https://seungwan-woo.github.io/compose-text-lab/) · [문서 인덱스](docs/index.json)
+
 Android 실험 앱: 같은 문자열과 설정으로 **Jetpack Compose Text ↔ Android TextView**를 관찰합니다. 입력과 선택 메뉴는 BasicTextField ↔ EditText, SelectionContainer ↔ selectable TextView로 비교합니다.
 
 이 저장소는 이전 ChatGPT 대화에 기록된 v0.2 기능 범위를 재구현한 것입니다. 당시 sandbox ZIP의 원본 파일은 이 작업 환경에서 복구하지 못했습니다. 특정 두 엔진이 픽셀 단위로 같거나 OEM에서 같은 경로를 사용한다고 가정하지 않습니다.
@@ -69,7 +71,17 @@ Rich text 탭과 자동 검증의 범위는 [AnnotatedString vs Spannable](docs/
 
 ## 검증 범위
 
-CI는 JVM 단위 테스트, Android Lint, debug APK 및 Android 테스트 APK 빌드와 **API 37.2 에뮬레이터 테스트**(Google APIs x86_64, 16 KB 이미지)를 실행합니다. `compileSdk`와 `targetSdk`는 36이며, 보고서에는 부팅한 에뮬레이터에서 읽은 API 버전을 표시합니다. PR에서는 `android-results-page`와 `rich-text-comparison` 아티팩트를 내려받아 결과를 볼 수 있습니다. `main`에서 성공한 결과는 [GitHub Pages](https://seungwan-woo.github.io/compose-text-lab/)에 게시합니다. 저장소의 Settings → Pages → Source는 **GitHub Actions**로 설정해야 합니다. 에뮬레이터 성공은 Samsung One UI 단말의 toolbar, FlipFont, IME 또는 시스템 서비스 동작을 보증하지 않습니다.
+Android CI는 JVM 단위 테스트, Android Lint, debug APK와 테스트 APK 빌드 및 **API 37.2 에뮬레이터 테스트**를 실행합니다. `compileSdk`와 `targetSdk`는 36입니다. Android 변경 PR에서는 `android-results-page`와 `rich-text-comparison` 아티팩트에서 결과를 확인할 수 있습니다.
+
+문서 변경 PR에서는 포털을 빌드하고 `knowledge-portal-preview`를 제공합니다. `main`에서는 가장 최근에 성공한 Android 검증 결과와 현재 문서를 합쳐 [GitHub Pages](https://seungwan-woo.github.io/compose-text-lab/)에 배포합니다. Settings → Pages → Source는 **GitHub Actions**를 사용합니다. Samsung One UI 실기기 검증 여부는 문서의 검증 표시를 확인하세요.
+
+문서를 수정할 때는 [AGENTS.md](AGENTS.md)와 [문서 인덱스](docs/index.json)를 먼저 확인하세요. 로컬에서 인덱스와 사이트를 갱신할 수 있습니다.
+
+```bash
+python -m pip install -r .github/pages/requirements.txt
+python .github/pages/portal.py --output build/knowledge-portal --write-index
+python -m http.server --directory build/knowledge-portal
+```
 
 선택 메뉴는 터치 길게 누르기와 마우스 우클릭을 별도로 검증합니다. Overflow는 한 줄에 들어가는 텍스트, 끝 말줄임, 말줄임 없는 잘라내기를 검증합니다. Marquee는 두 프레임을 비교해 양쪽 텍스트가 실제로 움직이는지 검사합니다. 두 엔진 모두 지원하지만 시작 조건과 속도 설정은 다릅니다. [Compose 전용 텍스트 API와 View 대안](docs/effects-selection-toolbar.md#compose-텍스트-api와-view-대안)을 참고하세요.
 
