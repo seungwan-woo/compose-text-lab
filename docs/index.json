@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "briefings",
+      "title": "기술 문서와 실험 발행 이력",
+      "summary": "저장소에서 확인할 수 있는 기술 문서와 실험 변경을 발행 순서로 찾아봅니다.",
+      "category": "briefings",
+      "language": "ko",
+      "created": "2026-11-29",
+      "last_verified": "2026-11-29",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "변경 이력",
+        "Android Text Engineering",
+        "GitHub Actions",
+        "APK",
+        "GitHub Pages"
+      ],
+      "related": [
+        "measurement",
+        "text-input",
+        "oem-compatibility",
+        "rich-text",
+        "selection-toolbar",
+        "multilingual-lines",
+        "effects-motion",
+        "validation"
+      ],
+      "source": "docs/briefings.md",
+      "url": "guide/briefings.html"
+    },
+    {
+      "id": "effects-motion",
+      "title": "Text Effect · TextMotion",
+      "summary": "레이어 이동, Canvas 다시 그리기, 가변 폰트의 호출 횟수와 첫 줄 폭을 비교합니다.",
+      "category": "effects",
+      "language": "ko",
+      "last_verified": null,
+      "verification": {
+        "source": true,
+        "build": true,
+        "emulator": true,
+        "samsung_device": false
+      },
+      "keywords": [
+        "Shadow",
+        "Gradient",
+        "Stroke",
+        "Marquee",
+        "TextMotion",
+        "FrameMetrics",
+        "Perfetto"
+      ],
+      "related": [
+        "effects-selection-toolbar",
+        "measurement"
+      ],
+      "source": "docs/effects-motion.md",
+      "url": "guide/effects-motion.html"
+    },
+    {
+      "id": "effects-selection-toolbar",
+      "title": "텍스트 효과와 선택 메뉴 검증 가이드",
+      "summary": "텍스트 효과와 OEM 선택 메뉴를 검증할 때 바꿀 설정과 관찰할 경로를 정리합니다.",
+      "category": "debugging",
+      "language": "ko",
+      "last_verified": null,
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "FlipFont",
+        "fontScale",
+        "ActionMode",
+        "TalkBack",
+        "One UI"
+      ],
+      "related": [
+        "effects-motion",
+        "selection-toolbar",
+        "oem-compatibility"
+      ],
+      "source": "docs/effects-selection-toolbar.md",
+      "url": "guide/effects-selection-toolbar.html"
+    },
+    {
+      "id": "measurement",
+      "title": "텍스트 측정과 기준선",
+      "summary": "위젯과 텍스트 레이아웃의 좌표를 구분하고 같은 조건에서 기준선을 비교합니다.",
+      "category": "measurement",
+      "language": "ko",
+      "created": "2026-11-29",
+      "last_verified": "2026-11-29",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "TextLayoutResult",
+        "StaticLayout",
+        "BoringLayout",
+        "FontMetrics",
+        "Baseline",
+        "FontScale",
+        "Density",
+        "TextMeasurer",
+        "PrecomputedText"
+      ],
+      "related": [
+        "multilingual-lines",
+        "rich-text",
+        "effects-motion",
+        "oem-compatibility",
+        "validation"
+      ],
+      "source": "docs/measurement.md",
+      "url": "guide/measurement.html"
+    },
+    {
+      "id": "multilingual-lines",
+      "title": "ICU · BiDi · 다국어 줄바꿈",
+      "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
+      "category": "line-breaking",
+      "language": "ko",
+      "last_verified": null,
+      "verification": {
+        "source": true,
+        "build": true,
+        "emulator": true,
+        "samsung_device": false
+      },
+      "keywords": [
+        "ICU",
+        "BiDi",
+        "LineBreak",
+        "Hyphenation",
+        "BreakIterator",
+        "Unicode"
+      ],
+      "related": [
+        "measurement",
+        "text-input"
+      ],
+      "source": "docs/multilingual-lines.md",
+      "url": "guide/multilingual-lines.html"
+    },
+    {
+      "id": "oem-compatibility",
+      "title": "One UI · OEM 텍스트 호환성 매트릭스",
+      "summary": "변경이 적용되는 계층을 기준으로 기존 View 및 Compose APK에서 확인할 호환성 조건을 정리합니다.",
+      "category": "oem",
+      "language": "ko",
+      "created": "2026-11-29",
+      "last_verified": "2026-11-29",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "One UI",
+        "FlipFont",
+        "Minikin",
+        "ActionMode",
+        "Remote Selection Toolbar",
+        "Accessibility",
+        "Autofill",
+        "IME",
+        "Framework"
+      ],
+      "related": [
+        "measurement",
+        "text-input",
+        "selection-toolbar",
+        "effects-selection-toolbar",
+        "effects-motion"
+      ],
+      "source": "docs/oem-compatibility.md",
+      "url": "guide/oem-compatibility.html"
+    },
+    {
+      "id": "rich-text",
+      "title": "AnnotatedString vs Spannable",
+      "summary": "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다.",
+      "category": "rich-text",
+      "language": "ko",
+      "last_verified": "2026-11-22",
+      "verification": {
+        "source": true,
+        "build": true,
+        "emulator": true,
+        "samsung_device": false
+      },
+      "keywords": [
+        "AnnotatedString",
+        "Spannable",
+        "LinkAnnotation",
+        "InlineTextContent",
+        "ReplacementSpan"
+      ],
+      "related": [
+        "measurement",
+        "selection-toolbar"
+      ],
+      "source": "docs/rich-text.md",
+      "url": "guide/rich-text.html"
+    },
+    {
+      "id": "selection-toolbar",
+      "title": "텍스트 선택과 플로팅 툴바",
+      "summary": "선택 메뉴, 편집 상태와 플랫폼 ActionMode가 관찰되는 경로를 비교합니다.",
+      "category": "selection",
+      "language": "ko",
+      "last_verified": "2026-11-23",
+      "verification": {
+        "source": true,
+        "build": true,
+        "emulator": true,
+        "samsung_device": false
+      },
+      "keywords": [
+        "SelectionContainer",
+        "ActionMode",
+        "Remote Selection Toolbar",
+        "ContextMenu",
+        "Clipboard"
+      ],
+      "related": [
+        "text-input",
+        "oem-compatibility"
+      ],
+      "source": "docs/selection-toolbar.md",
+      "url": "guide/selection-toolbar.html"
+    },
+    {
+      "id": "text-input",
+      "title": "텍스트 입력 변환과 IME",
+      "summary": "Compose 상태 기반 입력과 View의 필터를 비교하고 IME 조합을 검증하는 방법을 정리합니다.",
+      "category": "input",
+      "language": "ko",
+      "created": "2026-11-29",
+      "last_verified": "2026-11-29",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "BasicTextField",
+        "TextFieldState",
+        "TextFieldValue",
+        "InputTransformation",
+        "OutputTransformation",
+        "InputFilter",
+        "TextWatcher",
+        "InputConnection",
+        "IME",
+        "EditorInfo"
+      ],
+      "related": [
+        "selection-toolbar",
+        "multilingual-lines",
+        "oem-compatibility"
+      ],
+      "source": "docs/text-input.md",
+      "url": "guide/text-input.html"
+    },
+    {
+      "id": "validation",
+      "title": "2026-11-21 초기 검증 기록",
+      "summary": "초기 앱에서 실행한 API 36.1 에뮬레이터 테스트와 당시의 제약을 보존합니다.",
+      "category": "validation",
+      "language": "ko",
+      "last_verified": "2026-11-21",
+      "verification": {
+        "source": false,
+        "build": true,
+        "emulator": true,
+        "samsung_device": false
+      },
+      "keywords": [
+        "API 36.1",
+        "Gradle",
+        "Espresso",
+        "Lint",
+        "APK"
+      ],
+      "related": [
+        "briefings"
+      ],
+      "source": "docs/validation.md",
+      "url": "guide/validation.html"
+    }
+  ]
+}

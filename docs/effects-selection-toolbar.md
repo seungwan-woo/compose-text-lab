@@ -1,3 +1,19 @@
+---
+id: effects-selection-toolbar
+title: "텍스트 효과와 선택 메뉴 검증 가이드"
+summary: "텍스트 효과와 OEM 선택 메뉴를 검증할 때 바꿀 설정과 관찰할 경로를 정리합니다."
+category: debugging
+language: ko
+last_verified: null
+verification:
+  source: true
+  build: false
+  emulator: false
+  samsung_device: false
+keywords: ["FlipFont", "fontScale", "ActionMode", "TalkBack", "One UI"]
+related: ["effects-motion", "selection-toolbar", "oem-compatibility"]
+---
+
 # Text effects / selection toolbar
 
 ## Compose 텍스트 API와 View 대안
