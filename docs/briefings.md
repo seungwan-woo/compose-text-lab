@@ -21,6 +21,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 
 | 병합일 | 변경 | 문서 및 증거 |
 | --- | --- | --- |
+| 2026-12-05 | 우선 주제 13개 정리, 원고 인계와 승인 기반 발행 | [PR #13](https://github.com/seungwan-woo/compose-text-lab/pull/13) · [문서 CI](https://github.com/seungwan-woo/compose-text-lab/actions/runs/47450104128) |
 | 2026-11-29 | 기술 문서 포털, 검색, 기존 검증 결과 통합 | [PR #12](https://github.com/seungwan-woo/compose-text-lab/pull/12) · [Pages 배포](https://github.com/seungwan-woo/compose-text-lab/actions/runs/46245414405) |
 | 2026-11-25 | TextMotion, Canvas 다시 그리기, 가변 폰트 | [Effects](effects-motion.md) · [PR #11](https://github.com/seungwan-woo/compose-text-lab/pull/11) · [main 검증](https://github.com/seungwan-woo/compose-text-lab/actions/runs/45510300190) |
 | 2026-11-24 | 상단 비교 고정, 설정과 결과의 독립 스크롤 | [PR #10](https://github.com/seungwan-woo/compose-text-lab/pull/10) |
