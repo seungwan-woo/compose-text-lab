@@ -36,6 +36,21 @@ GitHub의 발행 작업은 매일 09:20 한국 시간에 시작하도록 예약�
 
 병합 후 배포 단계가 실패하면 같은 PR을 다시 병합할 필요 없이 **Knowledge portal**을 `main`에서 수동 실행하고 공개 커밋을 확인합니다.
 
+## GitHub CLI로 시작하기
+
+```bash
+gh workflow run briefing-publication.yml --ref main
+gh run list --workflow briefing-publication.yml --limit 5
+```
+
+자동 PR 생성 권한이 제한된 저장소에서는 검증과 발행용 브랜치 Push까지 진행한 뒤 실행이 실패로 표시됩니다. 실행 요약의 비교 링크에서 같은 브랜치로 PR을 만들면 이후 검증을 이어갈 수 있습니다. 소유자가 현재 PR의 전체 SHA를 확인한 뒤 다음과 같이 발행할 수 있습니다.
+
+```bash
+gh workflow run briefing-publication.yml --ref main -f pull_request=PR_NUMBER -f head_sha=REVIEWED_FULL_SHA
+```
+
+`main`에 후속 커밋이 쌓인 뒤의 재배포는 최신 `main`을 대상으로 Knowledge portal을 실행합니다.
+
 ## 근거와 검증 범위
 
 GitHub Actions의 토큰으로 수행한 변경은 일반 `push`와 `pull_request` 이벤트를 다시 일으키지 않을 수 있습니다. 발행 작업은 자체 검증 뒤 병합하고 Pages의 `workflow_dispatch`를 명시적으로 호출합니다. 문서만 발행할 때는 최근 검증된 Android 결과를 재사용합니다.
