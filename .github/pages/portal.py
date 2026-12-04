@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from datetime import date
+import hashlib
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -263,6 +264,12 @@ def main():
         raise ValueError("Refresh docs/index.json with portal.py --write-index")
     build(args.output, entries)
     (args.output / "index.json").write_text(index, encoding="utf-8")
+    publication = {
+        "schema_version": 1,
+        "source_commit": REF,
+        "index_sha256": hashlib.sha256(index.encode("utf-8")).hexdigest(),
+    }
+    (args.output / "publication.json").write_text(json.dumps(publication) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
