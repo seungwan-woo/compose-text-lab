@@ -1,0 +1,47 @@
+name: Briefing publication
+
+on:
+  schedule:
+    - cron: '20 0 * * *'
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: 'Reviewed briefing PR number (optional)'
+        type: string
+      head_sha:
+        description: 'Exact reviewed PR head SHA (required with PR number)'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: briefing-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install site dependencies
+        run: python -m pip install -r .github/pages/requirements.txt
+      - name: Test publication gates
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/pages -p test_publish_briefings.py
+      - name: Validate, review, and publish briefing updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRIEFING_PR: ${{ inputs.pull_request }}
+          BRIEFING_HEAD: ${{ inputs.head_sha }}
+          PUBLISHED_PAGES_URL: ${{ vars.PUBLISHED_PAGES_URL }}
+        run: python .github/pages/publish-briefings.py

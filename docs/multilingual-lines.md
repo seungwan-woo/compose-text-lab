@@ -11,7 +11,7 @@ verification:
   emulator: true
   samsung_device: false
 keywords: ["ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode"]
-related: ["measurement", "text-input"]
+related: ["measurement", "text-input", "unicode-grapheme"]
 ---
 
 # ICU · BiDi · 다국어 줄바꿈
@@ -32,6 +32,8 @@ related: ["measurement", "text-input"]
 API 26–32에서는 금칙 규칙과 Phrase 제어가 숨겨집니다. **Automatic hyphenation**은 하이픈 삽입을 허용하며 실제 결과는 전략과 언어 사전, 텍스트 폭에 따라 달라집니다. 예를 들어 독일어 샘플에 High quality를 선택한 다음 좁은 폭에서 스위치를 비교할 수 있습니다.
 
 ## 계측값
+
+Grapheme 경계를 입력 오프셋과 비교하는 Kotlin 예제와 편집 시 주의점은 [Unicode Grapheme과 UTF-16 커서 경계](unicode-grapheme.md)에 정리했습니다.
 
 - `lines`는 렌더링된 각 줄의 논리적 UTF-16 범위 `[start, end)`, 문단 방향, 위젯 기준선과 수평 범위를 기록합니다. 서로 같은 줄 범위에서도 위치는 달라질 수 있습니다. 좌우 범위는 레이아웃 API가 반환하는 값이며 글리프 잉크 경계에는 별도 계측이 필요합니다.
 - `carets`는 각 ICU grapheme 시작점에서 실제 레이아웃이 반환한 BiDi run 방향과 기본·보조 커서 x 좌표입니다. 혼합 방향 경계에서 두 위치가 갈릴 수 있습니다. 선택 핸들 제스처는 **Selection** 탭에서 검증할 수 있습니다.

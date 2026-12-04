@@ -10,6 +10,7 @@ on:
       - 'README.md'
       - '.github/pages/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/briefing-publication.yml'
   pull_request:
     paths:
       - 'docs/**'
@@ -18,6 +19,7 @@ on:
       - 'README.md'
       - '.github/pages/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/briefing-publication.yml'
   workflow_run:
     workflows: [Android debug APK]
     types: [completed]
@@ -42,6 +44,8 @@ jobs:
       github.event_name == 'pull_request' ||
       (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    outputs:
+      source_commit: ${{ steps.source.outputs.commit }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,13 +55,19 @@ jobs:
           python-version: '3.12'
       - name: Install site dependencies
         run: python -m pip install -r .github/pages/requirements.txt
+      - name: Test briefing handoff and approval rules
+        run: python -m unittest discover -s .github/pages -p test_publish_briefings.py
       - name: Restore verified Android results
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISHED_PAGES_URL: ${{ vars.PUBLISHED_PAGES_URL }}
         run: python .github/pages/restore-lab.py --output build/knowledge-portal
       - name: Build and validate the portal
-        run: PORTAL_SOURCE_REF=$(git rev-parse HEAD) python .github/pages/portal.py --output build/knowledge-portal
+        id: source
+        run: |
+          source_commit=$(git rev-parse HEAD)
+          PORTAL_SOURCE_REF="$source_commit" python .github/pages/portal.py --output build/knowledge-portal
+          printf 'commit=%s\n' "$source_commit" >> "$GITHUB_OUTPUT"
       - name: Upload portal preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -82,6 +92,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.site.outputs.source_commit }}
       - name: Deploy the unified portal
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public Pages release
+        env:
+          PORTAL_URL: ${{ steps.deployment.outputs.page_url }}
+          SOURCE_COMMIT: ${{ needs.site.outputs.source_commit }}
+        run: python .github/pages/verify-publication.py "$PORTAL_URL" "$SOURCE_COMMIT"

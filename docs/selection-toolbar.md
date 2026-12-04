@@ -1,17 +1,17 @@
 ---
 id: selection-toolbar
 title: "텍스트 선택과 플로팅 툴바"
-summary: "선택 메뉴, 편집 상태와 플랫폼 ActionMode가 관찰되는 경로를 비교합니다."
+summary: "선택 메뉴와 Magnifier를 비교하고 플랫폼 ActionMode에서 원격 렌더링을 판별하는 기준을 정리합니다."
 category: selection
 language: ko
-last_verified: "2026-11-23"
+last_verified: "2026-12-05"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["SelectionContainer", "ActionMode", "Remote Selection Toolbar", "ContextMenu", "Clipboard"]
-related: ["text-input", "oem-compatibility"]
+keywords: ["SelectionContainer", "ActionMode", "Remote Selection Toolbar", "ContextMenu", "Clipboard", "Magnifier", "RemoteFloatingToolbarPopup"]
+related: ["text-input", "oem-compatibility", "text-services"]
 ---
 
 # Text Selection & Floating Toolbar
@@ -51,6 +51,98 @@ flowchart TD
 ```
 
 AOSP의 원격 경로는 선택과 메뉴 요청을 앱 쪽에서 처리하고 툴바 렌더링에는 시스템이 참여하는 구조입니다. 위 그림은 가능한 경로를 설명합니다. 메뉴 모양, 항목, 앱의 `ActionMode` 로그만으로 실제 로컬·원격 경로를 판별할 수 없습니다. One UI에서 이를 확인하려면 OS 빌드에 맞는 Framework 로그나 트레이스가 필요합니다.
+
+## 원격 렌더링의 플랫폼 경계
+
+공개 Android 14 AOSP 태그에서 `FloatingToolbar`는 팝업 구현을 선택합니다. 원격 구현인 `RemoteFloatingToolbarPopup`은 `SelectionToolbarManager.showToolbar()`로 정보와 콜백을 넘기고, 콜백이 반환한 `SurfacePackage`를 앱의 `SurfaceView`에 붙입니다. 이 브랜치의 매니저에는 `remote_selection_toolbar_enabled`를 읽는 분기도 있습니다. 이 내용은 공개 Android 14 소스의 구조입니다. Android 17이나 One UI의 실제 정책과 제공 여부는 대상 빌드에서 확인해야 합니다. [Android 14 팝업 구현](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/core/java/com/android/internal/widget/floatingtoolbar/RemoteFloatingToolbarPopup.java) · [Android 14 매니저](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/core/java/android/view/selectiontoolbar/SelectionToolbarManager.java)
+
+OEM이 팝업 렌더링 또는 플랫폼의 앵커 배치를 수정하면 그 팝업 경로를 쓰는 기존 APK에도 적용될 수 있습니다. 반면 AndroidX가 직접 구성하는 메뉴, 선택 범위와 핸들, 앱 전용 UI는 각각의 구현 계층에서 확인해야 합니다. `PROCESS_TEXT` 메뉴 유무와 원격 팝업 채택 여부도 별도입니다. 제품 코드에서는 공식 `ActionMode` 및 Compose 메뉴 API만 사용합니다. 내부 서비스와 숨겨진 설정은 배포 앱의 호환성 계약으로 간주할 수 없습니다.
+
+## Magnifier
+
+Magnifier는 선택 핸들 근처의 화면을 확대하는 표시입니다. 메뉴의 렌더링 위치와 배포 경로는 별개입니다. 먼저 문서가 스크롤되는 중에 확대할 위치가 같은 글자로 유지되는지 확인하고, 이후 확대 창의 위치를 비교합니다.
+
+| 항목 | Android View | Jetpack Compose |
+| --- | --- | --- |
+| 편집기 기본 확대 | 플랫폼 `TextView` / `EditText`가 선택 핸들 제스처를 처리 | `BasicTextField`와 `SelectionContainer`에서 라이브러리의 선택 확대 경로 사용 |
+| 수동 확대 | API 28 `android.widget.Magnifier.show(x, y)`, `dismiss()` | Foundation의 `Modifier.magnifier(sourceCenter = { ... })` |
+| 좌표 | 원본 View의 로컬 px | `sourceCenter`는 Modifier가 붙은 노드의 로컬 px. 표시 중심은 별도 값 |
+| 기기 차이 | `Magnifier.Builder`와 같은 사용자 지정은 API 29 이상 | API 28 미만에서는 이 Modifier가 동작하지 않습니다. 확대율과 크기 등의 사용자 지정은 API 29 이상 |
+
+공개 Modifier는 프로브에서 별도로 지정한 좌표를 확대합니다. 편집기가 기본 확대를 표시하는 조건은 AndroidX 버전이나 위젯 구현을 따릅니다. 기존 앱에 전달할 OEM 변경의 경계를 확인하려면 같은 APK에서 기본 선택 확대와 수동 API 확대를 각각 비교합니다. [Android Magnifier](https://developer.android.com/reference/android/widget/Magnifier) · [Foundation Magnifier API](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary)
+
+아래 코드는 수동 확대를 비교하는 별도 읽기 전용 샘플입니다. `EditText`의 기존 터치 처리를 대체하는 코드와 함께 적용하면 편집기 자체의 확대 루틴을 시험하기 어려워집니다.
+
+**Compose**
+
+```kotlin
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.magnifier
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
+
+@Composable
+fun MagnifierSample() {
+    var source by remember { mutableStateOf(Offset.Unspecified) }
+    BasicText(
+        "돋보기 합성 샘플",
+        Modifier.pointerInput(Unit) {
+            detectDragGestures(
+                onDragStart = { source = it },
+                onDragEnd = { source = Offset.Unspecified },
+                onDragCancel = { source = Offset.Unspecified },
+            ) { change, _ ->
+                source = change.position
+                change.consume()
+            }
+        }.magnifier(sourceCenter = { source }),
+    )
+}
+```
+
+**Android View**
+
+```kotlin
+import android.annotation.SuppressLint
+import android.view.MotionEvent
+import android.view.View
+import android.widget.Magnifier
+import android.widget.TextView
+import androidx.annotation.RequiresApi
+
+@RequiresApi(28)
+@SuppressLint("ClickableViewAccessibility") // 진단용 드래그 영역. 별도 클릭 동작은 제공하지 않음.
+fun installMagnifierProbe(view: TextView) {
+    @Suppress("DEPRECATION") // API 28 생성자. Builder는 API 29 이상.
+    val magnifier = Magnifier(view)
+    view.setOnTouchListener { _, event ->
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                magnifier.show(event.x, event.y)
+                true
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                magnifier.dismiss()
+                true
+            }
+            else -> false
+        }
+    }
+    view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+        override fun onViewAttachedToWindow(v: View) = Unit
+        override fun onViewDetachedFromWindow(v: View) = magnifier.dismiss()
+    })
+}
+```
+
+**검증 범위** · 기존 메뉴 노출 캡처에는 Compose UI/Foundation 1.10.0과 API 37.2 에뮬레이터 실행 근거가 있습니다. 이 절에 추가한 Magnifier 코드는 소스 검토 단계입니다. 코드 컴파일, Magnifier 제스처, 원격 툴바 IPC, 실제 One UI 단말은 이번 절의 실행 검증 범위에 포함되지 않았습니다.
 
 ## 테스트 범위
 

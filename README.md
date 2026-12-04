@@ -77,6 +77,8 @@ Android CI는 JVM 단위 테스트, Android Lint, debug APK와 테스트 APK 빌
 
 문서를 수정할 때는 [AGENTS.md](AGENTS.md)와 [문서 인덱스](docs/index.json)를 먼저 확인하세요. 로컬에서 인덱스와 사이트를 갱신할 수 있습니다.
 
+정기 기술 브리핑은 [자료 전달과 Pages 발행](docs/briefing-publication.md) 절차를 따릅니다.
+
 ```bash
 python -m pip install -r .github/pages/requirements.txt
 python .github/pages/portal.py --output build/knowledge-portal --write-index

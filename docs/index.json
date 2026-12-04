@@ -2,13 +2,71 @@
   "schema_version": 1,
   "documents": [
     {
+      "id": "autofill",
+      "title": "Android Autofill과 Compose 가상 필드",
+      "summary": "Compose semantics와 View Autofill hints의 역할을 비교하고, 서비스·OEM·APK별 검증 범위를 구분합니다.",
+      "category": "autofill",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "Autofill",
+        "ContentType",
+        "AutofillManager",
+        "ViewStructure",
+        "AutofillId",
+        "Credential Manager",
+        "Samsung Pass"
+      ],
+      "related": [
+        "text-input",
+        "oem-compatibility"
+      ],
+      "source": "docs/autofill.md",
+      "url": "guide/autofill.html"
+    },
+    {
+      "id": "briefing-publication",
+      "title": "브리핑 자료 전달과 Pages 발행",
+      "summary": "ChatGPT 원문 전달부터 공개 가능한 초안 검토, PR, 배포 확인까지의 절차입니다.",
+      "category": "briefings",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": null,
+      "verification": {
+        "source": false,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "정기 브리핑",
+        "GitHub Actions",
+        "자료 전달",
+        "편집 검토",
+        "GitHub Pages"
+      ],
+      "related": [
+        "briefings",
+        "validation"
+      ],
+      "source": "docs/briefing-publication.md",
+      "url": "guide/briefing-publication.html"
+    },
+    {
       "id": "briefings",
       "title": "기술 문서와 실험 발행 이력",
       "summary": "저장소에서 확인할 수 있는 기술 문서와 실험 변경을 발행 순서로 찾아봅니다.",
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-05",
       "verification": {
         "source": true,
         "build": false,
@@ -30,10 +88,42 @@
         "selection-toolbar",
         "multilingual-lines",
         "effects-motion",
-        "validation"
+        "validation",
+        "briefing-publication"
       ],
       "source": "docs/briefings.md",
       "url": "guide/briefings.html"
+    },
+    {
+      "id": "clipboard-rich-content",
+      "title": "클립보드와 Rich Content 수신",
+      "summary": "일반 복사와 종류가 섞인 콘텐츠 수신, MIME 확인, URI 권한 수명과 소비 규칙을 비교합니다.",
+      "category": "input",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "ClipboardManager",
+        "LocalClipboard",
+        "ClipEntry",
+        "ClipData",
+        "ReceiveContentListener",
+        "contentReceiver",
+        "IME commitContent"
+      ],
+      "related": [
+        "text-input",
+        "selection-toolbar",
+        "rich-text"
+      ],
+      "source": "docs/clipboard-rich-content.md",
+      "url": "guide/clipboard-rich-content.html"
     },
     {
       "id": "effects-motion",
@@ -93,6 +183,71 @@
       "url": "guide/effects-selection-toolbar.html"
     },
     {
+      "id": "hardware-keyboard",
+      "title": "하드웨어 키보드와 텍스트 편집 단축키",
+      "summary": "물리 키 이벤트, 플랫폼 편집기 명령, Compose 키 핸들러의 경계를 확인합니다.",
+      "category": "input",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "Hardware Keyboard",
+        "KeyEvent",
+        "onPreviewKeyEvent",
+        "KEYCODE_ENTER",
+        "Ctrl",
+        "IME"
+      ],
+      "related": [
+        "text-input",
+        "undo-redo",
+        "ime-composition",
+        "selection-toolbar",
+        "oem-compatibility"
+      ],
+      "source": "docs/hardware-keyboard.md",
+      "url": "guide/hardware-keyboard.html"
+    },
+    {
+      "id": "ime-composition",
+      "title": "IME 조합과 InputConnection 생명주기",
+      "summary": "한글 조합, 선택 보고, 연결 교체를 앱 및 키보드 관점에서 추적합니다.",
+      "category": "ime",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "IME Composition",
+        "InputConnection",
+        "EditorInfo",
+        "InputMethodManager",
+        "TextFieldValue",
+        "setComposingText",
+        "closeConnection",
+        "한글 조합"
+      ],
+      "related": [
+        "text-input",
+        "hardware-keyboard",
+        "undo-redo",
+        "oem-compatibility"
+      ],
+      "source": "docs/ime-composition.md",
+      "url": "guide/ime-composition.html"
+    },
+    {
       "id": "measurement",
       "title": "텍스트 측정과 기준선",
       "summary": "위젯과 텍스트 레이아웃의 좌표를 구분하고 같은 조건에서 기준선을 비교합니다.",
@@ -150,7 +305,8 @@
       ],
       "related": [
         "measurement",
-        "text-input"
+        "text-input",
+        "unicode-grapheme"
       ],
       "source": "docs/multilingual-lines.md",
       "url": "guide/multilingual-lines.html"
@@ -220,10 +376,10 @@
     {
       "id": "selection-toolbar",
       "title": "텍스트 선택과 플로팅 툴바",
-      "summary": "선택 메뉴, 편집 상태와 플랫폼 ActionMode가 관찰되는 경로를 비교합니다.",
+      "summary": "선택 메뉴와 Magnifier를 비교하고 플랫폼 ActionMode에서 원격 렌더링을 판별하는 기준을 정리합니다.",
       "category": "selection",
       "language": "ko",
-      "last_verified": "2026-11-23",
+      "last_verified": "2026-12-05",
       "verification": {
         "source": true,
         "build": true,
@@ -235,14 +391,50 @@
         "ActionMode",
         "Remote Selection Toolbar",
         "ContextMenu",
-        "Clipboard"
+        "Clipboard",
+        "Magnifier",
+        "RemoteFloatingToolbarPopup"
       ],
       "related": [
         "text-input",
-        "oem-compatibility"
+        "oem-compatibility",
+        "text-services"
       ],
       "source": "docs/selection-toolbar.md",
       "url": "guide/selection-toolbar.html"
+    },
+    {
+      "id": "text-accessibility",
+      "title": "텍스트 접근성과 편집 의미 정보",
+      "summary": "TalkBack 같은 서비스에 표시 문자열, 레이블, 편집 및 선택 동작이 전달되는 경로를 확인합니다.",
+      "category": "accessibility",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "TalkBack",
+        "Semantics",
+        "AccessibilityNodeInfo",
+        "EditableText",
+        "InputText",
+        "ACTION_SET_SELECTION",
+        "ACTION_SET_TEXT",
+        "Text Accessibility"
+      ],
+      "related": [
+        "selection-toolbar",
+        "text-input",
+        "measurement",
+        "oem-compatibility"
+      ],
+      "source": "docs/text-accessibility.md",
+      "url": "guide/text-accessibility.html"
     },
     {
       "id": "text-input",
@@ -251,7 +443,7 @@
       "category": "input",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-05",
       "verification": {
         "source": true,
         "build": false,
@@ -273,10 +465,140 @@
       "related": [
         "selection-toolbar",
         "multilingual-lines",
+        "ime-composition",
+        "undo-redo",
+        "hardware-keyboard",
         "oem-compatibility"
       ],
       "source": "docs/text-input.md",
       "url": "guide/text-input.html"
+    },
+    {
+      "id": "text-performance",
+      "title": "TextMeasurer와 Android 텍스트 성능 계측",
+      "summary": "Compose 레이아웃 캐시와 View 문자 메트릭 사전 계산을 구분하고 프레임과 레이아웃을 각각 계측합니다.",
+      "category": "performance",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "TextMeasurer",
+        "StaticLayout",
+        "PrecomputedText",
+        "FrameMetrics",
+        "Perfetto",
+        "Macrobenchmark",
+        "레이아웃 캐시"
+      ],
+      "related": [
+        "measurement",
+        "effects-motion",
+        "multilingual-lines"
+      ],
+      "source": "docs/text-performance.md",
+      "url": "guide/text-performance.html"
+    },
+    {
+      "id": "text-services",
+      "title": "Smart Selection과 Spell Checker",
+      "summary": "TextClassifier의 선택 확장과 Android Spell Checker의 문장 제안이 앱에 전달되는 조건을 비교합니다.",
+      "category": "selection",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "TextClassifier",
+        "Smart Selection",
+        "TextSelection",
+        "TextClassification",
+        "PROCESS_TEXT",
+        "Spell Checker",
+        "SpellCheckerSession",
+        "SuggestionSpan",
+        "KeyboardOptions"
+      ],
+      "related": [
+        "selection-toolbar",
+        "text-input",
+        "oem-compatibility"
+      ],
+      "source": "docs/text-services.md",
+      "url": "guide/text-services.html"
+    },
+    {
+      "id": "undo-redo",
+      "title": "텍스트 실행 취소와 다시 실행",
+      "summary": "Compose UndoState와 Android 편집기의 작업 기록을 같은 사용자 제스처로 비교합니다.",
+      "category": "input",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "UndoState",
+        "TextFieldState",
+        "EditText",
+        "onTextContextMenuItem",
+        "Undo",
+        "Redo"
+      ],
+      "related": [
+        "text-input",
+        "ime-composition",
+        "hardware-keyboard",
+        "selection-toolbar",
+        "oem-compatibility"
+      ],
+      "source": "docs/undo-redo.md",
+      "url": "guide/undo-redo.html"
+    },
+    {
+      "id": "unicode-grapheme",
+      "title": "Unicode Grapheme과 UTF-16 커서 경계",
+      "summary": "코드 포인트, 사용자 인식 문자, 글리프의 경계를 구분하고 Compose와 View에서 같은 합성 입력을 계측합니다.",
+      "category": "unicode",
+      "language": "ko",
+      "created": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "Grapheme",
+        "UTF-16",
+        "ICU",
+        "BreakIterator",
+        "Emoji ZWJ",
+        "InputConnection",
+        "단어 경계"
+      ],
+      "related": [
+        "multilingual-lines",
+        "text-input",
+        "selection-toolbar"
+      ],
+      "source": "docs/unicode-grapheme.md",
+      "url": "guide/unicode-grapheme.html"
     },
     {
       "id": "validation",
