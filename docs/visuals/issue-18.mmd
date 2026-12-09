@@ -1,0 +1,26 @@
+flowchart TD
+  subgraph AP["App process — APK"]
+    V["AppCompatEditText"]
+    C["BasicTextField"]
+    C --> S["TextFieldState / selection"]
+    S --> CI["AndroidX input session / input connection"]
+  end
+  subgraph FW["App process — OS framework"]
+    V --> E["EditText / Editor"]
+    E --> VI["EditableInputConnection"]
+    VI --> P["InputConnection contract / IMM"]
+    CI --> P
+  end
+  subgraph SERVER["system_server"]
+    P -.-> I["InputMethodManagerService (session control)"]
+  end
+  subgraph IME["IME process"]
+    I -.-> K["InputMethodService / Keyboard"]
+    K -.->|Editing commands via endpoint| P
+  end
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class V,C,S,CI apk
+  class E,VI view
+  class P,I,K shared

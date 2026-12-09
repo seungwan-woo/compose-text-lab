@@ -5,14 +5,14 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-05"
+last_verified: "2026-12-09"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
 keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages"]
-related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication"]
+related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication", "briefing-visuals"]
 ---
 
 # 기술 문서와 실험 발행 이력
@@ -56,3 +56,19 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | IME Composition / InputConnection Lifecycle | [IME 조합과 연결 생명주기](ime-composition.md) | 기존 입력 가이드 |
 
 예제의 검증 상태는 각 문서에 표시합니다. 별도 세션의 원문은 [자료 전달 절차](briefing-publication.md)를 통해 접수합니다.
+
+## 2026-12-09 Issue 자료 이관
+
+| Issue | 기존 정본과 통합 범위 | 원문 상태 |
+| --- | --- | --- |
+| [#15](https://github.com/seungwan-woo/compose-text-lab/issues/15) | [OEM 계층과 APK 경계](oem-compatibility.md) | 이슈 재구성 원고 |
+| [#16](https://github.com/seungwan-woo/compose-text-lab/issues/16) | [DynamicLayout과 공유 레이아웃](measurement.md) | 이슈 재구성 원고 |
+| [#17](https://github.com/seungwan-woo/compose-text-lab/issues/17) | [선택 정책과 과거 원격 툴바 경로](selection-toolbar.md) | 이슈 재구성 원고 |
+| [#18](https://github.com/seungwan-woo/compose-text-lab/issues/18) | [입력 연결과 복원](ime-composition.md), [편집 상태](text-input.md) | 이슈 재구성 원고 |
+| [#19](https://github.com/seungwan-woo/compose-text-lab/issues/19) | [Semantics와 가상 접근성 노드](text-accessibility.md) | 이슈 재구성 원고 |
+| [#20](https://github.com/seungwan-woo/compose-text-lab/issues/20) | [AutoSize와 Android 14의 FontScale](text-autosize.md) | 이슈 재구성 원고 |
+| [#21](https://github.com/seungwan-woo/compose-text-lab/issues/21) | [글꼴 선택·fallback·캐시 계층](text-performance.md) | 이슈 재구성 원고 |
+| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo·손글씨·BringIntoView의 공개 근거](ime-composition.md) | 회차 #25~27 원문·원본 코드·도식 미확보로 추적 유지 |
+| [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
+
+재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)

@@ -1,0 +1,28 @@
+flowchart TD
+  subgraph APK["Application APK"]
+    A["AppCompatTextView"]
+    B["BasicText / BasicTextField"]
+    B --> C["MultiParagraph / AndroidParagraph"]
+    C --> D["AndroidX TextLayout"]
+    A ~~~ B
+  end
+  subgraph OS["Android Framework — same app process"]
+    A --> T["TextView.makeNewLayout"]
+    T -.-> DL["DynamicLayout"]
+    T -.-> SL["StaticLayout"]
+    T -.-> BL["BoringLayout"]
+    D -.-> SL
+    D -.-> BL
+    DL ~~~ SL
+    SL ~~~ BL
+    DL --> L["Layout / TextPaint"]
+    SL --> L
+    BL --> L
+  end
+  L --> N["Native shaping and drawing"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class A,B,C,D apk
+  class T,DL view
+  class SL,BL,L,N shared

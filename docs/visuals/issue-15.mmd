@@ -1,0 +1,27 @@
+flowchart TD
+  subgraph APP["App process — APK-bundled code"]
+    V["View app / AppCompatEditText"]
+    C["Compose app / BasicTextField"]
+    C --> S["TextFieldState / Selection"]
+    C --> P["AndroidParagraph / TextLayout"]
+  end
+  subgraph FW["App process — OS Framework binaries"]
+    V --> T["TextView / EditText"]
+    T --> E["Editor / OEM widget policy"]
+    T --> L["StaticLayout / BoringLayout (eligible cases)"]
+    T -.-> D["DynamicLayout (eligible View text)"]
+    P -.-> L
+    L --> F["TextPaint / Typeface"]
+    D --> F
+    E -.-> I["InputConnection / IMM"]
+    S -.-> I
+  end
+  subgraph N["Native platform"]
+    F --> M["Platform font, shaping and drawing components"]
+  end
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class V,C,S,P apk
+  class T,E,D view
+  class L,F,I,M shared

@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="issue-20" name="issue-20">
+    <mxGraphModel page="1" pageScale="1" pageWidth="404" pageHeight="392">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="node-A" value="Typography / candidate sp" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="39.00" y="24.00" width="181.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-B" value="Platform sp to px conversion&#10;(nonlinear when applicable)" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="182.50" y="97.00" width="196.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-S" value="System font scale" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="240.00" y="24.00" width="131.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-M" value="Measure with constraints" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="193.50" y="172.00" width="174.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-F" value="Fits?" style="rhombus;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="231.36" y="245.00" width="98.27" height="36.00" />
+        </mxCell>
+        <mxCell id="node-C" value="Try another candidate or adapt&#10;layout" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="24.00" y="328.00" width="211.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-D" value="Final layout" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="255.50" y="329.00" width="92.00" height="36.00" />
+        </mxCell>
+        <mxCell id="edge-0" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-A" target="node-B">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-S" target="node-B">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-B" target="node-M">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-M" target="node-F">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" value="No" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-F" target="node-C">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-C" target="node-A">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" value="Yes" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-F" target="node-D">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

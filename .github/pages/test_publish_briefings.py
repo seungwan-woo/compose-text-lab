@@ -112,5 +112,95 @@ class ApprovalTest(unittest.TestCase):
         self.assertFalse(publisher.owner_approved([approval, dismissed], "owner", head))
 
 
+class IssueInboxTest(unittest.TestCase):
+    repository = "owner/project"
+    commit = "a" * 40
+
+    def issue(self, **extra):
+        return {
+            "number": 23, "title": "[Briefing inbox] Diagrams", "body": "Provided notes",
+            "state": "open", "user": {"login": "author"},
+            **extra,
+        }
+
+    def metadata(self, title=None):
+        issue = self.issue()
+        if title is not None:
+            issue["title"] = title
+        return publisher.issue_metadata(self.repository, issue)
+
+    def test_discovery_filters_prs_and_never_returns_issue_bodies(self):
+        samples = [
+            self.issue(),
+            self.issue(number=24, body=None),
+            self.issue(number=25, pull_request={}),
+            self.issue(number=26, title="Unrelated request"),
+        ]
+        with patch.object(publisher, "api_pages", return_value=samples):
+            entries = publisher.discover_inbox(self.repository)
+        self.assertEqual([23, 24], [entry["number"] for entry in entries])
+        self.assertTrue(entries[0]["source_text_present"])
+        self.assertFalse(entries[1]["source_text_present"])
+        self.assertNotIn("body", entries[0])
+        self.assertEqual("author", entries[0]["author"])
+        self.assertTrue(publisher.DIGEST.fullmatch(entries[0]["source_sha256"]))
+        self.assertIsNone(entries[1]["source_sha256"])
+
+    def test_pagination_accepts_adjacent_json_arrays(self):
+        with patch.object(publisher, "run", return_value='[{"number":23}][{"number":24}]'):
+            self.assertEqual([{"number": 23}, {"number": 24}], publisher.api_pages("ignored"))
+
+    def test_issue_summary_escapes_untrusted_active_markdown(self):
+        hostile = "</code>\n<img src=https://example.test> ::warning::"
+        with patch.object(publisher, "discover_inbox", return_value=[self.metadata(hostile)]), \
+                patch.object(publisher, "summary") as summary:
+            publisher.report_issue_inbox(self.repository)
+        rendered = summary.call_args.args[0]
+        self.assertIn("&lt;img", rendered)
+        self.assertNotIn("<img", rendered)
+        self.assertNotIn("\n", rendered)
+
+    def publication(self, **extra):
+        return {
+            "number": 23, "status": "published", "guides": ["oem"],
+            "source_sha256": self.metadata()["source_sha256"],
+            **extra,
+        }
+
+    def test_closure_requires_live_mapping_and_source_recheck(self):
+        index = {"documents": [{"id": "oem", "url": "guide/oem.html"}]}
+        with patch.object(publisher, "api") as api, \
+                patch.object(publisher, "verified_issue_publication") as verify:
+            api.side_effect = [self.issue(), self.issue(), self.issue(state="closed")]
+            publisher.close_inbox_issue(self.repository, 23, self.commit, self.publication(), index)
+        verify.assert_called_once_with(self.repository, self.commit, index, ["oem"])
+        self.assertEqual(
+            ("repos/owner/project/issues/23", "-X", "PATCH", "-f", "state=closed", "-f", "state_reason=completed"),
+            api.call_args.args,
+        )
+
+    def test_closure_refuses_missing_original(self):
+        with patch.object(publisher, "api") as api:
+            with self.assertRaisesRegex(ValueError, "published"):
+                publisher.close_inbox_issue(
+                    self.repository, 23, self.commit, self.publication(status="missing-original"), {},
+                )
+        api.assert_not_called()
+
+    def test_closure_refuses_changed_body_after_live_verification(self):
+        with patch.object(publisher, "api", side_effect=[self.issue(), self.issue(body="Edited text")]) as api, \
+                patch.object(publisher, "verified_issue_publication"):
+            with self.assertRaisesRegex(ValueError, "body differs"):
+                publisher.close_inbox_issue(self.repository, 23, self.commit, self.publication(), {})
+        self.assertEqual(2, api.call_count)
+
+    def test_closure_refuses_unverified_pages(self):
+        with patch.object(publisher, "api", return_value=self.issue()) as api, \
+                patch.object(publisher, "verified_issue_publication", side_effect=ValueError("Pages stale")):
+            with self.assertRaisesRegex(ValueError, "Pages stale"):
+                publisher.close_inbox_issue(self.repository, 23, self.commit, self.publication(), {})
+        self.assertEqual(1, api.call_count)
+
+
 if __name__ == "__main__":
     unittest.main()

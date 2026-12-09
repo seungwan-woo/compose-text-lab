@@ -1,0 +1,13 @@
+flowchart TD
+  S["System font change"] --> O{"Change visible to application?"}
+  O -->|Yes| R["Resolve Typeface"]
+  O -->|No| X["Previously resolved fonts may persist"]
+  R --> C{"Updated Typeface?"}
+  C -->|No| X
+  C -->|Yes| M["Invalidate layout / remeasure"]
+  M --> D["Draw updated glyphs"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class O,R,C,X apk
+  class S,M,D shared

@@ -1,0 +1,13 @@
+flowchart TD
+  V["TextView / TextAppearance"] --> T["Typeface"]
+  C["Text / TextStyle / FontFamily"] --> R["FontFamily.Resolver"]
+  R --> T
+  T --> F["Platform font collection / fallback"]
+  F --> L["Shaping and metrics"]
+  L --> D["Text layout / drawing"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class C,R apk
+  class V view
+  class T,F,L,D shared

@@ -51,6 +51,18 @@ gh workflow run briefing-publication.yml --ref main -f pull_request=PR_NUMBER -f
 
 `main`에 후속 커밋이 쌓인 뒤의 재배포는 최신 `main`을 대상으로 Knowledge portal을 실행합니다.
 
+## Issue 접수와 배포 후 마감
+
+1. 공개 가능한 이관 원고로 `[Briefing inbox]` 접두어를 붙인 Issue를 게시합니다. 과거 전체 원문, 발췌·요약, 원본 첨부의 확보 여부를 각각 표시합니다. 정기 작업은 열린 Issue의 제목·작성자·본문 해시를 확인하고 검토 목록을 표시합니다. 원고 자체는 담당자가 읽고 기존 정본에 통합합니다.
+2. 정적 그림이나 웹 도구는 별도 일반 PR에서 검토합니다. 공개 가능성을 확인한 원고만 `briefing/inbox`에 제출합니다. 자동 작업이 Issue 본문을 곧바로 발행하거나 거기에 포함된 HTML·JavaScript를 실행하지 않습니다.
+3. 발행 검토자가 Issue 번호·원고 해시·정본 ID·원문 상태를 [마감 레지스트리](issue-inbox.json)에 일반 PR로 기록합니다. `missing-original`은 원문을 받을 때까지 열어 둡니다. 본문이 달라지면 다시 검토하고 해시를 갱신합니다.
+4. Pages 발행이 성공하고 실제 URL을 확인한 뒤에만 마감합니다. 소유자의 수동 마감 작업은 정확한 공개 커밋, 대응 문서, Issue 본문 해시까지 확인합니다.
+
+```bash
+python .github/pages/publish-briefings.py --list-inbox --repository seungwan-woo/compose-text-lab
+gh workflow run briefing-publication.yml --ref main -f close_issue=ISSUE_NUMBER -f publication_sha=LIVE_FULL_SHA
+```
+
 ## 근거와 검증 범위
 
 GitHub Actions의 토큰으로 수행한 변경은 일반 `push`와 `pull_request` 이벤트를 다시 일으키지 않을 수 있습니다. 발행 작업은 자체 검증 뒤 병합하고 Pages의 `workflow_dispatch`를 명시적으로 호출합니다. 문서만 발행할 때는 최근 검증된 Android 결과를 재사용합니다.

@@ -1,0 +1,99 @@
+<svg width="458pt" height="439pt"
+ viewBox="0.00 0.00 458.42 438.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 425.96)">
+<title>Briefing</title>
+<!-- R -->
+<g id="node&#45;R" class="node">
+<title>R</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M283.5,-413C283.5,-413 164.5,-413 164.5,-413 158.5,-413 152.5,-407 152.5,-401 152.5,-401 152.5,-389 152.5,-389 152.5,-383 158.5,-377 164.5,-377 164.5,-377 283.5,-377 283.5,-377 289.5,-377 295.5,-383 295.5,-389 295.5,-389 295.5,-401 295.5,-401 295.5,-407 289.5,-413 283.5,-413"/>
+<text text-anchor="middle" x="224" y="-391.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Resize or recreation</text>
+</g>
+<!-- A -->
+<g id="node&#45;A" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M212.06,-338.77C212.06,-338.77 61.09,-323.23 61.09,-323.23 55.12,-322.61 55.12,-321.39 61.09,-320.77 61.09,-320.77 212.06,-305.23 212.06,-305.23 218.03,-304.61 229.97,-304.61 235.94,-305.23 235.94,-305.23 386.91,-320.77 386.91,-320.77 392.88,-321.39 392.88,-322.61 386.91,-323.23 386.91,-323.23 235.94,-338.77 235.94,-338.77 229.97,-339.39 218.03,-339.39 212.06,-338.77"/>
+<text text-anchor="middle" x="224" y="-318.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Editor identity preserved?</text>
+</g>
+<!-- R&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>R&#45;&gt;A</title>
+<path fill="none" stroke="#475569" d="M224,-376.81C224,-367.92 224,-356.91 224,-347.17"/>
+<polygon fill="#475569" stroke="#475569" points="226.45,-347.03 224,-340.03 221.55,-347.03 226.45,-347.03"/>
+</g>
+<!-- B -->
+<g id="node&#45;B" class="node">
+<title>B</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M214,-257C214,-257 12,-257 12,-257 6,-257 0,-251 0,-245 0,-245 0,-233 0,-233 0,-227 6,-221 12,-221 12,-221 214,-221 214,-221 220,-221 226,-227 226,-233 226,-233 226,-245 226,-245 226,-251 220,-257 214,-257"/>
+<text text-anchor="middle" x="113" y="-235.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Remeasure and update geometry</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#475569" d="M203.38,-305.95C186.22,-293.43 161.58,-275.45 142.36,-261.43"/>
+<polygon fill="#475569" stroke="#475569" points="143.68,-259.36 136.59,-257.21 140.8,-263.32 143.68,-259.36"/>
+<text text-anchor="middle" x="183" y="-278" font-family="DejaVu Sans" font-size="10.00" fill="#334155">Yes</text>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M414,-257C414,-257 258,-257 258,-257 252,-257 246,-251 246,-245 246,-245 246,-233 246,-233 246,-227 252,-221 258,-221 258,-221 414,-221 414,-221 420,-221 426,-227 426,-233 426,-233 426,-245 426,-245 426,-251 420,-257 414,-257"/>
+<text text-anchor="middle" x="336" y="-235.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Restore text and selection</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#475569" d="M244.8,-305.95C262.12,-293.43 286.98,-275.45 306.37,-261.43"/>
+<polygon fill="#475569" stroke="#475569" points="307.97,-263.3 312.2,-257.21 305.09,-259.33 307.97,-263.3"/>
+<text text-anchor="middle" x="293" y="-278" font-family="DejaVu Sans" font-size="10.00" fill="#334155">No</text>
+</g>
+<!-- K -->
+<g id="node&#45;K" class="node">
+<title>K</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M202.5,-184C202.5,-184 23.5,-184 23.5,-184 17.5,-184 11.5,-178 11.5,-172 11.5,-172 11.5,-160 11.5,-160 11.5,-154 17.5,-148 23.5,-148 23.5,-148 202.5,-148 202.5,-148 208.5,-148 214.5,-154 214.5,-160 214.5,-160 214.5,-172 214.5,-172 214.5,-178 208.5,-184 202.5,-184"/>
+<text text-anchor="middle" x="113" y="-162.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Existing session may continue</text>
+</g>
+<!-- B&#45;&gt;K -->
+<g id="edge6" class="edge">
+<title>B&#45;&gt;K</title>
+<path fill="none" stroke="#475569" d="M113,-220.81C113,-211.92 113,-200.91 113,-191.17"/>
+<polygon fill="#475569" stroke="#475569" points="115.45,-191.03 113,-184.03 110.55,-191.03 115.45,-191.03"/>
+</g>
+<!-- F -->
+<g id="node&#45;F" class="node">
+<title>F</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M420.5,-184C420.5,-184 251.5,-184 251.5,-184 245.5,-184 239.5,-178 239.5,-172 239.5,-172 239.5,-160 239.5,-160 239.5,-154 245.5,-148 251.5,-148 251.5,-148 420.5,-148 420.5,-148 426.5,-148 432.5,-154 432.5,-160 432.5,-160 432.5,-172 432.5,-172 432.5,-178 426.5,-184 420.5,-184"/>
+<text text-anchor="middle" x="336" y="-162.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Request focus if appropriate</text>
+</g>
+<!-- C&#45;&gt;F -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M336,-220.81C336,-211.92 336,-200.91 336,-191.17"/>
+<polygon fill="#475569" stroke="#475569" points="338.45,-191.03 336,-184.03 333.55,-191.03 338.45,-191.03"/>
+</g>
+<!-- N -->
+<g id="node&#45;N" class="node">
+<title>N</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M411.5,-111C411.5,-111 260.5,-111 260.5,-111 254.5,-111 248.5,-105 248.5,-99 248.5,-99 248.5,-87 248.5,-87 248.5,-81 254.5,-75 260.5,-75 260.5,-75 411.5,-75 411.5,-75 417.5,-75 423.5,-81 423.5,-87 423.5,-87 423.5,-99 423.5,-99 423.5,-105 417.5,-111 411.5,-111"/>
+<text text-anchor="middle" x="336" y="-89.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Start a new input session</text>
+</g>
+<!-- F&#45;&gt;N -->
+<g id="edge5" class="edge">
+<title>F&#45;&gt;N</title>
+<path fill="none" stroke="#475569" d="M336,-147.81C336,-138.92 336,-127.91 336,-118.17"/>
+<polygon fill="#475569" stroke="#475569" points="338.45,-118.03 336,-111.03 333.55,-118.03 338.45,-118.03"/>
+</g>
+<!-- Q -->
+<g id="node&#45;Q" class="node">
+<title>Q</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M416,-38C416,-38 256,-38 256,-38 250,-38 244,-32 244,-26 244,-26 244,-12 244,-12 244,-6 250,0 256,0 256,0 416,0 416,0 422,0 428,-6 428,-12 428,-12 428,-26 428,-26 428,-32 422,-38 416,-38"/>
+<text text-anchor="middle" x="336" y="-22.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Composition continuity not</text>
+<text text-anchor="middle" x="336" y="-9.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">guaranteed</text>
+</g>
+<!-- N&#45;&gt;Q -->
+<g id="edge7" class="edge">
+<title>N&#45;&gt;Q</title>
+<path fill="none" stroke="#475569" d="M336,-74.94C336,-66.12 336,-55.19 336,-45.4"/>
+<polygon fill="#475569" stroke="#475569" points="338.45,-45.2 336,-38.2 333.55,-45.2 338.45,-45.2"/>
+</g>
+</g>
+</svg>

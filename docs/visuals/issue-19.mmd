@@ -1,0 +1,14 @@
+flowchart TD
+  V["TextView / EditText"] --> N["AccessibilityNodeInfo"]
+  C["Text / BasicTextField"] --> S["Semantics tree"]
+  S --> B["Compose accessibility bridge"]
+  B --> G["Virtual AccessibilityNodeInfo"]
+  N --> F["Android accessibility framework"]
+  G --> F
+  F --> T["Accessibility service"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class C,S,B apk
+  class V view
+  class N,G,F,T shared

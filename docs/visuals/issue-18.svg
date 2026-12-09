@@ -1,0 +1,137 @@
+<svg width="610pt" height="599pt"
+ viewBox="0.00 0.00 609.92 598.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 585.96)">
+<title>Briefing</title>
+<g id="clust1" class="cluster">
+<title>cluster_AP</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-301C20,-301 298,-301 298,-301 304,-301 310,-307 310,-313 310,-313 310,-553 310,-553 310,-559 304,-565 298,-565 298,-565 20,-565 20,-565 14,-565 8,-559 8,-553 8,-553 8,-313 8,-313 8,-307 14,-301 20,-301"/>
+<text text-anchor="middle" x="159" y="-551.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">App process — APK</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_FW</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M330,-222C330,-222 550,-222 550,-222 556,-222 562,-228 562,-234 562,-234 562,-453 562,-453 562,-459 556,-465 550,-465 550,-465 330,-465 330,-465 324,-465 318,-459 318,-453 318,-453 318,-234 318,-234 318,-228 324,-222 330,-222"/>
+<text text-anchor="middle" x="440" y="-451.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">App process — OS framework</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_SERVER</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M186,-114C186,-114 392,-114 392,-114 398,-114 404,-120 404,-126 404,-126 404,-193 404,-193 404,-199 398,-205 392,-205 392,-205 186,-205 186,-205 180,-205 174,-199 174,-193 174,-193 174,-126 174,-126 174,-120 180,-114 186,-114"/>
+<text text-anchor="middle" x="289" y="-191.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">system_server</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_IME</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M286,-8C286,-8 506,-8 506,-8 512,-8 518,-14 518,-20 518,-20 518,-85 518,-85 518,-91 512,-97 506,-97 506,-97 286,-97 286,-97 280,-97 274,-91 274,-85 274,-85 274,-20 274,-20 274,-14 280,-8 286,-8"/>
+<text text-anchor="middle" x="396" y="-83.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">IME process</text>
+</g>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M282,-528C282,-528 164,-528 164,-528 158,-528 152,-522 152,-516 152,-516 152,-504 152,-504 152,-498 158,-492 164,-492 164,-492 282,-492 282,-492 288,-492 294,-498 294,-504 294,-504 294,-516 294,-516 294,-522 288,-528 282,-528"/>
+<text text-anchor="middle" x="223" y="-506.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">AppCompatEditText</text>
+</g>
+<!-- E -->
+<g id="node&#45;E" class="node">
+<title>E</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M453,-428C453,-428 359,-428 359,-428 353,-428 347,-422 347,-416 347,-416 347,-404 347,-404 347,-398 353,-392 359,-392 359,-392 453,-392 453,-392 459,-392 465,-398 465,-404 465,-404 465,-416 465,-416 465,-422 459,-428 453,-428"/>
+<text text-anchor="middle" x="406" y="-406.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">EditText / Editor</text>
+</g>
+<!-- V&#45;&gt;E -->
+<g id="edge3" class="edge">
+<title>V&#45;&gt;E</title>
+<path fill="none" stroke="#475569" d="M260.53,-491.98C277.36,-484.11 297.36,-474.43 315,-465 334.34,-454.67 355.42,-442.23 372.42,-431.9"/>
+<polygon fill="#475569" stroke="#475569" points="373.79,-433.94 378.49,-428.2 371.24,-429.75 373.79,-433.94"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M119.5,-528C119.5,-528 36.5,-528 36.5,-528 30.5,-528 24.5,-522 24.5,-516 24.5,-516 24.5,-504 24.5,-504 24.5,-498 30.5,-492 36.5,-492 36.5,-492 119.5,-492 119.5,-492 125.5,-492 131.5,-498 131.5,-504 131.5,-504 131.5,-516 131.5,-516 131.5,-522 125.5,-528 119.5,-528"/>
+<text text-anchor="middle" x="78" y="-506.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">BasicTextField</text>
+</g>
+<!-- S -->
+<g id="node&#45;S" class="node">
+<title>S</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M191,-428C191,-428 43,-428 43,-428 37,-428 31,-422 31,-416 31,-416 31,-404 31,-404 31,-398 37,-392 43,-392 43,-392 191,-392 191,-392 197,-392 203,-398 203,-404 203,-404 203,-416 203,-416 203,-422 197,-428 191,-428"/>
+<text text-anchor="middle" x="117" y="-406.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">TextFieldState / selection</text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M84.79,-491.93C91.07,-476.15 100.47,-452.54 107.49,-434.89"/>
+<polygon fill="#475569" stroke="#475569" points="109.84,-435.61 110.15,-428.2 105.29,-433.8 109.84,-435.61"/>
+</g>
+<!-- CI -->
+<g id="node&#45;CI" class="node">
+<title>CI</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M247.5,-355C247.5,-355 70.5,-355 70.5,-355 64.5,-355 58.5,-349 58.5,-343 58.5,-343 58.5,-329 58.5,-329 58.5,-323 64.5,-317 70.5,-317 70.5,-317 247.5,-317 247.5,-317 253.5,-317 259.5,-323 259.5,-329 259.5,-329 259.5,-343 259.5,-343 259.5,-349 253.5,-355 247.5,-355"/>
+<text text-anchor="middle" x="159" y="-339.4" font-family="DejaVu Sans" font-size="12.00" fill="#172554">AndroidX input session / input</text>
+<text text-anchor="middle" x="159" y="-326.4" font-family="DejaVu Sans" font-size="12.00" fill="#172554">connection</text>
+</g>
+<!-- S&#45;&gt;CI -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;CI</title>
+<path fill="none" stroke="#475569" d="M126.95,-391.94C132.3,-382.78 138.97,-371.33 144.85,-361.26"/>
+<polygon fill="#475569" stroke="#475569" points="146.97,-362.48 148.38,-355.2 142.74,-360.01 146.97,-362.48"/>
+</g>
+<!-- P -->
+<g id="node&#45;P" class="node">
+<title>P</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M534.5,-274C534.5,-274 345.5,-274 345.5,-274 339.5,-274 333.5,-268 333.5,-262 333.5,-262 333.5,-250 333.5,-250 333.5,-244 339.5,-238 345.5,-238 345.5,-238 534.5,-238 534.5,-238 540.5,-238 546.5,-244 546.5,-250 546.5,-250 546.5,-262 546.5,-262 546.5,-268 540.5,-274 534.5,-274"/>
+<text text-anchor="middle" x="440" y="-252.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">InputConnection contract / IMM</text>
+</g>
+<!-- CI&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>CI&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M224.17,-316.91C268.43,-304.62 326.85,-288.41 371.75,-275.95"/>
+<polygon fill="#475569" stroke="#475569" points="372.46,-278.29 378.55,-274.06 371.15,-273.57 372.46,-278.29"/>
+</g>
+<!-- VI -->
+<g id="node&#45;VI" class="node">
+<title>VI</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M503.5,-354C503.5,-354 356.5,-354 356.5,-354 350.5,-354 344.5,-348 344.5,-342 344.5,-342 344.5,-330 344.5,-330 344.5,-324 350.5,-318 356.5,-318 356.5,-318 503.5,-318 503.5,-318 509.5,-318 515.5,-324 515.5,-330 515.5,-330 515.5,-342 515.5,-342 515.5,-348 509.5,-354 503.5,-354"/>
+<text text-anchor="middle" x="430" y="-332.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">EditableInputConnection</text>
+</g>
+<!-- E&#45;&gt;VI -->
+<g id="edge4" class="edge">
+<title>E&#45;&gt;VI</title>
+<path fill="none" stroke="#475569" d="M411.69,-391.94C414.75,-382.75 418.58,-371.25 421.95,-361.16"/>
+<polygon fill="#475569" stroke="#475569" points="424.3,-361.86 424.19,-354.44 419.65,-360.31 424.3,-361.86"/>
+</g>
+<!-- VI&#45;&gt;P -->
+<g id="edge5" class="edge">
+<title>VI&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M432.22,-317.69C433.59,-306.98 435.37,-293.08 436.89,-281.29"/>
+<polygon fill="#475569" stroke="#475569" points="439.33,-281.52 437.79,-274.26 434.47,-280.89 439.33,-281.52"/>
+</g>
+<!-- I -->
+<g id="node&#45;I" class="node">
+<title>I</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M376,-168C376,-168 202,-168 202,-168 196,-168 190,-162 190,-156 190,-156 190,-142 190,-142 190,-136 196,-130 202,-130 202,-130 376,-130 376,-130 382,-130 388,-136 388,-142 388,-142 388,-156 388,-156 388,-162 382,-168 376,-168"/>
+<text text-anchor="middle" x="289" y="-152.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">InputMethodManagerService</text>
+<text text-anchor="middle" x="289" y="-139.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">(session control)</text>
+</g>
+<!-- P&#45;&gt;I -->
+<g id="edge7" class="edge">
+<title>P&#45;&gt;I</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M415.4,-237.9C389.66,-219.99 349.13,-191.81 320.93,-172.2"/>
+<polygon fill="#475569" stroke="#475569" points="322.25,-170.14 315.11,-168.15 319.46,-174.16 322.25,-170.14"/>
+</g>
+<!-- K -->
+<g id="node&#45;K" class="node">
+<title>K</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M490,-60C490,-60 302,-60 302,-60 296,-60 290,-54 290,-48 290,-48 290,-36 290,-36 290,-30 296,-24 302,-24 302,-24 490,-24 490,-24 496,-24 502,-30 502,-36 502,-36 502,-48 502,-48 502,-54 496,-60 490,-60"/>
+<text text-anchor="middle" x="396" y="-38.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">InputMethodService / Keyboard</text>
+</g>
+<!-- I&#45;&gt;K -->
+<g id="edge8" class="edge">
+<title>I&#45;&gt;K</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M307.64,-129.71C325.92,-111.77 353.82,-84.4 373.36,-65.22"/>
+<polygon fill="#475569" stroke="#475569" points="375.36,-66.69 378.64,-60.04 371.93,-63.19 375.36,-66.69"/>
+</g>
+<!-- K&#45;&gt;P -->
+<g id="edge9" class="edge">
+<title>K&#45;&gt;P</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M399.59,-60.29C407.4,-97.91 425.95,-187.28 434.94,-230.61"/>
+<polygon fill="#475569" stroke="#475569" points="432.58,-231.3 436.4,-237.65 437.38,-230.3 432.58,-231.3"/>
+<text text-anchor="middle" x="506.5" y="-146.5" font-family="DejaVu Sans" font-size="10.00" fill="#334155">Editing commands via endpoint</text>
+</g>
+</g>
+</svg>

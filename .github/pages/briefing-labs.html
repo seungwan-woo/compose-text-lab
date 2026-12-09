@@ -1,0 +1,36 @@
+<div class="briefing-labs" aria-label="브라우저 개념 실험">
+<p>브라우저 개념 모델입니다. Android의 글꼴 변환, 접근성 트리, IME 또는 캐시를 실행하거나 계측하지 않습니다.</p>
+<section data-briefing-lab="focus">
+  <h3>편집과 포커스 복원</h3>
+  <label>창 이벤트 <select name="event"><option value="resize">같은 편집기의 크기 변경</option><option value="recreate">Activity 재생성</option><option value="process">프로세스 새로 시작</option></select></label>
+  <label><input type="checkbox" name="saved" checked> 편집 상태 저장</label>
+  <label><input type="checkbox" name="focus"> 복원 후 포커스 요청</label>
+  <output aria-live="polite"></output>
+</section>
+<section data-briefing-lab="semantics">
+  <h3>접근성 노드의 병합</h3>
+  <label>트리 <select name="tree"><option value="merged">Merged Semantics</option><option value="unmerged">Unmerged Semantics</option><option value="view">View 트리</option></select></label>
+  <output aria-live="polite"></output>
+</section>
+<section data-briefing-lab="autosize">
+  <h3>폭, FontScale과 AutoSize</h3>
+  <label>가용 폭 (모델 px) <input type="range" name="width" min="100" max="500" value="260"></label>
+  <label>FontScale (%) <input type="range" name="scale" min="100" max="200" step="10" value="130"></label>
+  <output aria-live="polite"></output>
+  <div class="autosize-sample" aria-hidden="true">Android Text Lab</div>
+</section>
+<section data-briefing-lab="variable">
+  <h3>Variable Font 축</h3>
+  <label>굵기 (wght) <input type="range" name="weight" min="100" max="900" value="400"></label>
+  <label>폭 (wdth) <input type="range" name="width" min="75" max="100" value="100"></label>
+  <label>기울기 (CSS 각도) <input type="range" name="slant" min="-15" max="15" value="0"></label>
+  <output aria-live="polite"></output>
+  <div class="variable-sample" aria-hidden="true">Android Text Lab</div>
+  <a href="../briefing-roboto-OFL.txt">Roboto 라이선스</a>
+</section>
+<section data-briefing-lab="cache">
+  <h3>글꼴 변경 관찰 순서</h3>
+  <label>변경 <select name="kind"><option value="draw">색만 변경</option><option value="font">FontFamily 변경</option><option value="system">OS 글꼴 설정 변경</option></select></label>
+  <output aria-live="polite"></output>
+</section>
+</div>

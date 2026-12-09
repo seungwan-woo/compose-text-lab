@@ -1,0 +1,73 @@
+<svg width="514pt" height="277pt"
+ viewBox="0.00 0.00 514.42 276.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 263.96)">
+<title>Briefing</title>
+<!-- E -->
+<g id="node&#45;E" class="node">
+<title>E</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M230.5,-251C230.5,-251 84.5,-251 84.5,-251 78.5,-251 72.5,-245 72.5,-239 72.5,-239 72.5,-227 72.5,-227 72.5,-221 78.5,-215 84.5,-215 84.5,-215 230.5,-215 230.5,-215 236.5,-215 242.5,-221 242.5,-227 242.5,-227 242.5,-239 242.5,-239 242.5,-245 236.5,-251 230.5,-251"/>
+<text text-anchor="middle" x="157.5" y="-229.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Editor text and selection</text>
+</g>
+<!-- G -->
+<g id="node&#45;G" class="node">
+<title>G</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M227,-180C227,-180 88,-180 88,-180 82,-180 76,-174 76,-168 76,-168 76,-156 76,-156 76,-150 82,-144 88,-144 88,-144 227,-144 227,-144 233,-144 239,-150 239,-156 239,-156 239,-168 239,-168 239,-174 233,-180 227,-180"/>
+<text text-anchor="middle" x="157.5" y="-158.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Caret / glyph geometry</text>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge1" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#475569" d="M157.5,-214.94C157.5,-206.63 157.5,-196.48 157.5,-187.37"/>
+<polygon fill="#475569" stroke="#475569" points="159.95,-187.34 157.5,-180.34 155.05,-187.34 159.95,-187.34"/>
+</g>
+<!-- S -->
+<g id="node&#45;S" class="node">
+<title>S</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M131,-109C131,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-85 0,-85 0,-79 6,-73 12,-73 12,-73 131,-73 131,-73 137,-73 143,-79 143,-85 143,-85 143,-97 143,-97 143,-103 137,-109 131,-109"/>
+<text text-anchor="middle" x="71.5" y="-87.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Editor internal scroll</text>
+</g>
+<!-- G&#45;&gt;S -->
+<g id="edge2" class="edge">
+<title>G&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M136.24,-143.94C124.87,-134.82 110.75,-123.49 98.6,-113.74"/>
+<polygon fill="#475569" stroke="#475569" points="99.81,-111.57 92.81,-109.1 96.74,-115.39 99.81,-111.57"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M314,-109C314,-109 175,-109 175,-109 169,-109 163,-103 163,-97 163,-97 163,-85 163,-85 163,-79 169,-73 175,-73 175,-73 314,-73 314,-73 320,-73 326,-79 326,-85 326,-85 326,-97 326,-97 326,-103 320,-109 314,-109"/>
+<text text-anchor="middle" x="244.5" y="-87.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">CursorAnchorInfo / IME</text>
+</g>
+<!-- G&#45;&gt;C -->
+<g id="edge5" class="edge">
+<title>G&#45;&gt;C</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M179.01,-143.94C190.61,-134.74 205.06,-123.28 217.42,-113.48"/>
+<polygon fill="#475569" stroke="#475569" points="218.98,-115.37 222.94,-109.1 215.93,-111.53 218.98,-115.37"/>
+</g>
+<!-- A -->
+<g id="node&#45;A" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M329,-38C329,-38 160,-38 160,-38 154,-38 148,-32 148,-26 148,-26 148,-12 148,-12 148,-6 154,0 160,0 160,0 329,0 329,0 335,0 341,-6 341,-12 341,-12 341,-26 341,-26 341,-32 335,-38 329,-38"/>
+<text text-anchor="middle" x="244.5" y="-22.4" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Ancestor visibility request (if</text>
+<text text-anchor="middle" x="244.5" y="-9.4" font-family="DejaVu Sans" font-size="12.00" fill="#172554">needed)</text>
+</g>
+<!-- S&#45;&gt;A -->
+<g id="edge3" class="edge">
+<title>S&#45;&gt;A</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M113.82,-72.88C137.79,-63.18 167.94,-50.98 193.24,-40.74"/>
+<polygon fill="#475569" stroke="#475569" points="194.33,-42.94 199.9,-38.05 192.49,-38.4 194.33,-42.94"/>
+</g>
+<!-- I -->
+<g id="node&#45;I" class="node">
+<title>I</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M476.5,-109C476.5,-109 358.5,-109 358.5,-109 352.5,-109 346.5,-103 346.5,-97 346.5,-97 346.5,-85 346.5,-85 346.5,-79 352.5,-73 358.5,-73 358.5,-73 476.5,-73 476.5,-73 482.5,-73 488.5,-79 488.5,-85 488.5,-85 488.5,-97 488.5,-97 488.5,-103 482.5,-109 476.5,-109"/>
+<text text-anchor="middle" x="417.5" y="-87.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Window / IME insets</text>
+</g>
+<!-- I&#45;&gt;A -->
+<g id="edge4" class="edge">
+<title>I&#45;&gt;A</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M375.18,-72.88C351.21,-63.18 321.06,-50.98 295.76,-40.74"/>
+<polygon fill="#475569" stroke="#475569" points="296.51,-38.4 289.1,-38.05 294.67,-42.94 296.51,-38.4"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,88 @@
+{
+  "issues": [
+    {
+      "number": 15,
+      "status": "published",
+      "guides": [
+        "oem-compatibility"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "4f876563f3dd6f0f1edd56da2c2f44e51a04808541a01337452b1f5d7239f858"
+    },
+    {
+      "number": 16,
+      "status": "published",
+      "guides": [
+        "measurement"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "67012c4d45a1410aba5c0342b91ccc45dcabd6b8215a3200604a3a021a658a7d"
+    },
+    {
+      "number": 17,
+      "status": "published",
+      "guides": [
+        "selection-toolbar",
+        "oem-compatibility"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "09cffbbc41f5a402287785ba11e4c3e0d1983ee350bcde550d24adae2d4cd29c"
+    },
+    {
+      "number": 18,
+      "status": "published",
+      "guides": [
+        "ime-composition",
+        "text-input"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "89992acacaf61e3256ce451d243504d21156d098e05aeb524ff39f0b690a5b45"
+    },
+    {
+      "number": 19,
+      "status": "published",
+      "guides": [
+        "text-accessibility"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "9b0f82c1a5d8bb7e51b14edc1f3e1731556c9d3f3cfb0bf27a4046bd2eb4800b"
+    },
+    {
+      "number": 20,
+      "status": "published",
+      "guides": [
+        "text-autosize"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "03f639034922fdb1e07f99a4e5a59604b6b80830e8acfef72bc5a030b5a1b327"
+    },
+    {
+      "number": 21,
+      "status": "published",
+      "guides": [
+        "text-performance"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "51c657ba2a9a7ad700f5008cb4b0461218ef03fb5e3562bc8a31295c9d669a08"
+    },
+    {
+      "number": 22,
+      "status": "missing-original",
+      "guides": [
+        "ime-composition",
+        "text-input"
+      ],
+      "original": "issue-summary-only"
+    },
+    {
+      "number": 23,
+      "status": "published",
+      "guides": [
+        "briefing-visuals",
+        "briefing-publication"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "950ec0cb275424b7ad9d4be4820b9a22d559cd20c968545dbd8ccd0806d5038a"
+    }
+  ]
+}

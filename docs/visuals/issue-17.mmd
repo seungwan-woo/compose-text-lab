@@ -1,0 +1,30 @@
+flowchart TD
+  subgraph APK["APK / AndroidX"]
+    V["AppCompatEditText"]
+    C["BasicTextField"]
+    C --> S["Compose selection and menu policy"]
+    S --> A["Android toolbar provider"]
+  end
+  subgraph FW["App process / Framework"]
+    V --> E["TextView / Editor"]
+    E --> P["SelectionActionModeHelper / menu policy"]
+    P --> M["Floating ActionMode"]
+    A -.-> M
+    M --> F["FloatingToolbar (observed source versions)"]
+    F --> L["LocalFloatingToolbarPopup (platform-dependent)"]
+    F -.-> R["RemoteFloatingToolbarPopup (historical)"]
+    L --> W["Local PopupWindow"]
+  end
+  subgraph SS["system_server — historical"]
+    R -.-> B["SelectionToolbarManagerService"]
+  end
+  subgraph RP["Remote renderer process — historical"]
+    B -.-> RS["SelectionToolbarRenderService"]
+    RS --> RT["RemoteSelectionToolbar"]
+  end
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class V,C,S,A apk
+  class E,P view
+  class M,F,L,R,W,B,RS,RT shared

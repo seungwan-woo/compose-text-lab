@@ -1,0 +1,13 @@
+flowchart TD
+  A["Typography / candidate sp"] --> B["Platform sp to px conversion (nonlinear when applicable)"]
+  S["System font scale"] --> B
+  B --> M["Measure with constraints"]
+  M --> F{"Fits?"}
+  F -->|No| C["Try another candidate or adapt layout"]
+  C --> A
+  F -->|Yes| D["Final layout"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class A,M,F,C,D apk
+  class S,B shared

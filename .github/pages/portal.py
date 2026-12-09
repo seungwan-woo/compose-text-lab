@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 from urllib.parse import quote, unquote, urlsplit
+from xml.etree import ElementTree
 
 from markdown_it import MarkdownIt
 import yaml
@@ -115,6 +116,8 @@ def render_fence(tokens, idx, options, env):
     lang = token.info.split()[0] if token.info.strip() else ""
     if lang == "mermaid":
         return f'<div class="diagram"><pre class="mermaid">{code}</pre></div>\n'
+    if lang == "briefing-labs":
+        return Path(__file__).with_name("briefing-labs.html").read_text(encoding="utf-8")
     if lang == "phone-offset-demo":
         return """<section class="offset-demo" data-offset>
 <h3>전화번호의 커서 위치</h3>
@@ -135,7 +138,8 @@ def shell(title, body, articles_nav, prefix="", search=""):
 <meta name="color-scheme" content="light">
 <title>{escape(title)} · Android Text Engineering</title>
 <link rel="stylesheet" href="{prefix}portal.css">
-<script type="module" src="{prefix}portal.js"></script></head><body>
+<script type="module" src="{prefix}portal.js"></script>
+<script type="module" src="{prefix}briefing-labs.js"></script></head><body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">Aa</span> Android Text Engineering</a>
 <form method="get" action="{prefix}index.html" role="search"><input type="search" name="q" placeholder="API, 클래스, 주제 검색" aria-label="문서 검색" value="{escape(search)}"><button type="submit" aria-label="검색">검색</button></form>
@@ -195,13 +199,66 @@ def check_links(output, entries):
                 raise ValueError(f"{source.name}: broken site anchor {link_url}")
 
 
+VISUAL_NAME = re.compile(r"issue-[1-9][0-9]*(?:-[a-z0-9]+)*\.(mmd|drawio|svg|png)")
+
+
+def validate_visual(name, content):
+    if len(content) > 3 * 1024 * 1024:
+        raise ValueError(f"Visual too large: {name}")
+    if name.endswith(".png"):
+        if not content.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"Invalid PNG: {name}")
+    elif name.endswith((".drawio", ".svg")):
+        if re.search(br"<!DOCTYPE|<!ENTITY|<\?xml-stylesheet", content, re.I):
+            raise ValueError(f"Unsafe XML declarations: {name}")
+        tree = ElementTree.fromstring(content)
+        if name.endswith(".svg"):
+            if tree.tag != "{http://www.w3.org/2000/svg}svg":
+                raise ValueError(f"Invalid SVG: {name}")
+            for node in tree.iter():
+                tag = node.tag.rsplit("}", 1)[-1].lower()
+                if tag in {"script", "foreignobject", "iframe", "style", "animate", "set", "image"} or tag.startswith("animate"):
+                    raise ValueError(f"Active SVG node {tag}: {name}")
+                for key, value in node.attrib.items():
+                    attr = key.rsplit("}", 1)[-1].lower()
+                    if attr == "base" or attr.startswith("on") or (attr in {"href", "src"} and not value.startswith("#")):
+                        raise ValueError(f"External or active SVG attribute: {name}")
+                    if "\\" in value or re.search(r"url\s*\(", value, re.I) and not re.fullmatch(r"url\(#[\w.-]+\)", value):
+                        raise ValueError(f"Unsafe SVG reference: {name}")
+        elif tree.tag != "mxfile" or not list(tree.iter("mxCell")):
+            raise ValueError(f"Expected editable Draw.io XML: {name}")
+    else:
+        content.decode("utf-8")
+
+
+def publish_visuals(output):
+    files = {}
+    for source in sorted((ROOT / "docs/visuals").glob("*")):
+        if source.is_symlink() or not source.is_file() or not VISUAL_NAME.fullmatch(source.name):
+            raise ValueError(f"Unapproved visual asset: {source.name}")
+        data = source.read_bytes()
+        validate_visual(source.name, data)
+        route = f"visuals/{source.name}"
+        target = output / route
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(data)
+        files[source] = route
+    return files
+
+
 def build(output, entries):
     output.mkdir(parents=True, exist_ok=True)
     (output / "guide").mkdir(exist_ok=True)
-    for name in ("portal.css", "portal.js"):
+    for name in ("portal.css", "portal.js", "briefing-labs.js"):
         (output / name).write_bytes(Path(__file__).with_name(name).read_bytes())
+    for source_name, target in (
+        ("app/src/main/res/font/lab_roboto_variable.ttf", "briefing-roboto.ttf"),
+        ("app/src/main/assets/licenses/roboto-OFL.txt", "briefing-roboto-OFL.txt"),
+    ):
+        (output / target).write_bytes((ROOT / source_name).read_bytes())
     lab = output / "lab" if (output / "lab/index.html").is_file() else None
-    paths = {path: meta["url"] for path, meta, _ in entries}
+    visuals = publish_visuals(output)
+    paths = {**visuals, **{path: meta["url"] for path, meta, _ in entries}}
     by_id = {meta["id"]: meta for _, meta, _ in entries}
     for path, meta, markdown in entries:
         tokens = MARKDOWN.parse(markdown)
@@ -248,6 +305,7 @@ def build(output, entries):
 <p id="search-status" aria-live="polite"></p></div><div class="cards">{"".join(cards)}</div></section>"""
     (output / "index.html").write_text(shell("기술 가이드", body, navigation(entries, lab)), encoding="utf-8")
     check_links(output, entries)
+    return {route: hashlib.sha256((output / route).read_bytes()).hexdigest() for route in visuals.values()}
 
 
 def main():
@@ -262,12 +320,13 @@ def main():
         path.write_text(index, encoding="utf-8")
     elif not path.is_file() or path.read_text(encoding="utf-8") != index:
         raise ValueError("Refresh docs/index.json with portal.py --write-index")
-    build(args.output, entries)
+    visuals = build(args.output, entries)
     (args.output / "index.json").write_text(index, encoding="utf-8")
     publication = {
         "schema_version": 1,
         "source_commit": REF,
         "index_sha256": hashlib.sha256(index.encode("utf-8")).hexdigest(),
+        "visuals": visuals,
     }
     (args.output / "publication.json").write_text(json.dumps(publication) + "\n", encoding="utf-8")
 

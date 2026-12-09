@@ -1,0 +1,162 @@
+<svg width="1156pt" height="455pt"
+ viewBox="0.00 0.00 1155.92 454.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 441.96)">
+<title>Briefing</title>
+<g id="clust1" class="cluster">
+<title>cluster_APP</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M672,-251C672,-251 1110,-251 1110,-251 1116,-251 1122,-257 1122,-263 1122,-263 1122,-409 1122,-409 1122,-415 1116,-421 1110,-421 1110,-421 672,-421 672,-421 666,-421 660,-415 660,-409 660,-409 660,-263 660,-263 660,-257 666,-251 672,-251"/>
+<text text-anchor="middle" x="891" y="-407.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">App process — APK&#45;bundled code</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_FW</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-107C20,-107 640,-107 640,-107 646,-107 652,-113 652,-119 652,-119 652,-328 652,-328 652,-334 646,-340 640,-340 640,-340 20,-340 20,-340 14,-340 8,-334 8,-328 8,-328 8,-119 8,-119 8,-113 14,-107 20,-107"/>
+<text text-anchor="middle" x="330" y="-326.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">App process — OS Framework binaries</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_N</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M48,-8C48,-8 240,-8 240,-8 246,-8 252,-14 252,-20 252,-20 252,-87 252,-87 252,-93 246,-99 240,-99 240,-99 48,-99 48,-99 42,-99 36,-93 36,-87 36,-87 36,-20 36,-20 36,-14 42,-8 48,-8"/>
+<text text-anchor="middle" x="144" y="-85.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Native platform</text>
+</g>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M872,-384C872,-384 688,-384 688,-384 682,-384 676,-378 676,-372 676,-372 676,-360 676,-360 676,-354 682,-348 688,-348 688,-348 872,-348 872,-348 878,-348 884,-354 884,-360 884,-360 884,-372 884,-372 884,-378 878,-384 872,-384"/>
+<text text-anchor="middle" x="780" y="-362.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">View app / AppCompatEditText</text>
+</g>
+<!-- T -->
+<g id="node&#45;T" class="node">
+<title>T</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M493.5,-303C493.5,-303 382.5,-303 382.5,-303 376.5,-303 370.5,-297 370.5,-291 370.5,-291 370.5,-279 370.5,-279 370.5,-273 376.5,-267 382.5,-267 382.5,-267 493.5,-267 493.5,-267 499.5,-267 505.5,-273 505.5,-279 505.5,-279 505.5,-291 505.5,-291 505.5,-297 499.5,-303 493.5,-303"/>
+<text text-anchor="middle" x="438" y="-281.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">TextView / EditText</text>
+</g>
+<!-- V&#45;&gt;T -->
+<g id="edge3" class="edge">
+<title>V&#45;&gt;T</title>
+<path fill="none" stroke="#475569" d="M692.13,-347.96C679.65,-345.39 666.99,-342.69 655,-340 606.56,-329.13 552.36,-315.65 510.25,-304.87"/>
+<polygon fill="#475569" stroke="#475569" points="510.72,-302.47 503.33,-303.1 509.51,-307.21 510.72,-302.47"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M1093.5,-384C1093.5,-384 916.5,-384 916.5,-384 910.5,-384 904.5,-378 904.5,-372 904.5,-372 904.5,-360 904.5,-360 904.5,-354 910.5,-348 916.5,-348 916.5,-348 1093.5,-348 1093.5,-348 1099.5,-348 1105.5,-354 1105.5,-360 1105.5,-360 1105.5,-372 1105.5,-372 1105.5,-378 1099.5,-384 1093.5,-384"/>
+<text text-anchor="middle" x="1005" y="-362.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Compose app / BasicTextField</text>
+</g>
+<!-- S -->
+<g id="node&#45;S" class="node">
+<title>S</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M1075.5,-303C1075.5,-303 926.5,-303 926.5,-303 920.5,-303 914.5,-297 914.5,-291 914.5,-291 914.5,-279 914.5,-279 914.5,-273 920.5,-267 926.5,-267 926.5,-267 1075.5,-267 1075.5,-267 1081.5,-267 1087.5,-273 1087.5,-279 1087.5,-279 1087.5,-291 1087.5,-291 1087.5,-297 1081.5,-303 1075.5,-303"/>
+<text text-anchor="middle" x="1001" y="-281.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">TextFieldState / Selection</text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M1004.13,-347.86C1003.58,-336.88 1002.85,-322.48 1002.23,-310.33"/>
+<polygon fill="#475569" stroke="#475569" points="1004.67,-309.98 1001.87,-303.11 999.77,-310.22 1004.67,-309.98"/>
+</g>
+<!-- P -->
+<g id="node&#45;P" class="node">
+<title>P</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M879,-303C879,-303 695,-303 695,-303 689,-303 683,-297 683,-291 683,-291 683,-279 683,-279 683,-273 689,-267 695,-267 695,-267 879,-267 879,-267 885,-267 891,-273 891,-279 891,-279 891,-291 891,-291 891,-297 885,-303 879,-303"/>
+<text text-anchor="middle" x="787" y="-281.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">AndroidParagraph / TextLayout</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge2" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M930.28,-347.93C921.69,-345.5 913.11,-342.84 905,-340 878.1,-330.57 848.97,-317.28 826.38,-306.24"/>
+<polygon fill="#475569" stroke="#475569" points="827.26,-303.93 819.89,-303.04 825.09,-308.33 827.26,-303.93"/>
+</g>
+<!-- I -->
+<g id="node&#45;I" class="node">
+<title>I</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M513.5,-159C513.5,-159 378.5,-159 378.5,-159 372.5,-159 366.5,-153 366.5,-147 366.5,-147 366.5,-135 366.5,-135 366.5,-129 372.5,-123 378.5,-123 378.5,-123 513.5,-123 513.5,-123 519.5,-123 525.5,-129 525.5,-135 525.5,-135 525.5,-147 525.5,-147 525.5,-153 519.5,-159 513.5,-159"/>
+<text text-anchor="middle" x="446" y="-137.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">InputConnection / IMM</text>
+</g>
+<!-- S&#45;&gt;I -->
+<g id="edge11" class="edge">
+<title>S&#45;&gt;I</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M952.17,-266.98C935.97,-261.58 917.79,-255.77 901,-251 774.02,-214.91 624.89,-180.71 532.91,-160.55"/>
+<polygon fill="#475569" stroke="#475569" points="533.2,-158.11 525.84,-159 532.16,-162.89 533.2,-158.11"/>
+</g>
+<!-- L -->
+<g id="node&#45;L" class="node">
+<title>L</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M624,-232C624,-232 458,-232 458,-232 452,-232 446,-226 446,-220 446,-220 446,-206 446,-206 446,-200 452,-194 458,-194 458,-194 624,-194 624,-194 630,-194 636,-200 636,-206 636,-206 636,-220 636,-220 636,-226 630,-232 624,-232"/>
+<text text-anchor="middle" x="541" y="-216.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">StaticLayout / BoringLayout</text>
+<text text-anchor="middle" x="541" y="-203.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">(eligible cases)</text>
+</g>
+<!-- P&#45;&gt;L -->
+<g id="edge7" class="edge">
+<title>P&#45;&gt;L</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M727.14,-266.97C692.19,-257.02 647.92,-244.42 611.32,-234.01"/>
+<polygon fill="#475569" stroke="#475569" points="611.98,-231.65 604.58,-232.09 610.64,-236.36 611.98,-231.65"/>
+</g>
+<!-- E -->
+<g id="node&#45;E" class="node">
+<title>E</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M413.5,-231C413.5,-231 256.5,-231 256.5,-231 250.5,-231 244.5,-225 244.5,-219 244.5,-219 244.5,-207 244.5,-207 244.5,-201 250.5,-195 256.5,-195 256.5,-195 413.5,-195 413.5,-195 419.5,-195 425.5,-201 425.5,-207 425.5,-207 425.5,-219 425.5,-219 425.5,-225 419.5,-231 413.5,-231"/>
+<text text-anchor="middle" x="335" y="-209.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">Editor / OEM widget policy</text>
+</g>
+<!-- T&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>T&#45;&gt;E</title>
+<path fill="none" stroke="#475569" d="M412.8,-266.88C398.71,-257.3 381.03,-245.28 366.09,-235.13"/>
+<polygon fill="#475569" stroke="#475569" points="367.46,-233.1 360.29,-231.19 364.71,-237.15 367.46,-233.1"/>
+</g>
+<!-- T&#45;&gt;L -->
+<g id="edge5" class="edge">
+<title>T&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M463.2,-266.88C476.75,-257.67 493.62,-246.2 508.18,-236.31"/>
+<polygon fill="#475569" stroke="#475569" points="509.85,-238.13 514.26,-232.17 507.1,-234.08 509.85,-238.13"/>
+</g>
+<!-- D -->
+<g id="node&#45;D" class="node">
+<title>D</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M212,-232C212,-232 36,-232 36,-232 30,-232 24,-226 24,-220 24,-220 24,-206 24,-206 24,-200 30,-194 36,-194 36,-194 212,-194 212,-194 218,-194 224,-200 224,-206 224,-206 224,-220 224,-220 224,-226 218,-232 212,-232"/>
+<text text-anchor="middle" x="124" y="-216.4" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">DynamicLayout (eligible View</text>
+<text text-anchor="middle" x="124" y="-203.4" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">text)</text>
+</g>
+<!-- T&#45;&gt;D -->
+<g id="edge6" class="edge">
+<title>T&#45;&gt;D</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M370.25,-268.9C323.93,-258.57 262.1,-244.79 211.97,-233.61"/>
+<polygon fill="#475569" stroke="#475569" points="212.35,-231.19 204.98,-232.05 211.28,-235.97 212.35,-231.19"/>
+</g>
+<!-- E&#45;&gt;I -->
+<g id="edge10" class="edge">
+<title>E&#45;&gt;I</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M362.15,-194.88C377.34,-185.3 396.39,-173.28 412.5,-163.13"/>
+<polygon fill="#475569" stroke="#475569" points="414.13,-165 418.74,-159.19 411.51,-160.85 414.13,-165"/>
+</g>
+<!-- F -->
+<g id="node&#45;F" class="node">
+<title>F</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M203,-159C203,-159 85,-159 85,-159 79,-159 73,-153 73,-147 73,-147 73,-135 73,-135 73,-129 79,-123 85,-123 85,-123 203,-123 203,-123 209,-123 215,-129 215,-135 215,-135 215,-147 215,-147 215,-153 209,-159 203,-159"/>
+<text text-anchor="middle" x="144" y="-137.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">TextPaint / Typeface</text>
+</g>
+<!-- L&#45;&gt;F -->
+<g id="edge8" class="edge">
+<title>L&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M445.91,-195.23C377.41,-183.15 286.11,-167.06 221.91,-155.74"/>
+<polygon fill="#475569" stroke="#475569" points="222.32,-153.32 215.01,-154.52 221.47,-158.15 222.32,-153.32"/>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge9" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M129.15,-193.97C131.59,-185.45 134.53,-175.16 137.15,-165.99"/>
+<polygon fill="#475569" stroke="#475569" points="139.51,-166.65 139.07,-159.24 134.79,-165.3 139.51,-166.65"/>
+</g>
+<!-- M -->
+<g id="node&#45;M" class="node">
+<title>M</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M224,-62C224,-62 64,-62 64,-62 58,-62 52,-56 52,-50 52,-50 52,-36 52,-36 52,-30 58,-24 64,-24 64,-24 224,-24 224,-24 230,-24 236,-30 236,-36 236,-36 236,-50 236,-50 236,-56 230,-62 224,-62"/>
+<text text-anchor="middle" x="144" y="-46.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Platform font, shaping and</text>
+<text text-anchor="middle" x="144" y="-33.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">drawing components</text>
+</g>
+<!-- F&#45;&gt;M -->
+<g id="edge12" class="edge">
+<title>F&#45;&gt;M</title>
+<path fill="none" stroke="#475569" d="M144,-122.84C144,-108.06 144,-86.52 144,-69.68"/>
+<polygon fill="#475569" stroke="#475569" points="146.45,-69.32 144,-62.32 141.55,-69.32 146.45,-69.32"/>
+</g>
+</g>
+</svg>

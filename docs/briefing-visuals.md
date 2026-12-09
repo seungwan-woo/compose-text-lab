@@ -1,0 +1,101 @@
+---
+id: briefing-visuals
+title: "브리핑 도식과 브라우저 실험"
+summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도식을 열람하고 개념 모델을 조작합니다."
+category: briefings
+language: ko
+created: "2026-12-09"
+last_verified: null
+verification:
+  source: false
+  build: false
+  emulator: false
+  samsung_device: false
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache"]
+related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication"]
+---
+
+# 브리핑 도식과 브라우저 실험
+
+[Issue #23](https://github.com/seungwan-woo/compose-text-lab/issues/23)의 시각 자료를 표준 웹과 편집 가능한 파일로 재구성했습니다. 상세 기술 근거와 적용 버전은 각 정본 문서에 있습니다. APK 경로는 파랑, View 전용 경로는 빨강, 공유 플랫폼 경로는 초록으로 표현하며 노드의 이름과 그룹으로도 구분합니다. 원격 선택 툴바 그림은 과거의 조건부 AOSP 경로를 보여줍니다.
+
+## 브라우저 개념 실험
+
+```briefing-labs
+```
+
+## 정적 도식
+
+Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습니다. `.mmd`는 Mermaid 원본이며, `.drawio`는 diagrams.net에서 편집할 수 있는 파일입니다.
+
+### APK와 OEM Framework 경계
+
+![APK와 OEM Framework 경계](visuals/issue-15.svg)
+
+[Mermaid](visuals/issue-15.mmd) · [Draw.io](visuals/issue-15.drawio) · [SVG](visuals/issue-15.svg) · [PNG](visuals/issue-15.png)
+
+### DynamicLayout과 공유 레이아웃
+
+![DynamicLayout과 공유 레이아웃](visuals/issue-16.svg)
+
+[Mermaid](visuals/issue-16.mmd) · [Draw.io](visuals/issue-16.drawio) · [SVG](visuals/issue-16.svg) · [PNG](visuals/issue-16.png)
+
+### 선택 정책과 원격 툴바 렌더링
+
+![선택 정책과 원격 툴바 렌더링](visuals/issue-17.svg)
+
+[Mermaid](visuals/issue-17.mmd) · [Draw.io](visuals/issue-17.drawio) · [SVG](visuals/issue-17.svg) · [PNG](visuals/issue-17.png)
+
+### 편집 상태와 IME 연결
+
+![편집 상태와 IME 연결](visuals/issue-18.svg)
+
+[Mermaid](visuals/issue-18.mmd) · [Draw.io](visuals/issue-18.drawio) · [SVG](visuals/issue-18.svg) · [PNG](visuals/issue-18.png)
+
+### 창 변경과 상태 복원
+
+![창 변경과 상태 복원](visuals/issue-18-focus.svg)
+
+[Mermaid](visuals/issue-18-focus.mmd) · [Draw.io](visuals/issue-18-focus.drawio) · [SVG](visuals/issue-18-focus.svg) · [PNG](visuals/issue-18-focus.png)
+
+### Semantics와 가상 접근성 노드
+
+![Semantics와 가상 접근성 노드](visuals/issue-19.svg)
+
+[Mermaid](visuals/issue-19.mmd) · [Draw.io](visuals/issue-19.drawio) · [SVG](visuals/issue-19.svg) · [PNG](visuals/issue-19.png)
+
+### AutoSize와 FontScale
+
+![AutoSize와 FontScale](visuals/issue-20.svg)
+
+[Mermaid](visuals/issue-20.mmd) · [Draw.io](visuals/issue-20.drawio) · [SVG](visuals/issue-20.svg) · [PNG](visuals/issue-20.png)
+
+### 폰트 해석과 fallback
+
+![폰트 해석과 fallback](visuals/issue-21.svg)
+
+[Mermaid](visuals/issue-21.mmd) · [Draw.io](visuals/issue-21.drawio) · [SVG](visuals/issue-21.svg) · [PNG](visuals/issue-21.png)
+
+### 글꼴 캐시 무효화
+
+![글꼴 캐시 무효화](visuals/issue-21-cache.svg)
+
+[Mermaid](visuals/issue-21-cache.mmd) · [Draw.io](visuals/issue-21-cache.drawio) · [SVG](visuals/issue-21-cache.svg) · [PNG](visuals/issue-21-cache.png)
+
+### 커서 좌표·손글씨·BringIntoView의 검증 범위
+
+![커서 좌표·손글씨·BringIntoView의 검증 범위](visuals/issue-22.svg)
+
+[Mermaid](visuals/issue-22.mmd) · [Draw.io](visuals/issue-22.drawio) · [SVG](visuals/issue-22.svg) · [PNG](visuals/issue-22.png)
+
+### Issue에서 Pages 발행까지
+
+![Issue에서 Pages 발행까지](visuals/issue-23.svg)
+
+[Mermaid](visuals/issue-23.mmd) · [Draw.io](visuals/issue-23.drawio) · [SVG](visuals/issue-23.svg) · [PNG](visuals/issue-23.png)
+
+## 원본과 검증 상태
+
+도식은 Issue에 남아 있는 공개 요약과 Mermaid를 바탕으로 재구성한 것입니다. 과거 브리핑의 원본 이미지, Draw.io 파일 및 인터랙티브 구현은 확보되지 않았습니다. #22의 세 회차도 전체 원문이 없어 [IME 정본](ime-composition.md)의 공개 근거와 별도로 추적합니다. 브라우저 조작 결과는 Android·One UI 실측, Kotlin 컴파일 결과 또는 OEM 구현의 증거로 사용하지 않습니다.
+
+도식과 시뮬레이터는 일반 PR에서 검토합니다. 원고 자동화의 `docs/*.md` 제한이 적용되므로 Issue 본문에서 SVG나 JavaScript를 내려받아 실행하거나 게시하지 않습니다. [자료 전달과 발행](briefing-publication.md)

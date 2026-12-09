@@ -1,0 +1,10 @@
+flowchart LR
+  A["Accessible session material"] --> B["Canonical Markdown / Mermaid"]
+  A --> C["Reviewed diagram assets"]
+  A --> D["Standalone concept labs"]
+  B --> P["Publication PR"]
+  C --> P
+  D --> P
+  P --> V["Render / link / security checks"]
+  V --> O["Owner approval"]
+  O --> G["Pages + publication verification"]
