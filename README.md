@@ -79,6 +79,18 @@ Android CI는 JVM 단위 테스트, Android Lint, debug APK와 테스트 APK 빌
 
 정기 기술 브리핑은 [자료 전달과 Pages 발행](docs/briefing-publication.md) 절차를 따릅니다.
 
+### 클론에서 AI 지식 검색
+
+Git과 Python 3가 있는 환경에서 저장소를 클론한 뒤, 그 디렉터리를 Codex로 열고 `$compose-text-knowledge`를 호출합니다. 다른 도구에서도 [저장소 스킬](.agents/skills/compose-text-knowledge/SKILL.md)을 읽거나 검색 도구를 직접 실행할 수 있습니다.
+
+```bash
+git clone https://github.com/seungwan-woo/compose-text-lab.git
+cd compose-text-lab
+python3 .agents/skills/compose-text-knowledge/scripts/context.py --query "TextAutoSize FontScale"
+```
+
+새 질문의 첫 조회는 `origin/main`을 가져옵니다. 이어지는 원문 확인은 출력된 SHA에 고정하므로 현재 브랜치와 로컬 편집을 유지하면서 같은 버전의 인덱스와 Markdown을 읽습니다.
+
 ```bash
 python -m pip install -r .github/pages/requirements.txt
 python .github/pages/portal.py --output build/knowledge-portal --write-index
