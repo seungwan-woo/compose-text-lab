@@ -32,7 +32,7 @@ related: ["briefings", "validation"]
 3. 저장소 소유자는 공개 범위, 고유 문서 ID, 출처, Kotlin 스니펫의 검증 표시를 검토합니다. 다음 정기 실행에서 발행하려면 해당 PR의 현재 커밋을 GitHub에서 승인합니다. 바로 발행하려면 소유자가 **Briefing publication**을 수동 실행하며 `pull_request`와 검토한 전체 `head_sha`를 지정합니다. 발행 작업은 그 커밋을 재검증하고 병합한 뒤 Pages를 요청합니다.
 4. [Knowledge portal](https://github.com/seungwan-woo/compose-text-lab/actions/workflows/pages.yml)에서 배포를 확인합니다. 공개 `publication.json`의 커밋과 `index.json`을 대조하고 신규 문서와 Android APK 주소가 열리는지 검사합니다. [공개 포털](https://seungwan-woo.github.io/compose-text-lab/)
 
-GitHub의 발행 작업은 매일 09:20 한국 시간에 시작하도록 예약되어 있습니다. 수집할 원고와 승인 대기 PR이 없으면 변경 없이 종료합니다. 기존 ChatGPT 작성 작업에는 [예약 브리핑 지시](templates/recurring-briefing.md)를 추가할 수 있습니다.
+GitHub의 발행 작업은 매일 09:30 한국 시간에 시작하도록 예약되어 있습니다. 수집할 원고와 승인 대기 PR이 없으면 변경 없이 종료합니다. 기존 ChatGPT 작성 작업에는 [예약 브리핑 지시](templates/recurring-briefing.md)를 추가할 수 있습니다.
 
 병합 후 배포 단계가 실패하면 같은 PR을 다시 병합할 필요 없이 **Knowledge portal**을 `main`에서 수동 실행하고 공개 커밋을 확인합니다.
 
@@ -52,6 +52,10 @@ gh workflow run briefing-publication.yml --ref main -f pull_request=PR_NUMBER -f
 `main`에 후속 커밋이 쌓인 뒤의 재배포는 최신 `main`을 대상으로 Knowledge portal을 실행합니다.
 
 ## Issue 접수와 배포 후 마감
+
+Codex 예약 작업은 공개 가능한 기술 원고를 작성하여 Issue로 등록합니다. 저장소의 **Briefing publication**은 오전 09:30 한국 시간에 미처리 Issue를 확인하고, 검토한 `briefing/inbox` 원고와 승인된 발행 PR을 처리합니다. 기술 내용을 검증해 정본 원고로 옮기는 작업은 Codex 편집 작업 또는 담당자 검토에서 수행합니다. Issue 등록과 별도로 편집을 예약한다면 Issue 등록 후, 발행 체크 전에 실행합니다.
+
+채택한 Issue에는 기존 정본 ID, 검색 키워드, 공식 출처와 검증 상태를 연결합니다. 정본 Markdown과 인덱스를 함께 PR로 반영하면 Pages 가이드와 클론의 [AI 지식 검색 스킬](../.agents/skills/compose-text-knowledge/SKILL.md)이 같은 원문을 사용합니다. Pages는 배포가 끝난 SHA를, AI 스킬은 새 질문의 첫 조회에서 가져온 `origin/main` SHA를 표시합니다.
 
 1. 공개 가능한 이관 원고로 `[Briefing inbox]` 접두어를 붙인 Issue를 게시합니다. 과거 전체 원문, 발췌·요약, 원본 첨부의 확보 여부를 각각 표시합니다. 정기 작업은 열린 Issue의 제목·작성자·본문 해시를 확인하고 검토 목록을 표시합니다. 원고 자체는 담당자가 읽고 기존 정본에 통합합니다.
 2. 정적 그림이나 웹 도구는 별도 일반 PR에서 검토합니다. 공개 가능성을 확인한 원고만 `briefing/inbox`에 제출합니다. 자동 작업이 Issue 본문을 곧바로 발행하거나 거기에 포함된 HTML·JavaScript를 실행하지 않습니다.

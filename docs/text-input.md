@@ -11,8 +11,8 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["BasicTextField", "TextFieldState", "TextFieldValue", "InputTransformation", "OutputTransformation", "InputFilter", "TextWatcher", "InputConnection", "IME", "EditorInfo"]
-related: ["selection-toolbar", "multilingual-lines", "ime-composition", "undo-redo", "hardware-keyboard", "oem-compatibility"]
+keywords: ["BasicTextField", "TextFieldState", "TextFieldValue", "InputTransformation", "OutputTransformation", "InputFilter", "TextWatcher", "InputConnection", "IME", "EditorInfo", "BasicSecureTextField", "TextObfuscationMode", "PasswordTransformationMethod", "TEXT_SHOW_PASSWORD"]
+related: ["selection-toolbar", "multilingual-lines", "ime-composition", "undo-redo", "hardware-keyboard", "oem-compatibility", "autofill"]
 ---
 
 # 텍스트 입력 변환과 IME
@@ -211,6 +211,64 @@ Android 14(API 34)부터 플랫폼은 지원되는 IME와 필기 입력을 연�
 OEM IME 또는 플랫폼 필기 진입 계층의 변경은 두 툴킷의 기존 APK에 영향을 줄 수 있습니다. 특정 제스처를 처리하는 `EditText` 구현 변경은 해당 기능을 AndroidX 코드에서 따로 처리하는 기존 Compose APK에 그대로 적용되지 않을 수 있습니다. 물리적 스타일러스와 지원 IME로 텍스트 입력·선택·삭제를 따로 확인하고, 터치 이벤트만 보낸 에뮬레이터 결과를 스타일러스 실기기 결과와 구분합니다.
 
 이 절과 스크롤 절은 [이슈 #22](https://github.com/seungwan-woo/compose-text-lab/issues/22)의 요약을 참고한 별도 공개 소스 분석입니다. Stylus Handwriting 및 Scroll & BringIntoView 회차의 전체 원문과 원본 자료는 미확보입니다. 신규 예제는 별도로 빌드하지 않았으며 에뮬레이터·삼성 단말 검증도 수행하지 않았습니다.
+
+## 보안 입력의 표시 정책
+
+비밀번호 표시와 편집 권한은 별개입니다. 기본 마스킹을 적용해도 원문은 편집 상태와 메모리에 존재합니다. 복사·잘라내기 정책, 상태 저장, Autofill, 화면 캡처는 각각 점검합니다. [공개 원고 #26](https://github.com/seungwan-woo/compose-text-lab/issues/26)
+
+```mermaid
+flowchart LR
+    V["EditText"] --> T["PasswordTransformationMethod"]
+    C["BasicSecureTextField"] --> O["TextObfuscationMode"]
+    T --> D["표시 문자열"]
+    O --> D
+    V --> E["Editor 편집 정책"]
+    C --> P["Secure Field 편집 정책"]
+```
+
+| 기능 | View | Compose |
+| --- | --- | --- |
+| 입력 상태 | `Editable` | `TextFieldState` |
+| 비밀번호 입력과 마스크 | `TYPE_TEXT_VARIATION_PASSWORD` 및 `PasswordTransformationMethod` | `BasicSecureTextField`와 `TextObfuscationMode` |
+| 마지막 문자 표시 | 플랫폼 설정과 transformation 구현에 의존 | 앱에 번들한 Foundation 버전의 모드에 의존 |
+| 복사·잘라내기 | `TextView`·`Editor`의 정책 | Foundation 1.10.0의 SecureField는 기본 텍스트 메뉴·편집 단축키에서 차단 |
+
+현재 공개 `TextObfuscationMode.System` 문서는 SDK 37 이상에서 터치·물리 키보드의 표시 설정을 구분하며 이전 SDK에서 `Settings.System.TEXT_SHOW_PASSWORD`를 따른다고 설명합니다. 저장소에 고정한 Foundation 1.10.0 소스에는 `System`이 없고, Android의 `RevealLastTyped` 구현이 `TEXT_SHOW_PASSWORD`를 관찰합니다. 현재 문서의 `RevealLastTyped` 설명을 이전 APK에 그대로 적용하면 결과가 달라질 수 있습니다. 표시를 항상 숨기는 Compose 예제는 `Hidden`을 지정합니다.
+
+```kotlin
+import androidx.compose.foundation.text.BasicSecureTextField
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+
+@Composable
+fun SecureProbe() {
+    val state = remember { TextFieldState() }
+    BasicSecureTextField(state = state, textObfuscationMode = TextObfuscationMode.Hidden)
+}
+```
+
+```kotlin
+import android.content.Context
+import android.text.InputType
+import android.text.method.PasswordTransformationMethod
+import android.widget.EditText
+
+fun passwordProbe(context: Context) = EditText(context).apply {
+    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+    transformationMethod = PasswordTransformationMethod.getInstance()
+    isSaveEnabled = false
+}
+```
+
+View 예제는 플랫폼 기본 표시 정책을 따릅니다. 두 예제는 편집 값의 기본 상태 저장을 줄이지만 앱이 별도로 값을 저장하거나 노출하는 경로까지 제어하지는 않습니다. 기존 3P APK의 영향은 OEM 변경 계층에 따라 다릅니다. `Editor` 전용 변경의 영향과 시스템 설정·IME 계약의 영향은 동일 APK를 사용해 따로 관찰합니다. 합성 문자열과 표시 설정 on/off, 터치·물리 키보드, 포커스 상실, 접근성 password 속성, [Autofill](autofill.md), [선택 메뉴](selection-toolbar.md)를 교차 점검합니다.
+
+검증 범위는 공식 API 문서와 Foundation 1.10.0 소스입니다. 이 스니펫에는 컴파일·에뮬레이터·휴대전화 실행 결과가 없습니다.
+
+- [TextObfuscationMode 공식 API](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextObfuscationMode)
+- [Foundation 1.10.0 Android 소스 JAR](https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0-sources.jar)
+- [PasswordTransformationMethod 공식 API](https://developer.android.com/reference/android/text/method/PasswordTransformationMethod)
 
 ## 공식 참고
 

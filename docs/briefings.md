@@ -72,3 +72,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
+
+## Issue #26 · 보안 입력
+
+[Secure TextField와 시스템 비밀번호 표시 정책](text-input.md#보안-입력의-표시-정책)을 기존 입력 정본에 통합했습니다. 최신 API 문서와 저장소의 Foundation 1.10.0 동작을 구분합니다. [공개 원고](https://github.com/seungwan-woo/compose-text-lab/issues/26)

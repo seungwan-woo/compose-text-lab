@@ -531,7 +531,11 @@
         "TextWatcher",
         "InputConnection",
         "IME",
-        "EditorInfo"
+        "EditorInfo",
+        "BasicSecureTextField",
+        "TextObfuscationMode",
+        "PasswordTransformationMethod",
+        "TEXT_SHOW_PASSWORD"
       ],
       "related": [
         "selection-toolbar",
@@ -539,7 +543,8 @@
         "ime-composition",
         "undo-redo",
         "hardware-keyboard",
-        "oem-compatibility"
+        "oem-compatibility",
+        "autofill"
       ],
       "source": "docs/text-input.md",
       "url": "guide/text-input.html"

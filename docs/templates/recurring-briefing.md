@@ -18,3 +18,17 @@
 ```
 
 [브리핑 자료 전달과 Pages 발행](../briefing-publication.md)
+
+## Issue 등록과 편집을 따로 예약할 때
+
+**원고 작성 작업**에서는 분석한 공개 원고를 제목이 `[Briefing inbox]`로 시작하는 Issue로 제출합니다. 본문에 공개 출처, 확인일, 검증 범위, 관련 문서 ID를 남깁니다. 같은 원고의 열린 Issue가 있으면 기존 원고를 갱신합니다.
+
+**Codex 편집 작업**에는 아래 지시를 사용합니다. 작성 작업이 끝난 뒤, 매일 오전 9시 30분(한국 시간) 발행 점검 전에 배치합니다.
+
+```text
+seungwan-woo/compose-text-lab의 최신 main에서 AGENTS.md와 발행 가이드를 읽고, 열린 [Briefing inbox] Issue를 조회한다. docs/issue-inbox.json, docs/index.json, docs/briefings.md와 비교해 이미 반영된 원고와 원문을 확보하지 못한 자료를 확인한다.
+
+공개 가능한 근거를 공식 출처로 대조한다. 채택한 내용은 기존 정본 Markdown에 통합하고, 관련 주제가 없으면 새 문서를 작성한다. 발행 이력과 검색 키워드를 갱신하고 출처, 빌드, 에뮬레이터, 실기기 각각의 확인 상태를 적는다. 기존 앱과 APK, 실험 결과는 보존한다.
+
+원고의 변경 범위에 따라 검토된 Markdown을 briefing/inbox에 제출하거나 발행 PR을 올린다. Issue 추적 정보나 시각 자료 등 Markdown 외에 필요한 파일이 있으면 PR에 함께 포함한다. 검토자에게 PR과 검증 결과를 남긴다. 기존 승인 절차에 따라 병합하고 Pages의 실제 문서, 검색 인덱스와 배포 커밋을 확인한다. Issue 종료에는 발행 가이드의 검증 절차를 사용하고, 확인이 남은 Issue는 열린 상태로 둔다.
+```
