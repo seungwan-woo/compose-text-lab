@@ -17,6 +17,7 @@ EDGE = re.compile(rf'({NODE.pattern})\s*(-->|-\.->|~~~)\s*(?:\|([^|]+)\|\s*)?({N
 STYLE = re.compile(rf'classDef ({IDENTIFIER}) fill:(#[0-9a-f]{{6}}),stroke:(#[0-9a-f]{{6}}),color:(#[0-9a-f]{{6}})')
 CLASS = re.compile(rf'class ({IDENTIFIER}(?:,{IDENTIFIER})*) ({IDENTIFIER})')
 DEFAULT = ("#f1f5f9", "#64748b", "#0f172a")
+SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 
 
 @dataclass
@@ -113,7 +114,7 @@ def dot_source(graph) -> str:
     return "\n".join([*lines, "}"])
 
 
-def drawio_file(path: Path, layout: dict, graph) -> None:
+def drawio_file(path: Path, layout: dict, graph, mirror_x: bool) -> None:
     _, nodes, edges, groups, colors = graph
     _, _, width, height = map(float, layout["bb"].split(","))
     document = ET.Element("mxfile", host="app.diagrams.net")
@@ -133,10 +134,11 @@ def drawio_file(path: Path, layout: dict, graph) -> None:
         if obj["name"].startswith("cluster_"):
             group = obj["name"].removeprefix("cluster_")
             x, bottom, right, top = map(float, obj["bb"].split(","))
+            left = width - right if mirror_x else x
             vertex("group-" + group, groups[group],
                    "rounded=1;arcSize=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;"
                    "fontSize=12;verticalAlign=top;spacingTop=4;connectable=0;",
-                   x, height - top, right - x, top - bottom)
+                   left, height - top, right - x, top - bottom)
 
     for obj in layout["objects"]:
         name = obj["name"]
@@ -144,6 +146,8 @@ def drawio_file(path: Path, layout: dict, graph) -> None:
             continue
         node = nodes[name]
         cx, cy = map(float, obj["pos"].split(","))
+        if mirror_x:
+            cx = width - cx
         w, h = float(obj["width"]) * 72, float(obj["height"]) * 72
         fill, stroke, text = colors[name]
         shape = "rhombus;" if node.decision else "rounded=1;arcSize=12;"
@@ -163,17 +167,37 @@ def drawio_file(path: Path, layout: dict, graph) -> None:
     ET.ElementTree(document).write(path, encoding="utf-8", xml_declaration=True)
 
 
+def reflect_svg(svg: str, width: float) -> str:
+    ET.register_namespace("", SVG_NAMESPACE)
+    document = ET.fromstring(svg)
+    group = document.find(f'{{{SVG_NAMESPACE}}}g[@class="graph"]')
+    diagram = ET.Element(f"{{{SVG_NAMESPACE}}}g", transform=f"translate({width} 0) scale(-1 1)")
+    for child in list(group):
+        group.remove(child)
+        diagram.append(child)
+    group.append(diagram)
+    for label in diagram.iter(f"{{{SVG_NAMESPACE}}}text"):
+        # Reverse the reflection around each centered text anchor, preserving the reading order.
+        x = float(label.get("x"))
+        label.set("transform", f"translate({2 * x} 0) scale(-1 1)")
+    return ET.tostring(document, encoding="unicode")
+
+
 def export(source: Path) -> None:
     graph = parse(source)
     dot = dot_source(graph)
+    layout = json.loads(subprocess.check_output(["dot", "-Tjson"], input=dot, text=True))
+    mirror_x = any(line.strip() == "%% static-layout: mirror-x"
+                   for line in source.read_text(encoding="utf-8").splitlines())
     svg = subprocess.check_output(["dot", "-Tsvg"], input=dot, text=True)
     svg = svg[svg.index("<svg"):]
+    if mirror_x:
+        svg = reflect_svg(svg, float(layout["bb"].split(",")[2]))
     svg_path = source.with_suffix(".svg")
     svg_path.write_text(svg, encoding="utf-8")
     subprocess.run(["inkscape", str(svg_path), "--export-dpi=144",
                     f"--export-filename={source.with_suffix('.png')}"], check=True)
-    layout = json.loads(subprocess.check_output(["dot", "-Tjson"], input=dot, text=True))
-    drawio_file(source.with_suffix(".drawio"), layout, graph)
+    drawio_file(source.with_suffix(".drawio"), layout, graph, mirror_x)
 
 
 if __name__ == "__main__":
