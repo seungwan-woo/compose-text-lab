@@ -1,7 +1,10 @@
 """Stage reviewed Markdown and verify publication from the trusted main branch."""
 
+import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import hashlib
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -19,9 +22,15 @@ DRAFT_REF = "refs/heads/briefing/inbox"
 DRAFT_LOCAL = "refs/remotes/origin/briefing/inbox"
 HISTORY = "docs/briefings.md"
 INDEX = "docs/index.json"
+ISSUE_REGISTRY = "docs/issue-inbox.json"
+ISSUE_PREFIX = "[Briefing inbox] "
 DOC = re.compile(r"docs/[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 STAGE = re.compile(r"codex/briefing-[a-f0-9]{12}-[a-f0-9]{12}")
 SHA = re.compile(r"[a-f0-9]{40}")
+DIGEST = re.compile(r"[a-f0-9]{64}")
+NUMBER = re.compile(r"[1-9][0-9]*")
+GUIDE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+REPOSITORY = re.compile(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+")
 
 
 def run(*args, cwd=ROOT, binary=False):
@@ -36,11 +45,60 @@ def api(endpoint, *args):
     return json.loads(run("gh", "api", endpoint, *args))
 
 
+def api_pages(endpoint):
+    raw = run("gh", "api", endpoint, "--paginate").strip()
+    decoder = json.JSONDecoder()
+    entries = []
+    while raw:
+        page, length = decoder.raw_decode(raw)
+        if not isinstance(page, list):
+            raise ValueError("Expected a paginated GitHub list")
+        entries.extend(page)
+        raw = raw[length:].lstrip()
+    return entries
+
+
 def summary(line):
     print(line, flush=True)
     if path := os.getenv("GITHUB_STEP_SUMMARY"):
         with Path(path).open("a", encoding="utf-8") as stream:
             stream.write(f"- {line}\n")
+
+
+def issue_metadata(repository, issue):
+    body = issue.get("body") or ""
+    source_text_present = bool(body.strip())
+    return {
+        "number": issue["number"],
+        "title": issue["title"],
+        "author": (issue.get("user") or {}).get("login"),
+        "url": f"https://github.com/{repository}/issues/{issue['number']}",
+        "source_text_present": source_text_present,
+        "source_sha256": hashlib.sha256(body.encode()).hexdigest() if source_text_present else None,
+    }
+
+
+def discover_inbox(repository):
+    entries = [
+        issue_metadata(repository, issue)
+        for issue in api_pages(f"repos/{repository}/issues?state=open&per_page=100")
+        if "pull_request" not in issue and issue["title"].startswith(ISSUE_PREFIX)
+    ]
+    return sorted(entries, key=lambda entry: entry["number"])
+
+
+def escaped_metadata(value):
+    return escape("".join(character for character in str(value) if character.isprintable())[:200])
+
+
+def report_issue_inbox(repository):
+    entries = discover_inbox(repository)
+    summary(f"{len(entries)} open Issue inbox entries. Issue bodies remain source material for editorial review.")
+    for entry in entries:
+        title = escaped_metadata(entry["title"])
+        author = escaped_metadata(entry["author"] or "unknown author")
+        present = "issue body supplied" if entry["source_text_present"] else "no issue body"
+        summary(f"[#{entry['number']}]({entry['url']}) <code>{title}</code> by <code>{author}</code> ({present}).")
 
 
 def changed_docs(base, head, allow_index=False):
@@ -121,9 +179,8 @@ def latest_main():
 
 
 def pending_pr(repository):
-    batches = api(f"repos/{repository}/pulls?state=open&base=main&per_page=100", "--paginate", "--slurp")
     matches = [
-        pr for pr in (item for batch in batches for item in batch)
+        pr for pr in api_pages(f"repos/{repository}/pulls?state=open&base=main&per_page=100")
         if pr["head"]["repo"] and pr["head"]["repo"]["full_name"] == repository
         and STAGE.fullmatch(pr["head"]["ref"])
     ]
@@ -209,9 +266,54 @@ def response(url, sha):
         return stream.read()
 
 
-def verify_pages(repository, commit, changed, index):
+def pages_url(repository):
     owner, project = repository.split("/")
-    base = (os.getenv("PUBLISHED_PAGES_URL") or f"https://{owner}.github.io/{project}/").rstrip("/")
+    return (os.getenv("PUBLISHED_PAGES_URL") or f"https://{owner}.github.io/{project}/").rstrip("/")
+
+
+def verified_issue_publication(repository, commit, index, guides):
+    base = pages_url(repository)
+    routes = {item["id"]: item["url"] for item in index["documents"]}
+    if any(routes.get(guide) != f"guide/{guide}.html" for guide in guides):
+        raise ValueError("The reviewed issue mapping names a guide absent from the trusted index")
+    run(sys.executable, str(ROOT / ".github/pages/verify-publication.py"), base, commit,
+        "--attempts", "1")
+    if json.loads(response(f"{base}/index.json", commit)) != index:
+        raise ValueError("Published index differs from the trusted issue mapping")
+    for guide in guides:
+        summary(f"Verified mapped guide: {base}/{routes[guide]}")
+
+
+def close_inbox_issue(repository, number, publication, record, index):
+    if record.get("status") != "published":
+        raise ValueError("Issue must have a published disposition in the reviewed registry")
+    checksum = record.get("source_sha256")
+    guides = record.get("guides")
+    if (not isinstance(guides, list) or not guides or
+            any(not isinstance(guide, str) or not GUIDE.fullmatch(guide) for guide in guides) or
+            len(guides) != len(set(guides)) or not isinstance(checksum, str) or not DIGEST.fullmatch(checksum)):
+        raise ValueError("Issue closure requires reviewed guides and the exact source body digest")
+    endpoint = f"repos/{repository}/issues/{number}"
+
+    def check_issue():
+        issue = api(endpoint)
+        if ("pull_request" in issue or issue.get("number") != number or issue["state"] != "open" or
+                not issue["title"].startswith(ISSUE_PREFIX)):
+            raise ValueError("Issue must be an open briefing inbox Issue")
+        if issue_metadata(repository, issue)["source_sha256"] != checksum:
+            raise ValueError("Issue body differs from the reviewed source digest")
+
+    check_issue()
+    verified_issue_publication(repository, publication, index, guides)
+    check_issue()
+    closed = api(endpoint, "-X", "PATCH", "-f", "state=closed", "-f", "state_reason=completed")
+    if closed.get("state") != "closed" or issue_metadata(repository, closed)["source_sha256"] != checksum:
+        raise ValueError("Issue closure did not return the expected reviewed source; inspect the Issue")
+    summary(f"Closed reviewed Issue #{number} after verifying Pages revision `{publication}`.")
+
+
+def verify_pages(repository, commit, changed, index):
+    base = pages_url(repository)
     changed_guides = [doc for doc in index["documents"] if doc["source"] in changed]
     started = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     run("gh", "workflow", "run", "pages.yml", "--repo", repository, "--ref", "main")
@@ -249,8 +351,8 @@ def publish(repository, base, pr, explicit):
     head = fetch_pr_head(repository, pr)
     number = pr["number"]
     if not explicit:
-        batches = api(f"repos/{repository}/pulls/{number}/reviews?per_page=100", "--paginate", "--slurp")
-        if not owner_approved([item for batch in batches for item in batch], repository.split("/")[0], head):
+        reviews = api_pages(f"repos/{repository}/pulls/{number}/reviews?per_page=100")
+        if not owner_approved(reviews, repository.split("/")[0], head):
             summary(f"Awaiting repository owner approval for {pr['html_url']} at `{head}`.")
             return
 
@@ -267,16 +369,47 @@ def publish(repository, base, pr, explicit):
 
 
 def main():
-    repository = os.environ["GITHUB_REPOSITORY"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list-inbox", action="store_true", help="list Issue metadata without publishing")
+    parser.add_argument("--repository", help="owner/repository for local read-only discovery")
+    args = parser.parse_args()
+    if args.repository and not args.list_inbox:
+        parser.error("--repository is only allowed with --list-inbox")
+    repository = args.repository or os.getenv("GITHUB_REPOSITORY")
+    if args.list_inbox and repository is None:
+        repository = run("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner").strip()
+    if repository is None or not REPOSITORY.fullmatch(repository):
+        raise ValueError("A valid GitHub owner/repository is required")
+    if args.list_inbox:
+        print(json.dumps(discover_inbox(repository), ensure_ascii=False, indent=2))
+        return
+
     base = latest_main()
     if os.getenv("GITHUB_REF") != "refs/heads/main" or git("rev-parse", "HEAD").strip() != base:
         raise ValueError("Publisher must run from current trusted main")
+    is_owner_dispatch = (os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" and
+                         os.getenv("GITHUB_ACTOR", "").casefold() == repository.split("/")[0].casefold())
+    close_issue = os.getenv("BRIEFING_CLOSE_ISSUE", "")
+    publication = os.getenv("BRIEFING_PUBLICATION_SHA", "")
     number = os.getenv("BRIEFING_PR", "")
     head = os.getenv("BRIEFING_HEAD", "")
+    if close_issue or publication:
+        if number or head or not is_owner_dispatch or not NUMBER.fullmatch(close_issue) or publication != base:
+            raise ValueError("Issue closure requires owner dispatch with an Issue number and exact current main SHA")
+        raw_registry = blob(base, ISSUE_REGISTRY)
+        if raw_registry is None:
+            raise ValueError("No reviewed Issue registry on main")
+        issue_number = int(close_issue)
+        records = [record for record in json.loads(raw_registry)["issues"]
+                   if type(record["number"]) is int and record["number"] == issue_number]
+        if len(records) != 1:
+            raise ValueError(f"Expected exactly one reviewed record for Issue #{issue_number}")
+        close_inbox_issue(repository, issue_number, base, records[0], json.loads(blob(base, INDEX)))
+        return
+
+    report_issue_inbox(repository)
     if number or head:
-        if (os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" or
-                os.getenv("GITHUB_ACTOR", "").casefold() != repository.split("/")[0].casefold() or
-                not re.fullmatch(r"[1-9][0-9]*", number) or not SHA.fullmatch(head)):
+        if not is_owner_dispatch or not NUMBER.fullmatch(number) or not SHA.fullmatch(head):
             raise ValueError("Explicit publication requires owner dispatch with the exact PR number and head SHA")
         pr = api(f"repos/{repository}/pulls/{number}")
         if pr["head"]["sha"] != head:

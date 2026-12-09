@@ -31,6 +31,11 @@ def verify(base: str, commit: str) -> int:
             raise ValueError(f"Invalid guide route {page}")
         if f"/blob/{commit}/".encode() not in read(page):
             raise ValueError(f"Guide does not link to its published commit: {page}")
+    for path, digest in release.get("visuals", {}).items():
+        if not re.fullmatch(r"visuals/issue-[0-9]+(?:-[a-z0-9]+)*\.(mmd|drawio|svg|png)", path):
+            raise ValueError(f"Invalid visual asset route {path}")
+        if hashlib.sha256(read(path)).hexdigest() != digest:
+            raise ValueError(f"Published visual asset does not match: {path}")
     manifest = json.loads(read("lab/manifest.json"))
     for path in ("index.html", "app-debug.apk"):
         if path not in manifest["files"]:

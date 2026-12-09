@@ -11,11 +11,14 @@ on:
       head_sha:
         description: 'Exact reviewed PR head SHA (required with PR number)'
         type: string
+      close_issue:
+        description: 'Owner-only Issue closure after verified publication (optional)'
+        type: string
+      publication_sha:
+        description: 'Exact current main and Pages SHA (required with close_issue)'
+        type: string
 
-permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+permissions: {}
 
 concurrency:
   group: briefing-publication
@@ -23,7 +26,12 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || (!inputs.close_issue && !inputs.publication_sha))
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      issues: read
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -43,5 +51,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRIEFING_PR: ${{ inputs.pull_request }}
           BRIEFING_HEAD: ${{ inputs.head_sha }}
+          PUBLISHED_PAGES_URL: ${{ vars.PUBLISHED_PAGES_URL }}
+        run: python .github/pages/publish-briefings.py
+
+  close-inbox-issue:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.close_issue || inputs.publication_sha)
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify publication before closing an Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRIEFING_PR: ${{ inputs.pull_request }}
+          BRIEFING_HEAD: ${{ inputs.head_sha }}
+          BRIEFING_CLOSE_ISSUE: ${{ inputs.close_issue }}
+          BRIEFING_PUBLICATION_SHA: ${{ inputs.publication_sha }}
           PUBLISHED_PAGES_URL: ${{ vars.PUBLISHED_PAGES_URL }}
         run: python .github/pages/publish-briefings.py

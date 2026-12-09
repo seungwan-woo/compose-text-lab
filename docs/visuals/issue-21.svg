@@ -1,0 +1,85 @@
+<svg width="397pt" height="419pt"
+ viewBox="0.00 0.00 396.92 418.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 405.96)">
+<title>Briefing</title>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M173,-322C173,-322 12,-322 12,-322 6,-322 0,-316 0,-310 0,-310 0,-298 0,-298 0,-292 6,-286 12,-286 12,-286 173,-286 173,-286 179,-286 185,-292 185,-298 185,-298 185,-310 185,-310 185,-316 179,-322 173,-322"/>
+<text text-anchor="middle" x="92.5" y="-300.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">TextView / TextAppearance</text>
+</g>
+<!-- T -->
+<g id="node&#45;T" class="node">
+<title>T</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M211.5,-251C211.5,-251 157.5,-251 157.5,-251 151.5,-251 145.5,-245 145.5,-239 145.5,-239 145.5,-227 145.5,-227 145.5,-221 151.5,-215 157.5,-215 157.5,-215 211.5,-215 211.5,-215 217.5,-215 223.5,-221 223.5,-227 223.5,-227 223.5,-239 223.5,-239 223.5,-245 217.5,-251 211.5,-251"/>
+<text text-anchor="middle" x="184.5" y="-229.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Typeface</text>
+</g>
+<!-- V&#45;&gt;T -->
+<g id="edge1" class="edge">
+<title>V&#45;&gt;T</title>
+<path fill="none" stroke="#475569" d="M115.24,-285.94C127.52,-276.74 142.79,-265.28 155.87,-255.48"/>
+<polygon fill="#475569" stroke="#475569" points="157.57,-257.26 161.7,-251.1 154.63,-253.34 157.57,-257.26"/>
+</g>
+<!-- F -->
+<g id="node&#45;F" class="node">
+<title>F</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M258.5,-180C258.5,-180 110.5,-180 110.5,-180 104.5,-180 98.5,-174 98.5,-168 98.5,-168 98.5,-154 98.5,-154 98.5,-148 104.5,-142 110.5,-142 110.5,-142 258.5,-142 258.5,-142 264.5,-142 270.5,-148 270.5,-154 270.5,-154 270.5,-168 270.5,-168 270.5,-174 264.5,-180 258.5,-180"/>
+<text text-anchor="middle" x="184.5" y="-164.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Platform font collection /</text>
+<text text-anchor="middle" x="184.5" y="-151.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">fallback</text>
+</g>
+<!-- T&#45;&gt;F -->
+<g id="edge4" class="edge">
+<title>T&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M184.5,-214.7C184.5,-206.39 184.5,-196.28 184.5,-187.14"/>
+<polygon fill="#475569" stroke="#475569" points="186.95,-187.08 184.5,-180.08 182.05,-187.08 186.95,-187.08"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M359,-393C359,-393 194,-393 194,-393 188,-393 182,-387 182,-381 182,-381 182,-369 182,-369 182,-363 188,-357 194,-357 194,-357 359,-357 359,-357 365,-357 371,-363 371,-369 371,-369 371,-381 371,-381 371,-387 365,-393 359,-393"/>
+<text text-anchor="middle" x="276.5" y="-371.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Text / TextStyle / FontFamily</text>
+</g>
+<!-- R -->
+<g id="node&#45;R" class="node">
+<title>R</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M335.5,-322C335.5,-322 217.5,-322 217.5,-322 211.5,-322 205.5,-316 205.5,-310 205.5,-310 205.5,-298 205.5,-298 205.5,-292 211.5,-286 217.5,-286 217.5,-286 335.5,-286 335.5,-286 341.5,-286 347.5,-292 347.5,-298 347.5,-298 347.5,-310 347.5,-310 347.5,-316 341.5,-322 335.5,-322"/>
+<text text-anchor="middle" x="276.5" y="-300.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">FontFamily.Resolver</text>
+</g>
+<!-- C&#45;&gt;R -->
+<g id="edge2" class="edge">
+<title>C&#45;&gt;R</title>
+<path fill="none" stroke="#475569" d="M276.5,-356.94C276.5,-348.63 276.5,-338.48 276.5,-329.37"/>
+<polygon fill="#475569" stroke="#475569" points="278.95,-329.34 276.5,-322.34 274.05,-329.34 278.95,-329.34"/>
+</g>
+<!-- R&#45;&gt;T -->
+<g id="edge3" class="edge">
+<title>R&#45;&gt;T</title>
+<path fill="none" stroke="#475569" d="M253.76,-285.94C241.48,-276.74 226.21,-265.28 213.13,-255.48"/>
+<polygon fill="#475569" stroke="#475569" points="214.37,-253.34 207.3,-251.1 211.43,-257.26 214.37,-253.34"/>
+</g>
+<!-- L -->
+<g id="node&#45;L" class="node">
+<title>L</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M246.5,-107C246.5,-107 122.5,-107 122.5,-107 116.5,-107 110.5,-101 110.5,-95 110.5,-95 110.5,-83 110.5,-83 110.5,-77 116.5,-71 122.5,-71 122.5,-71 246.5,-71 246.5,-71 252.5,-71 258.5,-77 258.5,-83 258.5,-83 258.5,-95 258.5,-95 258.5,-101 252.5,-107 246.5,-107"/>
+<text text-anchor="middle" x="184.5" y="-85.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Shaping and metrics</text>
+</g>
+<!-- F&#45;&gt;L -->
+<g id="edge5" class="edge">
+<title>F&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M184.5,-141.97C184.5,-133.53 184.5,-123.36 184.5,-114.26"/>
+<polygon fill="#475569" stroke="#475569" points="186.95,-114.24 184.5,-107.24 182.05,-114.24 186.95,-114.24"/>
+</g>
+<!-- D -->
+<g id="node&#45;D" class="node">
+<title>D</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M246.5,-36C246.5,-36 122.5,-36 122.5,-36 116.5,-36 110.5,-30 110.5,-24 110.5,-24 110.5,-12 110.5,-12 110.5,-6 116.5,0 122.5,0 122.5,0 246.5,0 246.5,0 252.5,0 258.5,-6 258.5,-12 258.5,-12 258.5,-24 258.5,-24 258.5,-30 252.5,-36 246.5,-36"/>
+<text text-anchor="middle" x="184.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Text layout / drawing</text>
+</g>
+<!-- L&#45;&gt;D -->
+<g id="edge6" class="edge">
+<title>L&#45;&gt;D</title>
+<path fill="none" stroke="#475569" d="M184.5,-70.94C184.5,-62.63 184.5,-52.48 184.5,-43.37"/>
+<polygon fill="#475569" stroke="#475569" points="186.95,-43.34 184.5,-36.34 182.05,-43.34 186.95,-43.34"/>
+</g>
+</g>
+</svg>

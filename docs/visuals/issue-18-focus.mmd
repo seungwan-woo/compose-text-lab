@@ -1,0 +1,13 @@
+flowchart TD
+  R["Resize or recreation"] --> A{"Editor identity preserved?"}
+  A -->|Yes| B["Remeasure and update geometry"]
+  A -->|No| C["Restore text and selection"]
+  C --> F["Request focus if appropriate"]
+  F --> N["Start a new input session"]
+  B --> K["Existing session may continue"]
+  N --> Q["Composition continuity not guaranteed"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class R,A,C,F,N apk
+  class B,K,Q shared

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="818pt" height="472pt" viewBox="0.00 0.00 817.92 471.92">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 458.96)">
+<g transform="translate(792.0 0) scale(-1 1)"><title>Briefing</title>
+<g id="clust1" class="cluster">
+<title>cluster_APK</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-197C20,-197 370,-197 370,-197 376,-197 382,-203 382,-209 382,-209 382,-426 382,-426 382,-432 376,-438 370,-438 370,-438 20,-438 20,-438 14,-438 8,-432 8,-426 8,-426 8,-209 8,-209 8,-203 14,-197 20,-197" />
+<text text-anchor="middle" x="195" y="-424.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a" transform="translate(390.0 0) scale(-1 1)">Application APK</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_OS</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M402,-55C402,-55 772,-55 772,-55 778,-55 784,-61 784,-67 784,-67 784,-274 784,-274 784,-280 778,-286 772,-286 772,-286 402,-286 402,-286 396,-286 390,-280 390,-274 390,-274 390,-67 390,-67 390,-61 396,-55 402,-55" />
+<text text-anchor="middle" x="587" y="-272.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a" transform="translate(1174.0 0) scale(-1 1)">Android Framework — same app process</text>
+</g>
+
+<g id="node-A" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M354,-401C354,-401 230,-401 230,-401 224,-401 218,-395 218,-389 218,-389 218,-377 218,-377 218,-371 224,-365 230,-365 230,-365 354,-365 354,-365 360,-365 366,-371 366,-377 366,-377 366,-389 366,-389 366,-395 360,-401 354,-401" />
+<text text-anchor="middle" x="292" y="-379.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554" transform="translate(584.0 0) scale(-1 1)">AppCompatTextView</text>
+</g>
+
+<g id="node-B" class="node">
+<title>B</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M186,-401C186,-401 36,-401 36,-401 30,-401 24,-395 24,-389 24,-389 24,-377 24,-377 24,-371 30,-365 36,-365 36,-365 186,-365 186,-365 192,-365 198,-371 198,-377 198,-377 198,-389 198,-389 198,-395 192,-401 186,-401" />
+<text text-anchor="middle" x="111" y="-379.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554" transform="translate(222.0 0) scale(-1 1)">BasicText / BasicTextField</text>
+</g>
+
+
+<g id="node-T" class="node">
+<title>T</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M615.5,-249C615.5,-249 458.5,-249 458.5,-249 452.5,-249 446.5,-243 446.5,-237 446.5,-237 446.5,-225 446.5,-225 446.5,-219 452.5,-213 458.5,-213 458.5,-213 615.5,-213 615.5,-213 621.5,-213 627.5,-219 627.5,-225 627.5,-225 627.5,-237 627.5,-237 627.5,-243 621.5,-249 615.5,-249" />
+<text text-anchor="middle" x="537" y="-227.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a" transform="translate(1074.0 0) scale(-1 1)">TextView.makeNewLayout</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>A-&gt;T</title>
+<path fill="none" stroke="#475569" d="M320.1,-364.79C365.43,-337.05 454.49,-282.52 503.2,-252.69" />
+<polygon fill="#475569" stroke="#475569" points="504.53,-254.75 509.22,-249.01 501.97,-250.57 504.53,-254.75" />
+</g>
+
+<g id="node-C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M300.5,-330C300.5,-330 89.5,-330 89.5,-330 83.5,-330 77.5,-324 77.5,-318 77.5,-318 77.5,-306 77.5,-306 77.5,-300 83.5,-294 89.5,-294 89.5,-294 300.5,-294 300.5,-294 306.5,-294 312.5,-300 312.5,-306 312.5,-306 312.5,-318 312.5,-318 312.5,-324 306.5,-330 300.5,-330" />
+<text text-anchor="middle" x="195" y="-308.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554" transform="translate(390.0 0) scale(-1 1)">MultiParagraph / AndroidParagraph</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#475569" d="M131.76,-364.94C142.87,-355.82 156.66,-344.49 168.53,-334.74" />
+<polygon fill="#475569" stroke="#475569" points="170.33,-336.44 174.18,-330.1 167.22,-332.65 170.33,-336.44" />
+</g>
+
+<g id="node-D" class="node">
+<title>D</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M353.5,-249C353.5,-249 230.5,-249 230.5,-249 224.5,-249 218.5,-243 218.5,-237 218.5,-237 218.5,-225 218.5,-225 218.5,-219 224.5,-213 230.5,-213 230.5,-213 353.5,-213 353.5,-213 359.5,-213 365.5,-219 365.5,-225 365.5,-225 365.5,-237 365.5,-237 365.5,-243 359.5,-249 353.5,-249" />
+<text text-anchor="middle" x="292" y="-227.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554" transform="translate(584.0 0) scale(-1 1)">AndroidX TextLayout</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>C-&gt;D</title>
+<path fill="none" stroke="#475569" d="M216.05,-293.86C230.54,-282.06 249.9,-266.28 265.45,-253.62" />
+<polygon fill="#475569" stroke="#475569" points="267.11,-255.43 270.99,-249.11 264.02,-251.63 267.11,-255.43" />
+</g>
+
+<g id="node-SL" class="node">
+<title>SL</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M493.5,-178C493.5,-178 418.5,-178 418.5,-178 412.5,-178 406.5,-172 406.5,-166 406.5,-166 406.5,-154 406.5,-154 406.5,-148 412.5,-142 418.5,-142 418.5,-142 493.5,-142 493.5,-142 499.5,-142 505.5,-148 505.5,-154 505.5,-154 505.5,-166 505.5,-166 505.5,-172 499.5,-178 493.5,-178" />
+<text text-anchor="middle" x="456" y="-156.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16" transform="translate(912.0 0) scale(-1 1)">StaticLayout</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>D-&gt;SL</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M332.54,-212.94C355.6,-203.24 384.6,-191.04 408.7,-180.9" />
+<polygon fill="#475569" stroke="#475569" points="409.86,-183.07 415.36,-178.1 407.96,-178.56 409.86,-183.07" />
+</g>
+
+<g id="node-BL" class="node">
+<title>BL</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M618,-178C618,-178 538,-178 538,-178 532,-178 526,-172 526,-166 526,-166 526,-154 526,-154 526,-148 532,-142 538,-142 538,-142 618,-142 618,-142 624,-142 630,-148 630,-154 630,-154 630,-166 630,-166 630,-172 624,-178 618,-178" />
+<text text-anchor="middle" x="578" y="-156.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16" transform="translate(1156.0 0) scale(-1 1)">BoringLayout</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>D-&gt;BL</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M334.52,-212.93C350.18,-207.17 368.2,-201.16 385,-197 442.11,-182.87 458.41,-190.02 516,-178 516.89,-177.81 517.79,-177.62 518.69,-177.43" />
+<polygon fill="#475569" stroke="#475569" points="519.4,-179.78 525.68,-175.83 518.31,-175 519.4,-179.78" />
+</g>
+
+<g id="node-DL" class="node">
+<title>DL</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M756,-178C756,-178 662,-178 662,-178 656,-178 650,-172 650,-166 650,-166 650,-154 650,-154 650,-148 656,-142 662,-142 662,-142 756,-142 756,-142 762,-142 768,-148 768,-154 768,-154 768,-166 768,-166 768,-172 762,-178 756,-178" />
+<text text-anchor="middle" x="709" y="-156.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a" transform="translate(1418.0 0) scale(-1 1)">DynamicLayout</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>T-&gt;DL</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M579.52,-212.94C603.81,-203.2 634.38,-190.93 659.72,-180.77" />
+<polygon fill="#475569" stroke="#475569" points="660.79,-182.98 666.38,-178.1 658.97,-178.43 660.79,-182.98" />
+</g>
+
+<g id="edge6" class="edge">
+<title>T-&gt;SL</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M516.98,-212.94C506.27,-203.82 492.97,-192.49 481.52,-182.74" />
+<polygon fill="#475569" stroke="#475569" points="482.99,-180.77 476.07,-178.1 479.81,-184.5 482.99,-180.77" />
+</g>
+
+<g id="edge7" class="edge">
+<title>T-&gt;BL</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M547.13,-212.94C552.22,-204.38 558.46,-193.88 564,-184.56" />
+<polygon fill="#475569" stroke="#475569" points="566.23,-185.61 567.7,-178.34 562.01,-183.11 566.23,-185.61" />
+</g>
+
+
+<g id="node-L" class="node">
+<title>L</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M631,-107C631,-107 525,-107 525,-107 519,-107 513,-101 513,-95 513,-95 513,-83 513,-83 513,-77 519,-71 525,-71 525,-71 631,-71 631,-71 637,-71 643,-77 643,-83 643,-83 643,-95 643,-95 643,-101 637,-107 631,-107" />
+<text text-anchor="middle" x="578" y="-85.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16" transform="translate(1156.0 0) scale(-1 1)">Layout / TextPaint</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>DL-&gt;L</title>
+<path fill="none" stroke="#475569" d="M676.62,-141.94C658.51,-132.41 635.82,-120.46 616.77,-110.42" />
+<polygon fill="#475569" stroke="#475569" points="617.8,-108.19 610.46,-107.1 615.52,-112.53 617.8,-108.19" />
+</g>
+
+
+<g id="edge13" class="edge">
+<title>SL-&gt;L</title>
+<path fill="none" stroke="#475569" d="M486.16,-141.94C502.87,-132.49 523.78,-120.66 541.43,-110.68" />
+<polygon fill="#475569" stroke="#475569" points="542.88,-112.68 547.77,-107.1 540.47,-108.41 542.88,-112.68" />
+</g>
+
+<g id="edge14" class="edge">
+<title>BL-&gt;L</title>
+<path fill="none" stroke="#475569" d="M578,-141.94C578,-133.63 578,-123.48 578,-114.37" />
+<polygon fill="#475569" stroke="#475569" points="580.45,-114.34 578,-107.34 575.55,-114.34 580.45,-114.34" />
+</g>
+
+<g id="node-N" class="node">
+<title>N</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M661.5,-36C661.5,-36 494.5,-36 494.5,-36 488.5,-36 482.5,-30 482.5,-24 482.5,-24 482.5,-12 482.5,-12 482.5,-6 488.5,0 494.5,0 494.5,0 661.5,0 661.5,0 667.5,0 673.5,-6 673.5,-12 673.5,-12 673.5,-24 673.5,-24 673.5,-30 667.5,-36 661.5,-36" />
+<text text-anchor="middle" x="578" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16" transform="translate(1156.0 0) scale(-1 1)">Native shaping and drawing</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>L-&gt;N</title>
+<path fill="none" stroke="#475569" d="M578,-70.94C578,-62.63 578,-52.48 578,-43.37" />
+<polygon fill="#475569" stroke="#475569" points="580.45,-43.34 578,-36.34 575.55,-43.34 580.45,-43.34" />
+</g>
+</g></g>
+</svg>

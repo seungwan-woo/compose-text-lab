@@ -1,0 +1,108 @@
+<svg width="1246pt" height="174pt"
+ viewBox="0.00 0.00 1245.92 173.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 160.96)">
+<title>Briefing</title>
+<!-- A -->
+<g id="node&#45;A" class="node">
+<title>A</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M176,-92C176,-92 12,-92 12,-92 6,-92 0,-86 0,-80 0,-80 0,-68 0,-68 0,-62 6,-56 12,-56 12,-56 176,-56 176,-56 182,-56 188,-62 188,-68 188,-68 188,-80 188,-80 188,-86 182,-92 176,-92"/>
+<text text-anchor="middle" x="94" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Accessible session material</text>
+</g>
+<!-- B -->
+<g id="node&#45;B" class="node">
+<title>B</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M424,-148C424,-148 235,-148 235,-148 229,-148 223,-142 223,-136 223,-136 223,-124 223,-124 223,-118 229,-112 235,-112 235,-112 424,-112 424,-112 430,-112 436,-118 436,-124 436,-124 436,-136 436,-136 436,-142 430,-148 424,-148"/>
+<text text-anchor="middle" x="329.5" y="-126.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Canonical Markdown / Mermaid</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#475569" d="M170.17,-92.03C194.42,-97.84 221.42,-104.32 246.16,-110.25"/>
+<polygon fill="#475569" stroke="#475569" points="245.7,-112.66 253.07,-111.91 246.84,-107.9 245.7,-112.66"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M406,-92C406,-92 253,-92 253,-92 247,-92 241,-86 241,-80 241,-80 241,-68 241,-68 241,-62 247,-56 253,-56 253,-56 406,-56 406,-56 412,-56 418,-62 418,-68 418,-68 418,-80 418,-80 418,-86 412,-92 406,-92"/>
+<text text-anchor="middle" x="329.5" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Reviewed diagram assets</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#475569" d="M188.29,-74C203.14,-74 218.51,-74 233.4,-74"/>
+<polygon fill="#475569" stroke="#475569" points="233.67,-76.45 240.67,-74 233.67,-71.55 233.67,-76.45"/>
+</g>
+<!-- D -->
+<g id="node&#45;D" class="node">
+<title>D</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M403.5,-36C403.5,-36 255.5,-36 255.5,-36 249.5,-36 243.5,-30 243.5,-24 243.5,-24 243.5,-12 243.5,-12 243.5,-6 249.5,0 255.5,0 255.5,0 403.5,0 403.5,0 409.5,0 415.5,-6 415.5,-12 415.5,-12 415.5,-24 415.5,-24 415.5,-30 409.5,-36 403.5,-36"/>
+<text text-anchor="middle" x="329.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Standalone concept labs</text>
+</g>
+<!-- A&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;D</title>
+<path fill="none" stroke="#475569" d="M170.17,-55.97C194.42,-50.16 221.42,-43.68 246.16,-37.75"/>
+<polygon fill="#475569" stroke="#475569" points="246.84,-40.1 253.07,-36.09 245.7,-35.34 246.84,-40.1"/>
+</g>
+<!-- P -->
+<g id="node&#45;P" class="node">
+<title>P</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M568,-92C568,-92 483,-92 483,-92 477,-92 471,-86 471,-80 471,-80 471,-68 471,-68 471,-62 477,-56 483,-56 483,-56 568,-56 568,-56 574,-56 580,-62 580,-68 580,-68 580,-80 580,-80 580,-86 574,-92 568,-92"/>
+<text text-anchor="middle" x="525.5" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Publication PR</text>
+</g>
+<!-- B&#45;&gt;P -->
+<g id="edge4" class="edge">
+<title>B&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M400.43,-111.94C412.33,-108.72 424.54,-105.33 436,-102 445.09,-99.36 454.67,-96.45 464.03,-93.55"/>
+<polygon fill="#475569" stroke="#475569" points="464.85,-95.86 470.8,-91.43 463.39,-91.18 464.85,-95.86"/>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M418.14,-74C433.58,-74 449.35,-74 463.85,-74"/>
+<polygon fill="#475569" stroke="#475569" points="463.86,-76.45 470.86,-74 463.86,-71.55 463.86,-76.45"/>
+</g>
+<!-- D&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>D&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M400.43,-36.06C412.33,-39.28 424.54,-42.67 436,-46 445.09,-48.64 454.67,-51.55 464.03,-54.45"/>
+<polygon fill="#475569" stroke="#475569" points="463.39,-56.82 470.8,-56.57 464.85,-52.14 463.39,-56.82"/>
+</g>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M805,-92C805,-92 627,-92 627,-92 621,-92 615,-86 615,-80 615,-80 615,-68 615,-68 615,-62 621,-56 627,-56 627,-56 805,-56 805,-56 811,-56 817,-62 817,-68 817,-68 817,-80 817,-80 817,-86 811,-92 805,-92"/>
+<text text-anchor="middle" x="716" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Render / link / security checks</text>
+</g>
+<!-- P&#45;&gt;V -->
+<g id="edge7" class="edge">
+<title>P&#45;&gt;V</title>
+<path fill="none" stroke="#475569" d="M580.01,-74C588.86,-74 598.3,-74 607.92,-74"/>
+<polygon fill="#475569" stroke="#475569" points="607.95,-76.45 614.95,-74 607.95,-71.55 607.95,-76.45"/>
+</g>
+<!-- O -->
+<g id="node&#45;O" class="node">
+<title>O</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M960,-92C960,-92 864,-92 864,-92 858,-92 852,-86 852,-80 852,-80 852,-68 852,-68 852,-62 858,-56 864,-56 864,-56 960,-56 960,-56 966,-56 972,-62 972,-68 972,-68 972,-80 972,-80 972,-86 966,-92 960,-92"/>
+<text text-anchor="middle" x="912" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Owner approval</text>
+</g>
+<!-- V&#45;&gt;O -->
+<g id="edge8" class="edge">
+<title>V&#45;&gt;O</title>
+<path fill="none" stroke="#475569" d="M817.13,-74C826.48,-74 835.8,-74 844.73,-74"/>
+<polygon fill="#475569" stroke="#475569" points="844.81,-76.45 851.81,-74 844.81,-71.55 844.81,-76.45"/>
+</g>
+<!-- G -->
+<g id="node&#45;G" class="node">
+<title>G</title>
+<path fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" d="M1208,-92C1208,-92 1019,-92 1019,-92 1013,-92 1007,-86 1007,-80 1007,-80 1007,-68 1007,-68 1007,-62 1013,-56 1019,-56 1019,-56 1208,-56 1208,-56 1214,-56 1220,-62 1220,-68 1220,-68 1220,-80 1220,-80 1220,-86 1214,-92 1208,-92"/>
+<text text-anchor="middle" x="1113.5" y="-70.9" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Pages + publication verification</text>
+</g>
+<!-- O&#45;&gt;G -->
+<g id="edge9" class="edge">
+<title>O&#45;&gt;G</title>
+<path fill="none" stroke="#475569" d="M972.05,-74C980.84,-74 990.14,-74 999.59,-74"/>
+<polygon fill="#475569" stroke="#475569" points="999.85,-76.45 1006.85,-74 999.85,-71.55 999.85,-76.45"/>
+</g>
+</g>
+</svg>

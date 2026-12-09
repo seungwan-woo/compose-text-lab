@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="issue-17" name="issue-17">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1072" pageHeight="775">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group-APK" value="APK / AndroidX" style="rounded=1;arcSize=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;verticalAlign=top;spacingTop=4;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="32.00" y="32.00" width="302.00" height="242.00" />
+        </mxCell>
+        <mxCell id="group-FW" value="App process / Framework" style="rounded=1;arcSize=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;verticalAlign=top;spacingTop=4;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="342.00" y="113.00" width="436.00" height="460.00" />
+        </mxCell>
+        <mxCell id="group-SS" value="system_server — historical" style="rounded=1;arcSize=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;verticalAlign=top;spacingTop=4;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="786.00" y="484.00" width="252.00" height="89.00" />
+        </mxCell>
+        <mxCell id="group-RP" value="Remote renderer process — historical" style="rounded=1;arcSize=12;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#0f172a;fontSize=12;verticalAlign=top;spacingTop=4;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="791.00" y="581.00" width="242.00" height="160.00" />
+        </mxCell>
+        <mxCell id="node-V" value="AppCompatEditText" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="176.00" y="69.00" width="142.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-C" value="BasicTextField" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48.50" y="69.00" width="107.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-S" value="Compose selection and menu policy" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62.50" y="150.00" width="241.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-A" value="Android toolbar provider" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#172554;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="123.00" y="222.00" width="170.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-E" value="TextView / Editor" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#450a0a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="386.00" y="150.00" width="124.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-P" value="SelectionActionModeHelper / menu&#10;policy" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#450a0a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="358.50" y="221.00" width="235.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-M" value="Floating ActionMode" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="399.00" y="294.00" width="146.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-F" value="FloatingToolbar (observed source&#10;versions)" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360.50" y="365.00" width="223.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-L" value="LocalFloatingToolbarPopup&#10;(platform-dependent)" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="358.00" y="438.00" width="184.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-R" value="RemoteFloatingToolbarPopup&#10;(historical)" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="562.50" y="438.00" width="199.00" height="38.00" />
+        </mxCell>
+        <mxCell id="node-W" value="Local PopupWindow" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="378.50" y="521.00" width="143.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-B" value="SelectionToolbarManagerService" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="802.00" y="521.00" width="220.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-RS" value="SelectionToolbarRenderService" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="807.00" y="618.00" width="210.00" height="36.00" />
+        </mxCell>
+        <mxCell id="node-RT" value="RemoteSelectionToolbar" style="rounded=1;arcSize=12;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#052e16;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="827.50" y="689.00" width="169.00" height="36.00" />
+        </mxCell>
+        <mxCell id="edge-0" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-C" target="node-S">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-S" target="node-A">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-V" target="node-E">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-E" target="node-P">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-P" target="node-M">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;dashed=1;" edge="1" parent="1" source="node-A" target="node-M">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-M" target="node-F">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-F" target="node-L">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;dashed=1;" edge="1" parent="1" source="node-F" target="node-R">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-L" target="node-W">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;dashed=1;" edge="1" parent="1" source="node-R" target="node-B">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;dashed=1;" edge="1" parent="1" source="node-B" target="node-RS">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="" style="endArrow=block;endFill=1;strokeColor=#475569;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="node-RS" target="node-RT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

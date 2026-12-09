@@ -1,0 +1,192 @@
+<svg width="1048pt" height="751pt"
+ viewBox="0.00 0.00 1047.92 750.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 737.96)">
+<title>Briefing</title>
+<g id="clust1" class="cluster">
+<title>cluster_APK</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-475C20,-475 298,-475 298,-475 304,-475 310,-481 310,-487 310,-487 310,-705 310,-705 310,-711 304,-717 298,-717 298,-717 20,-717 20,-717 14,-717 8,-711 8,-705 8,-705 8,-487 8,-487 8,-481 14,-475 20,-475"/>
+<text text-anchor="middle" x="159" y="-703.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">APK / AndroidX</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_FW</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M330,-176C330,-176 742,-176 742,-176 748,-176 754,-182 754,-188 754,-188 754,-624 754,-624 754,-630 748,-636 742,-636 742,-636 330,-636 330,-636 324,-636 318,-630 318,-624 318,-624 318,-188 318,-188 318,-182 324,-176 330,-176"/>
+<text text-anchor="middle" x="536" y="-622.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">App process / Framework</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_SS</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M774,-176C774,-176 1002,-176 1002,-176 1008,-176 1014,-182 1014,-188 1014,-188 1014,-253 1014,-253 1014,-259 1008,-265 1002,-265 1002,-265 774,-265 774,-265 768,-265 762,-259 762,-253 762,-253 762,-188 762,-188 762,-182 768,-176 774,-176"/>
+<text text-anchor="middle" x="888" y="-251.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">system_server — historical</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_RP</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M779,-8C779,-8 997,-8 997,-8 1003,-8 1009,-14 1009,-20 1009,-20 1009,-156 1009,-156 1009,-162 1003,-168 997,-168 997,-168 779,-168 779,-168 773,-168 767,-162 767,-156 767,-156 767,-20 767,-20 767,-14 773,-8 779,-8"/>
+<text text-anchor="middle" x="888" y="-154.4" font-family="DejaVu Sans" font-size="12.00" fill="#0f172a">Remote renderer process — historical</text>
+</g>
+<!-- V -->
+<g id="node&#45;V" class="node">
+<title>V</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M282,-680C282,-680 164,-680 164,-680 158,-680 152,-674 152,-668 152,-668 152,-656 152,-656 152,-650 158,-644 164,-644 164,-644 282,-644 282,-644 288,-644 294,-650 294,-656 294,-656 294,-668 294,-668 294,-674 288,-680 282,-680"/>
+<text text-anchor="middle" x="223" y="-658.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">AppCompatEditText</text>
+</g>
+<!-- E -->
+<g id="node&#45;E" class="node">
+<title>E</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M474,-599C474,-599 374,-599 374,-599 368,-599 362,-593 362,-587 362,-587 362,-575 362,-575 362,-569 368,-563 374,-563 374,-563 474,-563 474,-563 480,-563 486,-569 486,-575 486,-575 486,-587 486,-587 486,-593 480,-599 474,-599"/>
+<text text-anchor="middle" x="424" y="-577.9" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">TextView / Editor</text>
+</g>
+<!-- V&#45;&gt;E -->
+<g id="edge3" class="edge">
+<title>V&#45;&gt;E</title>
+<path fill="none" stroke="#475569" d="M291.8,-643.89C299.7,-641.46 307.57,-638.82 315,-636 339.87,-626.56 366.66,-613.34 387.45,-602.34"/>
+<polygon fill="#475569" stroke="#475569" points="388.68,-604.46 393.71,-599 386.38,-600.14 388.68,-604.46"/>
+</g>
+<!-- C -->
+<g id="node&#45;C" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M119.5,-680C119.5,-680 36.5,-680 36.5,-680 30.5,-680 24.5,-674 24.5,-668 24.5,-668 24.5,-656 24.5,-656 24.5,-650 30.5,-644 36.5,-644 36.5,-644 119.5,-644 119.5,-644 125.5,-644 131.5,-650 131.5,-656 131.5,-656 131.5,-668 131.5,-668 131.5,-674 125.5,-680 119.5,-680"/>
+<text text-anchor="middle" x="78" y="-658.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">BasicTextField</text>
+</g>
+<!-- S -->
+<g id="node&#45;S" class="node">
+<title>S</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M267.5,-599C267.5,-599 50.5,-599 50.5,-599 44.5,-599 38.5,-593 38.5,-587 38.5,-587 38.5,-575 38.5,-575 38.5,-569 44.5,-563 50.5,-563 50.5,-563 267.5,-563 267.5,-563 273.5,-563 279.5,-569 279.5,-575 279.5,-575 279.5,-587 279.5,-587 279.5,-593 273.5,-599 267.5,-599"/>
+<text text-anchor="middle" x="159" y="-577.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Compose selection and menu policy</text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M95.58,-643.86C107.46,-632.26 123.28,-616.84 136.15,-604.29"/>
+<polygon fill="#475569" stroke="#475569" points="138.16,-605.75 141.46,-599.11 134.74,-602.24 138.16,-605.75"/>
+</g>
+<!-- A -->
+<g id="node&#45;A" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" d="M257,-527C257,-527 111,-527 111,-527 105,-527 99,-521 99,-515 99,-515 99,-503 99,-503 99,-497 105,-491 111,-491 111,-491 257,-491 257,-491 263,-491 269,-497 269,-503 269,-503 269,-515 269,-515 269,-521 263,-527 257,-527"/>
+<text text-anchor="middle" x="184" y="-505.9" font-family="DejaVu Sans" font-size="12.00" fill="#172554">Android toolbar provider</text>
+</g>
+<!-- S&#45;&gt;A -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;A</title>
+<path fill="none" stroke="#475569" d="M165.18,-562.7C168.3,-553.97 172.13,-543.24 175.52,-533.75"/>
+<polygon fill="#475569" stroke="#475569" points="177.84,-534.52 177.89,-527.1 173.23,-532.87 177.84,-534.52"/>
+</g>
+<!-- M -->
+<g id="node&#45;M" class="node">
+<title>M</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M509,-455C509,-455 387,-455 387,-455 381,-455 375,-449 375,-443 375,-443 375,-431 375,-431 375,-425 381,-419 387,-419 387,-419 509,-419 509,-419 515,-419 521,-425 521,-431 521,-431 521,-443 521,-443 521,-449 515,-455 509,-455"/>
+<text text-anchor="middle" x="448" y="-433.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Floating ActionMode</text>
+</g>
+<!-- A&#45;&gt;M -->
+<g id="edge6" class="edge">
+<title>A&#45;&gt;M</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M248.24,-490.97C287.06,-480.67 336.59,-467.54 376.62,-456.93"/>
+<polygon fill="#475569" stroke="#475569" points="377.33,-459.27 383.47,-455.11 376.07,-454.54 377.33,-459.27"/>
+</g>
+<!-- P -->
+<g id="node&#45;P" class="node">
+<title>P</title>
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" d="M557.5,-528C557.5,-528 346.5,-528 346.5,-528 340.5,-528 334.5,-522 334.5,-516 334.5,-516 334.5,-502 334.5,-502 334.5,-496 340.5,-490 346.5,-490 346.5,-490 557.5,-490 557.5,-490 563.5,-490 569.5,-496 569.5,-502 569.5,-502 569.5,-516 569.5,-516 569.5,-522 563.5,-528 557.5,-528"/>
+<text text-anchor="middle" x="452" y="-512.4" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">SelectionActionModeHelper / menu</text>
+<text text-anchor="middle" x="452" y="-499.4" font-family="DejaVu Sans" font-size="12.00" fill="#450a0a">policy</text>
+</g>
+<!-- E&#45;&gt;P -->
+<g id="edge4" class="edge">
+<title>E&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M430.92,-562.7C434.31,-554.23 438.45,-543.88 442.16,-534.6"/>
+<polygon fill="#475569" stroke="#475569" points="444.44,-535.49 444.77,-528.08 439.89,-533.67 444.44,-535.49"/>
+</g>
+<!-- P&#45;&gt;M -->
+<g id="edge5" class="edge">
+<title>P&#45;&gt;M</title>
+<path fill="none" stroke="#475569" d="M450.97,-489.97C450.49,-481.53 449.91,-471.36 449.39,-462.26"/>
+<polygon fill="#475569" stroke="#475569" points="451.83,-462.09 448.99,-455.24 446.94,-462.37 451.83,-462.09"/>
+</g>
+<!-- F -->
+<g id="node&#45;F" class="node">
+<title>F</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M547.5,-384C547.5,-384 348.5,-384 348.5,-384 342.5,-384 336.5,-378 336.5,-372 336.5,-372 336.5,-358 336.5,-358 336.5,-352 342.5,-346 348.5,-346 348.5,-346 547.5,-346 547.5,-346 553.5,-346 559.5,-352 559.5,-358 559.5,-358 559.5,-372 559.5,-372 559.5,-378 553.5,-384 547.5,-384"/>
+<text text-anchor="middle" x="448" y="-368.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">FloatingToolbar (observed source</text>
+<text text-anchor="middle" x="448" y="-355.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">versions)</text>
+</g>
+<!-- M&#45;&gt;F -->
+<g id="edge7" class="edge">
+<title>M&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M448,-418.7C448,-410.39 448,-400.28 448,-391.14"/>
+<polygon fill="#475569" stroke="#475569" points="450.45,-391.08 448,-384.08 445.55,-391.08 450.45,-391.08"/>
+</g>
+<!-- L -->
+<g id="node&#45;L" class="node">
+<title>L</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M506,-311C506,-311 346,-311 346,-311 340,-311 334,-305 334,-299 334,-299 334,-285 334,-285 334,-279 340,-273 346,-273 346,-273 506,-273 506,-273 512,-273 518,-279 518,-285 518,-285 518,-299 518,-299 518,-305 512,-311 506,-311"/>
+<text text-anchor="middle" x="426" y="-295.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">LocalFloatingToolbarPopup</text>
+<text text-anchor="middle" x="426" y="-282.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">(platform&#45;dependent)</text>
+</g>
+<!-- F&#45;&gt;L -->
+<g id="edge8" class="edge">
+<title>F&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M442.33,-345.72C439.74,-337.33 436.62,-327.26 433.8,-318.18"/>
+<polygon fill="#475569" stroke="#475569" points="436.13,-317.43 431.72,-311.47 431.45,-318.88 436.13,-317.43"/>
+</g>
+<!-- R -->
+<g id="node&#45;R" class="node">
+<title>R</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M725.5,-311C725.5,-311 550.5,-311 550.5,-311 544.5,-311 538.5,-305 538.5,-299 538.5,-299 538.5,-285 538.5,-285 538.5,-279 544.5,-273 550.5,-273 550.5,-273 725.5,-273 725.5,-273 731.5,-273 737.5,-279 737.5,-285 737.5,-285 737.5,-299 737.5,-299 737.5,-305 731.5,-311 725.5,-311"/>
+<text text-anchor="middle" x="638" y="-295.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">RemoteFloatingToolbarPopup</text>
+<text text-anchor="middle" x="638" y="-282.4" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">(historical)</text>
+</g>
+<!-- F&#45;&gt;R -->
+<g id="edge9" class="edge">
+<title>F&#45;&gt;R</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M496.44,-345.9C522.79,-336.05 555.49,-323.83 582.83,-313.62"/>
+<polygon fill="#475569" stroke="#475569" points="583.95,-315.81 589.65,-311.07 582.24,-311.22 583.95,-315.81"/>
+</g>
+<!-- W -->
+<g id="node&#45;W" class="node">
+<title>W</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M485.5,-228C485.5,-228 366.5,-228 366.5,-228 360.5,-228 354.5,-222 354.5,-216 354.5,-216 354.5,-204 354.5,-204 354.5,-198 360.5,-192 366.5,-192 366.5,-192 485.5,-192 485.5,-192 491.5,-192 497.5,-198 497.5,-204 497.5,-204 497.5,-216 497.5,-216 497.5,-222 491.5,-228 485.5,-228"/>
+<text text-anchor="middle" x="426" y="-206.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">Local PopupWindow</text>
+</g>
+<!-- L&#45;&gt;W -->
+<g id="edge10" class="edge">
+<title>L&#45;&gt;W</title>
+<path fill="none" stroke="#475569" d="M426,-272.85C426,-261.78 426,-247.48 426,-235.43"/>
+<polygon fill="#475569" stroke="#475569" points="428.45,-235.26 426,-228.26 423.55,-235.26 428.45,-235.26"/>
+</g>
+<!-- B -->
+<g id="node&#45;B" class="node">
+<title>B</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M986,-228C986,-228 790,-228 790,-228 784,-228 778,-222 778,-216 778,-216 778,-204 778,-204 778,-198 784,-192 790,-192 790,-192 986,-192 986,-192 992,-192 998,-198 998,-204 998,-204 998,-216 998,-216 998,-222 992,-228 986,-228"/>
+<text text-anchor="middle" x="888" y="-206.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">SelectionToolbarManagerService</text>
+</g>
+<!-- R&#45;&gt;B -->
+<g id="edge11" class="edge">
+<title>R&#45;&gt;B</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M730.62,-272.95C740.27,-270.52 749.88,-267.86 759,-265 788.66,-255.69 820.93,-242.18 845.77,-231.01"/>
+<polygon fill="#475569" stroke="#475569" points="846.88,-233.19 852.25,-228.07 844.86,-228.73 846.88,-233.19"/>
+</g>
+<!-- RS -->
+<g id="node&#45;RS" class="node">
+<title>RS</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M981,-131C981,-131 795,-131 795,-131 789,-131 783,-125 783,-119 783,-119 783,-107 783,-107 783,-101 789,-95 795,-95 795,-95 981,-95 981,-95 987,-95 993,-101 993,-107 993,-107 993,-119 993,-119 993,-125 987,-131 981,-131"/>
+<text text-anchor="middle" x="888" y="-109.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">SelectionToolbarRenderService</text>
+</g>
+<!-- B&#45;&gt;RS -->
+<g id="edge12" class="edge">
+<title>B&#45;&gt;RS</title>
+<path fill="none" stroke="#475569" stroke-dasharray="5,2" d="M888,-191.58C888,-176.71 888,-155.17 888,-138.56"/>
+<polygon fill="#475569" stroke="#475569" points="890.45,-138.31 888,-131.31 885.55,-138.31 890.45,-138.31"/>
+</g>
+<!-- RT -->
+<g id="node&#45;RT" class="node">
+<title>RT</title>
+<path fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" d="M960.5,-60C960.5,-60 815.5,-60 815.5,-60 809.5,-60 803.5,-54 803.5,-48 803.5,-48 803.5,-36 803.5,-36 803.5,-30 809.5,-24 815.5,-24 815.5,-24 960.5,-24 960.5,-24 966.5,-24 972.5,-30 972.5,-36 972.5,-36 972.5,-48 972.5,-48 972.5,-54 966.5,-60 960.5,-60"/>
+<text text-anchor="middle" x="888" y="-38.9" font-family="DejaVu Sans" font-size="12.00" fill="#052e16">RemoteSelectionToolbar</text>
+</g>
+<!-- RS&#45;&gt;RT -->
+<g id="edge13" class="edge">
+<title>RS&#45;&gt;RT</title>
+<path fill="none" stroke="#475569" d="M888,-94.94C888,-86.63 888,-76.48 888,-67.37"/>
+<polygon fill="#475569" stroke="#475569" points="890.45,-67.34 888,-60.34 885.55,-67.34 890.45,-67.34"/>
+</g>
+</g>
+</svg>

@@ -60,13 +60,51 @@
       "url": "guide/briefing-publication.html"
     },
     {
+      "id": "briefing-visuals",
+      "title": "브리핑 도식과 브라우저 실험",
+      "summary": "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도식을 열람하고 개념 모델을 조작합니다.",
+      "category": "briefings",
+      "language": "ko",
+      "created": "2026-12-09",
+      "last_verified": null,
+      "verification": {
+        "source": false,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "Mermaid",
+        "Draw.io",
+        "SVG",
+        "PNG",
+        "Focus Restoration",
+        "Semantics",
+        "AutoSize",
+        "Variable Fonts",
+        "Font Cache"
+      ],
+      "related": [
+        "oem-compatibility",
+        "measurement",
+        "selection-toolbar",
+        "ime-composition",
+        "text-accessibility",
+        "text-autosize",
+        "text-performance",
+        "briefing-publication"
+      ],
+      "source": "docs/briefing-visuals.md",
+      "url": "guide/briefing-visuals.html"
+    },
+    {
       "id": "briefings",
       "title": "기술 문서와 실험 발행 이력",
       "summary": "저장소에서 확인할 수 있는 기술 문서와 실험 변경을 발행 순서로 찾아봅니다.",
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -89,7 +127,8 @@
         "multilingual-lines",
         "effects-motion",
         "validation",
-        "briefing-publication"
+        "briefing-publication",
+        "briefing-visuals"
       ],
       "source": "docs/briefings.md",
       "url": "guide/briefings.html"
@@ -221,7 +260,7 @@
       "category": "ime",
       "language": "ko",
       "created": "2026-12-05",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -250,11 +289,11 @@
     {
       "id": "measurement",
       "title": "텍스트 측정과 기준선",
-      "summary": "위젯과 텍스트 레이아웃의 좌표를 구분하고 같은 조건에서 기준선을 비교합니다.",
+      "summary": "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하고 같은 조건에서 기준선을 비교합니다.",
       "category": "measurement",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -265,6 +304,7 @@
         "TextLayoutResult",
         "StaticLayout",
         "BoringLayout",
+        "DynamicLayout",
         "FontMetrics",
         "Baseline",
         "FontScale",
@@ -314,11 +354,11 @@
     {
       "id": "oem-compatibility",
       "title": "One UI · OEM 텍스트 호환성 매트릭스",
-      "summary": "변경이 적용되는 계층을 기준으로 기존 View 및 Compose APK에서 확인할 호환성 조건을 정리합니다.",
+      "summary": "변경이 적용되는 계층을 기준으로 View·Compose의 APK와 OS 실행 경계를 나누고 기존 앱에 적용되는 조건을 정리합니다.",
       "category": "oem",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -379,7 +419,7 @@
       "summary": "선택 메뉴와 Magnifier를 비교하고 플랫폼 ActionMode에서 원격 렌더링을 판별하는 기준을 정리합니다.",
       "category": "selection",
       "language": "ko",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": true,
@@ -410,7 +450,7 @@
       "category": "accessibility",
       "language": "ko",
       "created": "2026-12-05",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -437,13 +477,44 @@
       "url": "guide/text-accessibility.html"
     },
     {
+      "id": "text-autosize",
+      "title": "Text AutoSize와 Android 14 비선형 글자 크기",
+      "summary": "AutoSize의 크기 후보 탐색과 시스템 접근성 배율의 SP 변환을 구분하고 같은 제약에서 최종 크기를 계측합니다.",
+      "category": "fontscale",
+      "language": "ko",
+      "created": "2026-12-09",
+      "last_verified": "2026-12-09",
+      "verification": {
+        "source": true,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "TextAutoSize",
+        "StepBased",
+        "TextView",
+        "fontScale",
+        "nonlinear font scaling",
+        "TypedValue",
+        "접근성"
+      ],
+      "related": [
+        "measurement",
+        "text-performance",
+        "oem-compatibility"
+      ],
+      "source": "docs/text-autosize.md",
+      "url": "guide/text-autosize.html"
+    },
+    {
       "id": "text-input",
       "title": "텍스트 입력 변환과 IME",
       "summary": "Compose 상태 기반 입력과 View의 필터를 비교하고 IME 조합을 검증하는 방법을 정리합니다.",
       "category": "input",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -476,11 +547,11 @@
     {
       "id": "text-performance",
       "title": "TextMeasurer와 Android 텍스트 성능 계측",
-      "summary": "Compose 레이아웃 캐시와 View 문자 메트릭 사전 계산을 구분하고 프레임과 레이아웃을 각각 계측합니다.",
+      "summary": "Compose와 View의 글꼴 선택·fallback, 캐시 수명과 레이아웃 비용을 구분해 계측합니다.",
       "category": "performance",
       "language": "ko",
       "created": "2026-12-05",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-09",
       "verification": {
         "source": true,
         "build": false,
@@ -494,12 +565,18 @@
         "FrameMetrics",
         "Perfetto",
         "Macrobenchmark",
-        "레이아웃 캐시"
+        "레이아웃 캐시",
+        "FontFamily.Resolver",
+        "Typeface",
+        "glyph fallback",
+        "FontVariation",
+        "글꼴 캐시"
       ],
       "related": [
         "measurement",
         "effects-motion",
-        "multilingual-lines"
+        "multilingual-lines",
+        "oem-compatibility"
       ],
       "source": "docs/text-performance.md",
       "url": "guide/text-performance.html"

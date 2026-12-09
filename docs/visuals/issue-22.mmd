@@ -1,0 +1,12 @@
+%% Reconstructed from the issues summary for review, without the original figure.
+flowchart TD
+  E["Editor text and selection"] --> G["Caret / glyph geometry"]
+  G --> S["Editor internal scroll"]
+  S -.-> A["Ancestor visibility request (if needed)"]
+  I["Window / IME insets"] -.-> A
+  G -.-> C["CursorAnchorInfo / IME"]
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class E,G,S,A apk
+  class I,C shared
