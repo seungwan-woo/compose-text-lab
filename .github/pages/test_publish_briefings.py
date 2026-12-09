@@ -81,6 +81,19 @@ class BriefingHandoffTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed on main"):
                 publisher.apply_docs(candidate, current, head, publisher.changed_docs(self.base, head))
 
+    def test_consumed_inbox_stays_consumed_after_later_main_edit(self):
+        head = self.draft()
+        changes = publisher.changed_docs(self.base, head)
+        self.git("checkout", "--quiet", "--detach", self.base)
+        self.git("checkout", head, "--", *changes)
+        self.commit("squash publication")
+        self.write("docs/topic.md", "Later canonical research\n")
+        current = self.commit("later edit")
+        self.assertEqual(self.base, self.git("merge-base", current, head).strip())
+        with publisher.worktree(current) as candidate:
+            self.assertEqual([], publisher.apply_docs(candidate, current, head, changes))
+            self.assertEqual("Later canonical research\n", (candidate / "docs/topic.md").read_text())
+
     def test_requires_landing_history(self):
         self.write("docs/topic.md", "Published draft\n")
         head = self.commit("draft without history")
