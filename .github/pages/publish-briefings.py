@@ -140,7 +140,7 @@ def worktree(base):
 
 def apply_docs(working_tree, base, head, changes):
     ancestor = git("merge-base", base, head).strip()
-    updated = []
+    updated = {}
     for path in changes:
         before = blob(ancestor, path)
         current = blob(base, path)
@@ -150,12 +150,21 @@ def apply_docs(working_tree, base, head, changes):
         if draft == current:
             continue
         if before != current:
+            # A squash merge records the content without making the inbox commit
+            # an ancestor. Later editorial updates must not reopen that batch.
+            if HISTORY in changes and any(
+                not git("diff", "--name-only", revision, head, "--", *changes).strip()
+                for revision in git("log", "--first-parent", "--format=%H",
+                                    f"{ancestor}..{base}", "--", HISTORY).splitlines()
+            ):
+                return []
             raise ValueError(f"{path} changed on main; rebase and reconcile the briefing handoff")
-        (working_tree / path).write_bytes(draft)
-        updated.append(path)
+        updated[path] = draft
     if updated and (HISTORY not in updated or len(updated) < 2):
         raise ValueError(f"Include {HISTORY} and at least one technical guide for every new batch")
-    return updated
+    for path, draft in updated.items():
+        (working_tree / path).write_bytes(draft)
+    return list(updated)
 
 
 def validate(working_tree):
