@@ -83,6 +83,15 @@
       ],
       "original": "issue-summary-only",
       "source_sha256": "950ec0cb275424b7ad9d4be4820b9a22d559cd20c968545dbd8ccd0806d5038a"
+    },
+    {
+      "number": 26,
+      "status": "published",
+      "guides": [
+        "text-input"
+      ],
+      "original": "issue-summary-only",
+      "source_sha256": "ce7b58088ce62111a646b5954bfbbbdb0313424bc9b9506a3abe628a77a2b77a"
     }
   ]
 }
