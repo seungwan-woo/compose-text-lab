@@ -67,6 +67,30 @@ class ResultCaptureTest {
         capture("tablet-selection")
     }
 
+    @Test fun capturePinnedMobilePreview() {
+        assumeTrue(rule.activity.resources.configuration.screenWidthDp < 600)
+        rule.onNodeWithText("Reset settings").performScrollTo().performClick()
+        rule.onNodeWithText("Side by side").performScrollTo().performClick().assertIsSelected()
+        val preview = rule.onNodeWithTag("pinned-preview").assertIsDisplayed()
+        val top = preview.fetchSemanticsNode().boundsInRoot.top
+
+        rule.onNodeWithTag("system-scale").performScrollTo().performClick()
+        rule.onNodeWithTag("preview-scale").performScrollTo()
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(1.3f) }
+        assertEquals(top, preview.fetchSemanticsNode().boundsInRoot.top, 1f)
+        rule.onNodeWithTag("compose-render-panel").assertIsDisplayed()
+        rule.onNodeWithTag("view-render-panel").assertIsDisplayed()
+        capture("mobile-pinned-controls")
+
+        rule.onNodeWithText("Results").performClick().assertIsSelected()
+        rule.onNodeWithTag("material3-theme-comparison").performScrollTo().assertIsDisplayed()
+        assertEquals(top, preview.fetchSemanticsNode().boundsInRoot.top, 1f)
+        capture("mobile-pinned-results")
+
+        rule.onNodeWithText("Controls").performClick().assertIsSelected()
+        rule.onNodeWithTag("preview-scale").assertIsDisplayed()
+    }
+
     @Test fun captureComparisonScreens() {
         prepareSideBySide()
         rule.onNodeWithTag("compose-probe").assertIsDisplayed()

@@ -84,6 +84,13 @@ jobs:
           script: bash .github/pages/capture.sh
       - name: Build the results page
         run: python3 .github/pages/build.py build/ci-pages
+      - name: Upload compact preview captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-preview-screenshots
+          path: build/ci-pages/screenshots/mobile-pinned-*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload Material 3 theme captures
         uses: actions/upload-artifact@v4
         with:
@@ -110,6 +117,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-test-report
-          path: app/build/reports/androidTests/connected/
+          path: |
+            build/ci-test-reports/tablet/
+            app/build/reports/androidTests/connected/
           if-no-files-found: ignore
           retention-days: 14

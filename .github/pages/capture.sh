@@ -46,3 +46,13 @@ done
 copy_test_output rich-text-comparison.png "$capture_dir/rich-text-comparison.png"
 copy_test_output ci-multilingual-lines.json "$page_dir/multilingual-lines.json"
 copy_test_output ci-effects-motion.json "$page_dir/effects-motion.json"
+
+# Capture the real app with a compact 432dp viewport after preserving the tablet outputs.
+mkdir -p build/ci-test-reports
+cp -a app/build/reports/androidTests/connected build/ci-test-reports/tablet
+adb shell wm size 864x1840
+./gradlew --no-daemon :app:connectedDebugAndroidTest \
+  '-Pandroid.testInstrumentationRunnerArguments.class=io.github.seungwanwoo.composetextlab.ResultCaptureTest#capturePinnedMobilePreview'
+for scene in mobile-pinned-controls mobile-pinned-results; do
+  copy_test_output "ci-$scene.png" "$capture_dir/$scene.png"
+done

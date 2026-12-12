@@ -182,7 +182,7 @@ internal fun ComparisonProbes(
         }
     }
     val view: @Composable () -> Unit = {
-        ProbePanel("Android TextView", Modifier.fillMaxWidth()) {
+        ProbePanel("Android TextView", Modifier.fillMaxWidth().testTag("view-render-panel")) {
             AndroidView(factory = { context ->
                 MeasuredTextView(context).apply {
                     tag = "view-probe"
