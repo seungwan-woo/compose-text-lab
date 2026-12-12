@@ -83,11 +83,8 @@ internal fun LabWorkspace(
                         .verticalScroll(if (showOptions) settingsScroll else resultsScroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    if (showOptions) options()
-                    else {
-                        summary?.invoke()
-                        details?.invoke()
-                    }
+                    summary?.invoke()
+                    if (showOptions) options() else details?.invoke()
                 }
             }
         } else {
