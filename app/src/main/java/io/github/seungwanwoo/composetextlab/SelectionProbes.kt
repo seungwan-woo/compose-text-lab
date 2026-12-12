@@ -25,32 +25,38 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 
 @Composable
-fun SelectionProbes(s: LabSettings, font: FontAsset?, composeValue: TextFieldValue,
+internal fun SelectionProbes(s: LabSettings, font: FontAsset?, onEvent: (String) -> Unit) {
+    val style = probeStyle(s.copy(effect = TextEffect.None), font)
+    val color = MaterialTheme.colorScheme.onSurface
+    ProbePair(s, compose = {
+        ProbePanel("Compose · SelectionContainer", Modifier.fillMaxWidth().testTag("compose-selectable-panel")) {
+            SelectionContainer {
+                Text(s.text, style = style, modifier = Modifier.fillMaxWidth().padding(s.paddingDp.dp)
+                    .testTag("compose-selectable"))
+            }
+            Text("Selection offsets are not exposed here.", style = MaterialTheme.typography.bodySmall)
+        }
+    }, view = {
+        ProbePanel("View · selectable TextView", Modifier.fillMaxWidth().testTag("view-selectable-panel")) {
+            AndroidView(factory = { context -> TextView(context).apply {
+                tag = "view-selectable"; applySelectionStyle(this, s, font, color.toArgb())
+                text = s.text; setTextIsSelectable(true)
+                customSelectionActionModeCallback = LabActionMode(this, s.customViewMenu, onEvent)
+            } }, modifier = Modifier.fillMaxWidth())
+        }
+    })
+}
+
+@Composable
+internal fun SelectionDetails(s: LabSettings, font: FontAsset?, composeValue: TextFieldValue,
     onComposeValue: (TextFieldValue) -> Unit, viewValue: TextFieldValue, onViewValue: (TextFieldValue) -> Unit,
     events: List<String>, onEvent: (String) -> Unit) {
     val style = probeStyle(s.copy(effect = TextEffect.None), font)
     val color = MaterialTheme.colorScheme.onSurface
     val viewChanged by rememberUpdatedState(onViewValue)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Long press each sample to compare selection handles and the platform text menu.")
+        Text("Long press either sample to compare selection handles and the text menu.")
         Text("Remote toolbar routing is unverified. Logs show public API observations only.", style = MaterialTheme.typography.bodySmall)
-        ProbePair(s, compose = {
-            ProbePanel("Compose · SelectionContainer", Modifier.fillMaxWidth().testTag("compose-selectable-panel")) {
-                SelectionContainer {
-                    Text(s.text, style = style, modifier = Modifier.fillMaxWidth().padding(s.paddingDp.dp)
-                        .testTag("compose-selectable"))
-                }
-                Text("Selection offsets are not exposed here.", style = MaterialTheme.typography.bodySmall)
-            }
-        }, view = {
-            ProbePanel("View · selectable TextView", Modifier.fillMaxWidth().testTag("view-selectable-panel")) {
-                AndroidView(factory = { context -> TextView(context).apply {
-                    tag = "view-selectable"; applySelectionStyle(this, s, font, color.toArgb())
-                    text = s.text; setTextIsSelectable(true)
-                    customSelectionActionModeCallback = LabActionMode(this, s.customViewMenu, onEvent)
-                } }, modifier = Modifier.fillMaxWidth())
-            }
-        })
         ProbePair(s, compose = {
             ProbePanel("Compose · BasicTextField", Modifier.fillMaxWidth()) {
                 BasicTextField(value = composeValue, onValueChange = { value ->

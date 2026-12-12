@@ -93,7 +93,6 @@ internal fun RichTextProbes(settings: LabSettings, font: FontAsset?) {
     })
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Tap Android docs or Details to compare link dispatch. The URL target is shown here.")
         ProbePair(settings, compose = {
             ProbePanel("Compose · AnnotatedString", Modifier.fillMaxWidth()) {
                 Text(annotated, style = style, inlineContent = inlineBadge,

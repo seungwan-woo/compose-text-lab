@@ -151,7 +151,7 @@ fun LabApp() {
                         PrimaryTabRow(selectedTabIndex = tab.ordinal, tabs = tabs)
                     }
                     key(tab) {
-                        val workspace: ShowComparison = { tabControls, preview ->
+                        val workspace: ShowComparison = { tabControls, details, preview ->
                             val comparisonControls: @Composable () -> Unit = {
                                 ChoiceRow("Comparison layout", PanelLayout.entries, s.panelLayout) {
                                     change(s.copy(panelLayout = it))
@@ -169,12 +169,14 @@ fun LabApp() {
                                 TextButton(onClick = { change(LabSettings()); status = "Settings reset" }) {
                                     Text("Reset settings")
                                 }
-                            }, controls = if (tab == LabTab.Report) null else comparisonControls) {
-                                if (status.isNotBlank()) Text(status, style = MaterialTheme.typography.bodySmall)
-                                Text("System fontScale ${configuration.fontScale} · Preview ${previewConfiguration.fontScale} · API $sdkFull",
-                                    style = MaterialTheme.typography.labelMedium)
-                                preview()
-                            }
+                            }, controls = if (tab == LabTab.Report) null else comparisonControls,
+                                details = details, pinPreview = tab != LabTab.Report,
+                                summary = {
+                                    if (status.isNotBlank()) Text(status, style = MaterialTheme.typography.bodySmall)
+                                    Text("System fontScale ${configuration.fontScale} · Preview ${previewConfiguration.fontScale} · API $sdkFull",
+                                        style = MaterialTheme.typography.labelMedium)
+                                },
+                            ) { preview() }
                         }
                         when (tab) {
                             LabTab.Render, LabTab.Effects -> {
@@ -205,15 +207,12 @@ fun LabApp() {
                                         EffectControls(s, ::change, running) { runId++ }
                                     }
                                 } else null
-                                workspace(effectControls) {
-                                    key(s, importedFont?.sha256, previewConfiguration, measuredEffect) {
+                                workspace(effectControls, {
+                                    if (tab == LabTab.Render) {
                                         CompositionLocalProvider(LocalContext provides previewContext,
                                             LocalConfiguration provides previewContext.resources.configuration,
                                             LocalDensity provides previewDensity) {
-                                            ComparisonProbes(s.copy(effect = experiment), importedFont, playback = playback) { value ->
-                                                measurements = measurements + (value.engine to value)
-                                            }
-                                            if (tab == LabTab.Render) ThemeComparison(s)
+                                            key(previewContext, s.panelLayout, s.previewWidthDp) { ThemeComparison(s) }
                                         }
                                     }
                                     if (playback != null) EffectWorkReport(effectReport, running)
@@ -222,21 +221,40 @@ fun LabApp() {
                                             "lines=${m.lineCount}, baseline=${m.firstBaselineFromWidgetTopPx}/${m.lastBaselineFromWidgetTopPx}px · ellipsis=${m.ellipsized}, overflow=${m.overflow}",
                                             style = MaterialTheme.typography.bodySmall)
                                     }
+                                }) {
+                                    key(s, importedFont?.sha256, previewConfiguration, measuredEffect) {
+                                        CompositionLocalProvider(LocalContext provides previewContext,
+                                            LocalConfiguration provides previewContext.resources.configuration,
+                                            LocalDensity provides previewDensity) {
+                                            ComparisonProbes(s.copy(effect = experiment), importedFont, playback = playback) { value ->
+                                                measurements = measurements + (value.engine to value)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                             LabTab.Selection -> workspace({
                                 Toggle("View custom ActionMode item", s.customViewMenu) { change(s.copy(customViewMenu = it)) }
                                 TextButton(onClick = { events.clear() }) { Text("Clear events") }
+                            }, {
+                                key(s, importedFont?.sha256, previewConfiguration) {
+                                    CompositionLocalProvider(LocalContext provides previewContext,
+                                        LocalConfiguration provides previewContext.resources.configuration, LocalDensity provides previewDensity) {
+                                        SelectionDetails(s, importedFont, composeInput, { composeInput = it },
+                                            viewInput, { viewInput = it }, events.toList(), onEvent)
+                                    }
+                                }
                             }) {
                                 key(s, importedFont?.sha256, previewConfiguration) {
                                     CompositionLocalProvider(LocalContext provides previewContext,
                                         LocalConfiguration provides previewContext.resources.configuration, LocalDensity provides previewDensity) {
-                                        SelectionProbes(s, importedFont, composeInput, { composeInput = it },
-                                            viewInput, { viewInput = it }, events.toList(), onEvent)
+                                        SelectionProbes(s, importedFont, onEvent)
                                     }
                                 }
                             }
-                            LabTab.RichText -> workspace(null) {
+                            LabTab.RichText -> workspace(null, {
+                                Text("Tap Android docs or Details to compare link dispatch.")
+                            }) {
                                 key(s, importedFont?.sha256, previewConfiguration) {
                                     CompositionLocalProvider(LocalContext provides previewContext,
                                         LocalConfiguration provides previewContext.resources.configuration, LocalDensity provides previewDensity) {
@@ -247,7 +265,7 @@ fun LabApp() {
                             LabTab.Lines -> tabState.SaveableStateProvider(LabTab.Lines.name) {
                                 MultilingualProbes(s, importedFont, fontIdentity, environment, previewContext, previewDensity, workspace)
                             }
-                            LabTab.Report -> workspace(null) {
+                            LabTab.Report -> workspace(null, null) {
                                 Text("${measurements.size}/2 render measurements captured. Open Render or Effects after changing settings.")
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Button(onClick = {
