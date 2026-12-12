@@ -36,7 +36,7 @@ copy_test_output() {
   cp "${matches[0]}" "$destination"
 }
 scenes=(
-  render dark-font-scale gradient compose-selection view-selection
+  render dark-font-scale material3-light material3-dark gradient compose-selection view-selection
   compose-right-click view-right-click overflow-ellipsis overflow-clip
   marquee-start marquee-moving tablet-selection multilingual-lines effects-motion
 )

@@ -84,6 +84,13 @@ jobs:
           script: bash .github/pages/capture.sh
       - name: Build the results page
         run: python3 .github/pages/build.py build/ci-pages
+      - name: Upload Material 3 theme captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: material3-theme-screenshots
+          path: build/ci-pages/screenshots/material3-*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload rich text comparison capture
         uses: actions/upload-artifact@v4
         with:

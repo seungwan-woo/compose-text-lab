@@ -9,7 +9,6 @@ import android.content.res.Configuration
 import android.os.Build
 import android.provider.Settings
 import android.view.ContextThemeWrapper
-import android.widget.TextView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -26,7 +25,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,10 +89,11 @@ fun LabApp() {
         }
     }
     val systemDark = isSystemInDarkTheme()
-    val dark = when (s.theme) { ThemeChoice.Dark -> true; ThemeChoice.Light -> false; else -> systemDark }
-    val colors = if (s.theme == ThemeChoice.Dynamic && Build.VERSION.SDK_INT >= 31) {
-        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-    } else if (dark) darkColorScheme() else lightColorScheme()
+    val dark = when (s.theme) {
+        ThemeChoice.Light -> false
+        ThemeChoice.Dark -> true
+        ThemeChoice.System, ThemeChoice.Dynamic -> systemDark
+    }
     val previewConfiguration = Configuration(configuration).apply {
         fontScale = s.effectiveFontScale(configuration.fontScale)
         uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
@@ -133,7 +132,7 @@ fun LabApp() {
         if (measuredEffect == TextEffect.VariableFont) "Roboto Variable (bundled)" else fontIdentity,
         measurements.values.sortedBy { it.engine }).toString(2)
 
-    MaterialTheme(colorScheme = colors) {
+    LabTheme(s.theme, dark) {
         Surface(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
                 val scrollTabs = maxWidth < 600.dp || configuration.fontScale >= 1.6f
@@ -214,14 +213,7 @@ fun LabApp() {
                                             ComparisonProbes(s.copy(effect = experiment), importedFont, playback = playback) { value ->
                                                 measurements = measurements + (value.engine to value)
                                             }
-                                            if (tab == LabTab.Render) {
-                                                ProbePanel("Theme defaults · intentionally different", Modifier.fillMaxWidth()) {
-                                                    Text("Material 3 bodyLarge", style = MaterialTheme.typography.bodyLarge)
-                                                    AndroidView(factory = { ctx -> TextView(ctx).apply {
-                                                        text = "Framework default TextView"; tag = "theme-default-view"
-                                                    } }, modifier = Modifier.fillMaxWidth())
-                                                }
-                                            }
+                                            if (tab == LabTab.Render) ThemeComparison(s)
                                         }
                                     }
                                     if (playback != null) EffectWorkReport(effectReport, running)
