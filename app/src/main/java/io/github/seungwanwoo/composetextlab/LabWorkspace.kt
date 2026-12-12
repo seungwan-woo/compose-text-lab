@@ -56,6 +56,7 @@ internal fun LabWorkspace(
             if (showSettings) settings()
         }
         if (compact && pinPreview && (hasOptions || details != null)) {
+            val previewMaxHeight = maxHeight * 0.56f
             val resultsScroll = rememberScrollState()
             var tab by rememberSaveable(showSettings) { mutableIntStateOf(0) }
             val hasTabs = hasOptions && details != null
@@ -64,7 +65,7 @@ internal fun LabWorkspace(
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
                     // The viewport stays at the top. Only gestures inside it can scroll oversized samples.
                     Column(
-                        Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.56f)
+                        Modifier.fillMaxWidth().heightIn(max = previewMaxHeight)
                             .testTag("pinned-preview").verticalScroll(contentScroll).padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         content = content,
