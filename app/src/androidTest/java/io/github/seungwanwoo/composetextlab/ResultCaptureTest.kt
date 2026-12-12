@@ -70,7 +70,9 @@ class ResultCaptureTest {
     @Test fun capturePinnedMobilePreview() {
         assumeTrue(rule.activity.resources.configuration.screenWidthDp < 600)
         rule.onNodeWithText("Reset settings").performScrollTo().performClick()
-        rule.onNodeWithText("Side by side").performScrollTo().performClick().assertIsSelected()
+        // The label belongs to the vertical pane. The chips have their own horizontal scroll.
+        rule.onNodeWithText("Comparison layout").performScrollTo()
+        rule.onNodeWithText("Side by side").assertIsDisplayed().performClick().assertIsSelected()
         val preview = rule.onNodeWithTag("pinned-preview").assertIsDisplayed()
         val top = preview.fetchSemanticsNode().boundsInRoot.top
 
