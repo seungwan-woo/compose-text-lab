@@ -12,7 +12,7 @@ verification:
   emulator: false
   samsung_device: false
 keywords: ["TalkBack", "Semantics", "AccessibilityNodeInfo", "EditableText", "InputText", "ACTION_SET_SELECTION", "ACTION_SET_TEXT", "Text Accessibility"]
-related: ["selection-toolbar", "text-input", "measurement", "oem-compatibility"]
+related: ["selection-toolbar", "text-input", "measurement", "oem-compatibility", "rich-text"]
 ---
 
 # 텍스트 접근성과 편집 의미 정보
@@ -105,6 +105,8 @@ fun recordNameField(context: Context, invalid: Boolean): LinearLayout {
 4. 접근성 서비스나 TTS에서 개선하면 두 툴킷의 앱에 모두 전달될 수 있습니다. 다만 누락된 Compose 의미 속성, 편집 동작, 가상 노드 구조는 해당 APK의 AndroidX와 앱 코드에 의존합니다. Framework `TextView` 쪽에만 추가한 보정은 가상 노드에도 적용되는지 별도로 확인합니다.
 
 시각 비교와 함께 **Semantic Diff**를 기록합니다. 같은 합성 입력에 대해 Compose 병합·비병합 트리, 플랫폼 노드, 실제 서비스의 탐색과 동작을 각각 수집합니다. 엔진별 내부 노드 ID는 안정적인 비교 기준에서 제외하고, 역할과 테스트 레이블을 기준으로 텍스트·선택 범위·지원 동작·오류·탐색 순서를 비교합니다. AndroidX 접근성 브리지의 변경은 일반적으로 APK를 갱신해야 적용되며, 플랫폼 서비스 변경은 기존 APK가 제공하는 노드 계약 범위에서 영향을 줄 수 있습니다.
+
+인라인 링크는 일반 본문과 분리해 TalkBack 탐색과 활성화, 키보드 포커스, 링크별 콜백 횟수를 비교합니다. [링크 상태와 이벤트 계약](rich-text.md#인라인-링크-상태와-이벤트-계약)
 
 ## 버전과 출처
 

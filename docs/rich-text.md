@@ -4,14 +4,14 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-11-22"
+last_verified: "2026-12-12"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan"]
-related: ["measurement", "selection-toolbar"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan"]
+related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
 # AnnotatedString vs Spannable
@@ -207,6 +207,88 @@ Android 17 · API 37.2 에뮬레이터의 fontScale 1.6 미리보기에서, 이 
 | 스크린샷·국소 픽셀 비교 | 양쪽 캡처를 저장합니다. 국소 픽셀 차이 또는 허용 오차 비교는 미검증입니다. |
 
 [Android 테스트 소스](../app/src/androidTest/java/io/github/seungwanwoo/composetextlab/RichTextTest.kt)
+
+## 인라인 링크 상태와 이벤트 계약
+
+`TextLinkStyles`와 `LinkAnnotation`은 Compose UI Text 1.7.0에 도입됐습니다. Foundation 1.10.0 소스에서 활성 상태의 스타일은 **기본 → 포커스 → 호버 → 누름** 순서로 병합됩니다. 뒤 스타일에서 지정한 속성만 우선합니다. 예를 들어 누름의 빨간 글자색, 포커스의 배경, 호버의 밑줄이 동시에 유지될 수 있습니다. [TextLinkStyles API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLinkStyles) · [Foundation 1.10.0 소스](https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0-sources.jar)
+
+| 비교 항목 | Android View | Jetpack Compose |
+| --- | --- | --- |
+| URL | `URLSpan.onClick` | `LinkAnnotation.Url` |
+| 앱 내부 동작 | `ClickableSpan.onClick` | `LinkAnnotation.Clickable` |
+| 상태별 스타일 | `updateDrawState`와 앱의 별도 상태 처리 | `TextLinkStyles` |
+| 링크 입력 처리 | `LinkMovementMethod` 등 View 구성 | `BasicText`의 링크 처리 |
+| 접근성 | 플랫폼 Span과 접근성 노드 | Compose Semantics 및 Android 접근성 브리지 |
+
+`LinkAnnotation.Url`에 리스너를 제공하면 기본 `UriHandler.openUri` 대신 해당 리스너가 호출됩니다. 기록 후 열기가 필요하면 리스너에서 열기 동작을 명시합니다. `LinkAnnotation.Clickable`에는 앱 동작을 연결합니다. [LinkAnnotation.Url API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/LinkAnnotation.Url)
+
+```mermaid
+flowchart LR
+    C["Compose 링크 범위"] --> S["기본 → 포커스 → 호버 → 누름"]
+    C --> L["링크 입력 처리"]
+    L --> A["앱 콜백"]
+    L --> U["URL 기본 열기"]
+    V["TextView 링크 범위"] --> M["LinkMovementMethod"]
+    M --> P["ClickableSpan.onClick"]
+```
+
+```kotlin
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+
+@Composable
+fun LinkStateProbe(onDetails: () -> Unit) {
+    BasicText(buildAnnotatedString {
+        append("Read ")
+        withLink(LinkAnnotation.Clickable(
+            tag = "details",
+            styles = TextLinkStyles(
+                style = SpanStyle(color = Color.Blue),
+                focusedStyle = SpanStyle(background = Color.Yellow),
+                hoveredStyle = SpanStyle(textDecoration = TextDecoration.Underline),
+                pressedStyle = SpanStyle(color = Color.Red),
+            ),
+            linkInteractionListener = { onDetails() },
+        )) { append("details") }
+    })
+}
+```
+
+```kotlin
+import android.content.Context
+import android.graphics.Color
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.view.View
+import android.widget.TextView
+
+fun createLinkProbe(context: Context, onDetails: () -> Unit) = TextView(context).apply {
+    text = SpannableString("Read details").apply {
+        setSpan(object : ClickableSpan() {
+            override fun onClick(widget: View) = onDetails()
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.color = Color.BLUE
+            }
+        }, 5, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    movementMethod = LinkMovementMethod.getInstance()
+}
+```
+
+View 예제는 기본 링크 스타일과 클릭 콜백을 보여줍니다. 기존 View APK가 해당 플랫폼 경로를 사용하면 OEM의 `LinkMovementMethod`·`ClickableSpan` 변경이 영향을 줄 수 있습니다. Compose의 스타일 병합과 입력 처리는 번들된 AndroidX나 앱 동작에 따릅니다. 시스템 접근성 서비스나 Intent 해석의 변경은 실제 경로에 따라 양쪽에 영향을 줄 수 있습니다. [LinkMovementMethod API](https://developer.android.com/reference/android/text/method/LinkMovementMethod) · [OEM 호환성](oem-compatibility.md)
+
+터치·마우스, Tab/Shift+Tab/Enter, D-pad, TalkBack에서 링크별 콜백이 한 번이고 링크 바깥에서는 0회인지 확인합니다. 좁은 폭·RTL·200% fontScale의 여러 줄 링크와 `SelectionContainer` 안의 길게 누르기도 별도로 봅니다. 2026-12-12에 공식 문서와 Foundation 1.10.0 소스를 확인했습니다. 아래 기존 Lab의 에뮬레이터 결과는 앞선 링크 클릭 예제에 해당합니다. 새 상태별 예제의 Kotlin 빌드, 에뮬레이터, 삼성 단말 및 TalkBack 검증은 수행하지 않았습니다. [접근성 검증](text-accessibility.md#트리와-단말-검증-절차) · [브라우저 링크 상태 모형](briefing-visuals.md#lab-link-styles) · [공개 원고 #29](https://github.com/seungwan-woo/compose-text-lab/issues/29)
 
 ## 8. 적용 버전 및 Toolchain
 

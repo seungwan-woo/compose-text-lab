@@ -92,6 +92,27 @@
       ],
       "original": "issue-summary-only",
       "source_sha256": "ce7b58088ce62111a646b5954bfbbbdb0313424bc9b9506a3abe628a77a2b77a"
+    },
+    {
+      "number": 28,
+      "status": "published",
+      "guides": [
+        "measurement",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "28051311fb64866e1ca570ae312c92a97eb9b23bb9d3732c09d9530213c1d353"
+    },
+    {
+      "number": 29,
+      "status": "published",
+      "guides": [
+        "rich-text",
+        "text-accessibility",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "34ff49a2a15ca8ee78780dd85a5f45671585a65d536a87c756351e7ce215311a"
     }
   ]
 }

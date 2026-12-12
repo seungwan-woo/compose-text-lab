@@ -1,0 +1,91 @@
+<svg width="621pt" height="173pt"
+ viewBox="0.00 0.00 620.80 172.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 158.4)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-158.4 606.4,-158.4 606.4,14.4 -14.4,14.4"/>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M81,-117C81,-117 12,-117 12,-117 6,-117 0,-111 0,-105 0,-105 0,-93 0,-93 0,-87 6,-81 12,-81 12,-81 81,-81 81,-81 87,-81 93,-87 93,-93 93,-93 93,-105 93,-105 93,-111 87,-117 81,-117"/>
+<text text-anchor="middle" x="46.5" y="-96.2" font-family="Noto Sans CJK KR" font-size="11.00">Compose Text</text>
+</g>
+<!-- M -->
+<g id="node2" class="node">
+<title>M</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M247,-117C247,-117 137,-117 137,-117 131,-117 125,-111 125,-105 125,-105 125,-93 125,-93 125,-87 131,-81 137,-81 137,-81 247,-81 247,-81 253,-81 259,-87 259,-93 259,-93 259,-105 259,-105 259,-111 253,-117 247,-117"/>
+<text text-anchor="middle" x="192" y="-96.2" font-family="Noto Sans CJK KR" font-size="11.00">LineHeightStyle.Mode</text>
+</g>
+<!-- C&#45;&gt;M -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;M</title>
+<path fill="none" stroke="#475569" d="M93.3,-99C100.23,-99 107.55,-99 114.92,-99"/>
+<polygon fill="#475569" stroke="#475569" points="114.98,-102.5 124.98,-99 114.98,-95.5 114.98,-102.5"/>
+</g>
+<!-- F -->
+<g id="node3" class="node">
+<title>F</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M394,-144C394,-144 344,-144 344,-144 338,-144 332,-138 332,-132 332,-132 332,-120 332,-120 332,-114 338,-108 344,-108 344,-108 394,-108 394,-108 400,-108 406,-114 406,-120 406,-120 406,-132 406,-132 406,-138 400,-144 394,-144"/>
+<text text-anchor="middle" x="369" y="-123.2" font-family="Noto Sans CJK KR" font-size="11.00">첫 줄 메트릭</text>
+</g>
+<!-- M&#45;&gt;F -->
+<g id="edge2" class="edge">
+<title>M&#45;&gt;F</title>
+<path fill="none" stroke="#475569" d="M259.16,-109.21C280,-112.42 302.56,-115.9 321.71,-118.86"/>
+<polygon fill="#475569" stroke="#475569" points="321.25,-122.33 331.67,-120.39 322.32,-115.41 321.25,-122.33"/>
+</g>
+<!-- P -->
+<g id="node4" class="node">
+<title>P</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M413.5,-90C413.5,-90 324.5,-90 324.5,-90 318.5,-90 312.5,-84 312.5,-78 312.5,-78 312.5,-66 312.5,-66 312.5,-60 318.5,-54 324.5,-54 324.5,-54 413.5,-54 413.5,-54 419.5,-54 425.5,-60 425.5,-66 425.5,-66 425.5,-78 425.5,-78 425.5,-84 419.5,-90 413.5,-90"/>
+<text text-anchor="middle" x="369" y="-69.2" font-family="Noto Sans CJK KR" font-size="11.00">줄마다 전달된 메트릭</text>
+</g>
+<!-- M&#45;&gt;P -->
+<g id="edge3" class="edge">
+<title>M&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M259.16,-88.79C273.26,-86.62 288.14,-84.32 302.22,-82.15"/>
+<polygon fill="#475569" stroke="#475569" points="302.97,-85.58 312.32,-80.59 301.9,-78.66 302.97,-85.58"/>
+</g>
+<!-- L -->
+<g id="node7" class="node">
+<title>L</title>
+<path fill="#dcfce7" stroke="#16a34a" d="M580,-90C580,-90 491,-90 491,-90 485,-90 479,-84 479,-78 479,-78 479,-66 479,-66 479,-60 485,-54 491,-54 491,-54 580,-54 580,-54 586,-54 592,-60 592,-66 592,-66 592,-78 592,-78 592,-84 586,-90 580,-90"/>
+<text text-anchor="middle" x="535.5" y="-69.2" font-family="Noto Sans CJK KR" font-size="11.00">줄 상단·하단·기준선</text>
+</g>
+<!-- F&#45;&gt;L -->
+<g id="edge5" class="edge">
+<title>F&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M406.1,-114.15C424.72,-108.04 448,-100.4 469.61,-93.3"/>
+<polygon fill="#475569" stroke="#475569" points="470.98,-96.53 479.39,-90.09 468.8,-89.88 470.98,-96.53"/>
+</g>
+<!-- P&#45;&gt;L -->
+<g id="edge6" class="edge">
+<title>P&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M425.69,-72C439.49,-72 454.41,-72 468.65,-72"/>
+<polygon fill="#475569" stroke="#475569" points="468.87,-75.5 478.87,-72 468.87,-68.5 468.87,-75.5"/>
+</g>
+<!-- V -->
+<g id="node5" class="node">
+<title>V</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M213,-36C213,-36 171,-36 171,-36 165,-36 159,-30 159,-24 159,-24 159,-12 159,-12 159,-6 165,0 171,0 171,0 213,0 213,0 219,0 225,-6 225,-12 225,-12 225,-24 225,-24 225,-30 219,-36 213,-36"/>
+<text text-anchor="middle" x="192" y="-15.2" font-family="Noto Sans CJK KR" font-size="11.00">TextView</text>
+</g>
+<!-- S -->
+<g id="node6" class="node">
+<title>S</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M435,-36C435,-36 303,-36 303,-36 297,-36 291,-30 291,-24 291,-24 291,-12 291,-12 291,-6 297,0 303,0 303,0 435,0 435,0 441,0 447,-6 447,-12 447,-12 447,-24 447,-24 447,-30 441,-36 435,-36"/>
+<text text-anchor="middle" x="369" y="-15.2" font-family="Noto Sans CJK KR" font-size="11.00">LineSpacing과 fallback 정책</text>
+</g>
+<!-- V&#45;&gt;S -->
+<g id="edge4" class="edge">
+<title>V&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M225.1,-18C240.88,-18 260.75,-18 280.62,-18"/>
+<polygon fill="#475569" stroke="#475569" points="280.67,-21.5 290.67,-18 280.67,-14.5 280.67,-21.5"/>
+</g>
+<!-- S&#45;&gt;L -->
+<g id="edge7" class="edge">
+<title>S&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M425.23,-36.13C439.55,-40.83 455.1,-45.93 469.85,-50.78"/>
+<polygon fill="#475569" stroke="#475569" points="468.82,-54.12 479.41,-53.92 471,-47.47 468.82,-54.12"/>
+</g>
+</g>
+</svg>

@@ -5,7 +5,7 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-09"
+last_verified: "2026-12-12"
 verification:
   source: true
   build: false
@@ -17,20 +17,20 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 
 # 기술 문서와 실험 발행 이력
 
-문서에 적힌 원 발행일을 확인할 수 있으면 그 날짜를 유지합니다. 아래 **병합일**은 GitHub PR에서 조회한 한국 시간입니다. 발행 이력과 별개로 각 기술 문서에서 적용 버전과 실제 검증 범위를 확인할 수 있습니다.
+문서에 적힌 원 발행일을 확인할 수 있으면 그 날짜를 유지합니다. 아래 **병합일**은 GitHub PR에서 조회한 한국 시간입니다. 발행 이력과 별개로 각 기술 문서에서 적용 버전과 실제 검증 범위를 확인할 수 있습니다. [Issue별 발행 문서로 이동](#issue별-발행-문서)
 
 | 병합일 | 변경 | 문서 및 증거 |
 | --- | --- | --- |
-| 2026-12-05 | 우선 주제 13개 정리, 원고 인계와 승인 기반 발행 | [PR #13](https://github.com/seungwan-woo/compose-text-lab/pull/13) · [문서 CI](https://github.com/seungwan-woo/compose-text-lab/actions/runs/47450104128) |
-| 2026-11-29 | 기술 문서 포털, 검색, 기존 검증 결과 통합 | [PR #12](https://github.com/seungwan-woo/compose-text-lab/pull/12) · [Pages 배포](https://github.com/seungwan-woo/compose-text-lab/actions/runs/46245414405) |
+| 2026-12-05 | 우선 주제 13개 정리, 원고 인계와 승인 기반 발행 | [우선 주제 13개](#2026-12-05-우선-주제-정리) · [발행 절차](briefing-publication.md) · [PR #13](https://github.com/seungwan-woo/compose-text-lab/pull/13) · [문서 CI](https://github.com/seungwan-woo/compose-text-lab/actions/runs/47450104128) |
+| 2026-11-29 | 기술 문서 포털, 검색, 기존 검증 결과 통합 | [배포 검증](validation.md) · [PR #12](https://github.com/seungwan-woo/compose-text-lab/pull/12) · [Pages 배포](https://github.com/seungwan-woo/compose-text-lab/actions/runs/46245414405) |
 | 2026-11-25 | TextMotion, Canvas 다시 그리기, 가변 폰트 | [Effects](effects-motion.md) · [PR #11](https://github.com/seungwan-woo/compose-text-lab/pull/11) · [main 검증](https://github.com/seungwan-woo/compose-text-lab/actions/runs/45510300190) |
-| 2026-11-24 | 상단 비교 고정, 설정과 결과의 독립 스크롤 | [PR #10](https://github.com/seungwan-woo/compose-text-lab/pull/10) |
+| 2026-11-24 | 상단 비교 고정, 설정과 결과의 독립 스크롤 | [비교 앱 검증](validation.md) · [PR #10](https://github.com/seungwan-woo/compose-text-lab/pull/10) |
 | 2026-11-24 | 다국어 줄바꿈, ICU, BiDi | [Lines](multilingual-lines.md) · [PR #9](https://github.com/seungwan-woo/compose-text-lab/pull/9) |
 | 2026-11-23 | 태블릿 레이아웃과 선택 툴바 검증 범위 | [선택 툴바](selection-toolbar.md) · [PR #8](https://github.com/seungwan-woo/compose-text-lab/pull/8) |
 | 2026-11-22 | Rich Text 기술 문서와 캡처 | [Rich Text](rich-text.md) · [PR #7](https://github.com/seungwan-woo/compose-text-lab/pull/7) |
-| 2026-11-22 | API 37.2 검증 전환 | [PR #6](https://github.com/seungwan-woo/compose-text-lab/pull/6) |
-| 2026-11-22 | AnnotatedString/Spannable 프로브와 우클릭·오버플로·Marquee | [PR #5](https://github.com/seungwan-woo/compose-text-lab/pull/5) · [PR #4](https://github.com/seungwan-woo/compose-text-lab/pull/4) |
-| 2026-11-21 | RTL·나란히 비교 및 Pages 캡처 발행 | [PR #3](https://github.com/seungwan-woo/compose-text-lab/pull/3) · [PR #2](https://github.com/seungwan-woo/compose-text-lab/pull/2) |
+| 2026-11-22 | API 37.2 검증 전환 | [GitHub 검증 기록](validation.md#당시-github-검증) · [PR #6](https://github.com/seungwan-woo/compose-text-lab/pull/6) |
+| 2026-11-22 | AnnotatedString/Spannable 프로브와 우클릭·오버플로·Marquee | [Rich Text](rich-text.md) · [선택 툴바](selection-toolbar.md) · [텍스트 효과](effects-motion.md) · [PR #5](https://github.com/seungwan-woo/compose-text-lab/pull/5) · [PR #4](https://github.com/seungwan-woo/compose-text-lab/pull/4) |
+| 2026-11-21 | RTL·나란히 비교 및 Pages 캡처 발행 | [다국어 줄바꿈](multilingual-lines.md) · [검증 갤러리 근거](validation.md) · [PR #3](https://github.com/seungwan-woo/compose-text-lab/pull/3) · [PR #2](https://github.com/seungwan-woo/compose-text-lab/pull/2) |
 | 2026-11-21 | 초기 앱과 API 36.1 기록 | [초기 검증](validation.md) · [PR #1](https://github.com/seungwan-woo/compose-text-lab/pull/1) |
 
 원문과 발행 근거를 확보하지 못한 회차는 여기에 기재하지 않습니다. 다른 세션 자료를 확보하면 기존 기술 문서의 범위를 확인하고, 중복 내용은 추가 근거와 원 발행 이력을 보존하며 통합합니다.
@@ -59,20 +59,27 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 
 ## 2026-12-09 Issue 자료 이관
 
+### Issue별 발행 문서
+
+문서 링크는 해당 변경을 설명하는 절로 이동합니다.
+
 | Issue | 기존 정본과 통합 범위 | 원문 상태 |
 | --- | --- | --- |
 | [#15](https://github.com/seungwan-woo/compose-text-lab/issues/15) | [OEM 계층과 APK 경계](oem-compatibility.md) | 이슈 재구성 원고 |
-| [#16](https://github.com/seungwan-woo/compose-text-lab/issues/16) | [DynamicLayout과 공유 레이아웃](measurement.md) | 이슈 재구성 원고 |
-| [#17](https://github.com/seungwan-woo/compose-text-lab/issues/17) | [선택 정책과 과거 원격 툴바 경로](selection-toolbar.md) | 이슈 재구성 원고 |
-| [#18](https://github.com/seungwan-woo/compose-text-lab/issues/18) | [입력 연결과 복원](ime-composition.md), [편집 상태](text-input.md) | 이슈 재구성 원고 |
-| [#19](https://github.com/seungwan-woo/compose-text-lab/issues/19) | [Semantics와 가상 접근성 노드](text-accessibility.md) | 이슈 재구성 원고 |
-| [#20](https://github.com/seungwan-woo/compose-text-lab/issues/20) | [AutoSize와 Android 14의 FontScale](text-autosize.md) | 이슈 재구성 원고 |
-| [#21](https://github.com/seungwan-woo/compose-text-lab/issues/21) | [글꼴 선택·fallback·캐시 계층](text-performance.md) | 이슈 재구성 원고 |
-| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo·손글씨·BringIntoView의 공개 근거](ime-composition.md) | 회차 #25~27 원문·원본 코드·도식 미확보로 추적 유지 |
-| [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
+| [#16](https://github.com/seungwan-woo/compose-text-lab/issues/16) | [DynamicLayout과 공유 레이아웃](measurement.md#android-레이아웃-분기) | 이슈 재구성 원고 |
+| [#17](https://github.com/seungwan-woo/compose-text-lab/issues/17) | [선택 정책과 과거 원격 툴바 경로](selection-toolbar.md#원격-렌더링의-플랫폼-경계) | 이슈 재구성 원고 |
+| [#18](https://github.com/seungwan-woo/compose-text-lab/issues/18) | [입력 연결과 복원](ime-composition.md#리사이즈-포커스-복원-세션-복구), [편집 상태](text-input.md#커서가-보이는-영역과-스크롤) | 이슈 재구성 원고 |
+| [#19](https://github.com/seungwan-woo/compose-text-lab/issues/19) | [Semantics와 가상 접근성 노드](text-accessibility.md#트리와-단말-검증-절차) | 이슈 재구성 원고 |
+| [#20](https://github.com/seungwan-woo/compose-text-lab/issues/20) | [AutoSize와 Android 14의 FontScale](text-autosize.md#검증과-oem-범위) | 이슈 재구성 원고 |
+| [#21](https://github.com/seungwan-woo/compose-text-lab/issues/21) | [글꼴 선택·fallback·캐시 계층](text-performance.md#font-resolution과-glyph-fallback) | 이슈 재구성 원고 |
+| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo](ime-composition.md#cursoranchorinfo와-커서의-화면-좌표) · [손글씨](text-input.md#stylus-handwriting-지원-계층) · [BringIntoView](text-input.md#커서가-보이는-영역과-스크롤) | 회차 #25~27 원문·원본 코드·도식 미확보로 추적 유지 |
+| [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md#정적-도식) · [브라우저 실험](briefing-visuals.md#브라우저-개념-실험) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
+| [#26](https://github.com/seungwan-woo/compose-text-lab/issues/26) | [보안 입력의 표시 정책](text-input.md#보안-입력의-표시-정책) | 이슈 재구성 원고 |
+| [#28](https://github.com/seungwan-woo/compose-text-lab/issues/28) | [다국어 줄 높이와 PerLine](measurement.md#다국어-줄-높이와-perline) · [줄 높이 실험](briefing-visuals.md#lab-perline) | 이슈 제출 원고 |
+| [#29](https://github.com/seungwan-woo/compose-text-lab/issues/29) | [인라인 링크 상태와 이벤트 계약](rich-text.md#인라인-링크-상태와-이벤트-계약) · [접근성 검증](text-accessibility.md#트리와-단말-검증-절차) · [링크 스타일 실험](briefing-visuals.md#lab-link-styles) | 이슈 제출 원고 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
 
 ## Issue #26 · 보안 입력
 
-[Secure TextField와 시스템 비밀번호 표시 정책](text-input.md#보안-입력의-표시-정책)을 기존 입력 정본에 통합했습니다. 최신 API 문서와 저장소의 Foundation 1.10.0 동작을 구분합니다. [공개 원고](https://github.com/seungwan-woo/compose-text-lab/issues/26)
+[Secure TextField와 시스템 비밀번호 표시 정책](text-input.md#보안-입력의-표시-정책)에서 Foundation 1.10.0과 최신 API 문서의 차이를 확인할 수 있습니다.
