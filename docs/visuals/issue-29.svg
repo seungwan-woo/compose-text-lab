@@ -1,0 +1,91 @@
+<svg width="495pt" height="186pt"
+ viewBox="0.00 0.00 494.80 185.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 171.4)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-171.4 480.4,-171.4 480.4,14.4 -14.4,14.4"/>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M101,-76C101,-76 12,-76 12,-76 6,-76 0,-70 0,-64 0,-64 0,-52 0,-52 0,-46 6,-40 12,-40 12,-40 101,-40 101,-40 107,-40 113,-46 113,-52 113,-52 113,-64 113,-64 113,-70 107,-76 101,-76"/>
+<text text-anchor="middle" x="56.5" y="-55.2" font-family="Noto Sans CJK KR" font-size="11.00">Compose 링크 범위</text>
+</g>
+<!-- S -->
+<g id="node2" class="node">
+<title>S</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M289,-90C289,-90 157,-90 157,-90 151,-90 145,-84 145,-78 145,-78 145,-66 145,-66 145,-60 151,-54 157,-54 157,-54 289,-54 289,-54 295,-54 301,-60 301,-66 301,-66 301,-78 301,-78 301,-84 295,-90 289,-90"/>
+<text text-anchor="middle" x="223" y="-69.2" font-family="Noto Sans CJK KR" font-size="11.00">기본 → 포커스 → 호버 → 누름</text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;S</title>
+<path fill="none" stroke="#475569" d="M113.19,-62.74C120.18,-63.33 127.45,-63.95 134.77,-64.58"/>
+<polygon fill="#475569" stroke="#475569" points="134.51,-68.07 144.77,-65.43 135.1,-61.09 134.51,-68.07"/>
+</g>
+<!-- L -->
+<g id="node3" class="node">
+<title>L</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M253,-36C253,-36 193,-36 193,-36 187,-36 181,-30 181,-24 181,-24 181,-12 181,-12 181,-6 187,0 193,0 193,0 253,0 253,0 259,0 265,-6 265,-12 265,-12 265,-24 265,-24 265,-30 259,-36 253,-36"/>
+<text text-anchor="middle" x="223" y="-15.2" font-family="Noto Sans CJK KR" font-size="11.00">링크 입력 처리</text>
+</g>
+<!-- C&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>C&#45;&gt;L</title>
+<path fill="none" stroke="#475569" d="M113.19,-44.46C131.91,-39.91 152.68,-34.86 171.02,-30.4"/>
+<polygon fill="#475569" stroke="#475569" points="172.04,-33.75 180.93,-27.99 170.38,-26.95 172.04,-33.75"/>
+</g>
+<!-- A -->
+<g id="node4" class="node">
+<title>A</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M414.5,-90C414.5,-90 384.5,-90 384.5,-90 378.5,-90 372.5,-84 372.5,-78 372.5,-78 372.5,-66 372.5,-66 372.5,-60 378.5,-54 384.5,-54 384.5,-54 414.5,-54 414.5,-54 420.5,-54 426.5,-60 426.5,-66 426.5,-66 426.5,-78 426.5,-78 426.5,-84 420.5,-90 414.5,-90"/>
+<text text-anchor="middle" x="399.5" y="-69.2" font-family="Noto Sans CJK KR" font-size="11.00">앱 콜백</text>
+</g>
+<!-- L&#45;&gt;A -->
+<g id="edge3" class="edge">
+<title>L&#45;&gt;A</title>
+<path fill="none" stroke="#475569" d="M265.35,-30.8C294.89,-39.94 334.22,-52.11 362.47,-60.85"/>
+<polygon fill="#475569" stroke="#475569" points="361.75,-64.29 372.34,-63.9 363.82,-57.6 361.75,-64.29"/>
+</g>
+<!-- U -->
+<g id="node5" class="node">
+<title>U</title>
+<path fill="#dbeafe" stroke="#2563eb" d="M430,-36C430,-36 369,-36 369,-36 363,-36 357,-30 357,-24 357,-24 357,-12 357,-12 357,-6 363,0 369,0 369,0 430,0 430,0 436,0 442,-6 442,-12 442,-12 442,-24 442,-24 442,-30 436,-36 430,-36"/>
+<text text-anchor="middle" x="399.5" y="-15.2" font-family="Noto Sans CJK KR" font-size="11.00">URL 기본 열기</text>
+</g>
+<!-- L&#45;&gt;U -->
+<g id="edge4" class="edge">
+<title>L&#45;&gt;U</title>
+<path fill="none" stroke="#475569" d="M265.35,-18C289.73,-18 320.8,-18 346.78,-18"/>
+<polygon fill="#475569" stroke="#475569" points="346.84,-21.5 356.84,-18 346.84,-14.5 346.84,-21.5"/>
+</g>
+<!-- V -->
+<g id="node6" class="node">
+<title>V</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M99.5,-157C99.5,-157 13.5,-157 13.5,-157 7.5,-157 1.5,-151 1.5,-145 1.5,-145 1.5,-133 1.5,-133 1.5,-127 7.5,-121 13.5,-121 13.5,-121 99.5,-121 99.5,-121 105.5,-121 111.5,-127 111.5,-133 111.5,-133 111.5,-145 111.5,-145 111.5,-151 105.5,-157 99.5,-157"/>
+<text text-anchor="middle" x="56.5" y="-136.2" font-family="Noto Sans CJK KR" font-size="11.00">TextView 링크 범위</text>
+</g>
+<!-- M -->
+<g id="node7" class="node">
+<title>M</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M280,-157C280,-157 166,-157 166,-157 160,-157 154,-151 154,-145 154,-145 154,-133 154,-133 154,-127 160,-121 166,-121 166,-121 280,-121 280,-121 286,-121 292,-127 292,-133 292,-133 292,-145 292,-145 292,-151 286,-157 280,-157"/>
+<text text-anchor="middle" x="223" y="-136.2" font-family="Noto Sans CJK KR" font-size="11.00">LinkMovementMethod</text>
+</g>
+<!-- V&#45;&gt;M -->
+<g id="edge5" class="edge">
+<title>V&#45;&gt;M</title>
+<path fill="none" stroke="#475569" d="M111.82,-139C122.03,-139 132.9,-139 143.67,-139"/>
+<polygon fill="#475569" stroke="#475569" points="143.95,-142.5 153.95,-139 143.95,-135.5 143.95,-142.5"/>
+</g>
+<!-- P -->
+<g id="node8" class="node">
+<title>P</title>
+<path fill="#fee2e2" stroke="#dc2626" d="M454,-157C454,-157 345,-157 345,-157 339,-157 333,-151 333,-145 333,-145 333,-133 333,-133 333,-127 339,-121 345,-121 345,-121 454,-121 454,-121 460,-121 466,-127 466,-133 466,-133 466,-145 466,-145 466,-151 460,-157 454,-157"/>
+<text text-anchor="middle" x="399.5" y="-136.2" font-family="Noto Sans CJK KR" font-size="11.00">ClickableSpan.onClick</text>
+</g>
+<!-- M&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>M&#45;&gt;P</title>
+<path fill="none" stroke="#475569" d="M292.22,-139C302.25,-139 312.64,-139 322.82,-139"/>
+<polygon fill="#475569" stroke="#475569" points="322.9,-142.5 332.9,-139 322.9,-135.5 322.9,-142.5"/>
+</g>
+</g>
+</svg>

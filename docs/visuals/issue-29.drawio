@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Issue #29">
+    <mxGraphModel grid="1" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="node-C" value="Compose 링크 범위" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#17202a;">
+          <mxGeometry x="30.0" y="111.0" width="113.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-S" value="기본 → 포커스 → 호버 → 누름" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#17202a;">
+          <mxGeometry x="175.0" y="97.0" width="156.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-L" value="링크 입력 처리" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#17202a;">
+          <mxGeometry x="211.0" y="151.0" width="84.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-A" value="앱 콜백" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#17202a;">
+          <mxGeometry x="402.5" y="97.0" width="54.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-U" value="URL 기본 열기" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#17202a;">
+          <mxGeometry x="387.0" y="151.0" width="85.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-V" value="TextView 링크 범위" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#17202a;">
+          <mxGeometry x="31.5" y="30.0" width="110.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-M" value="LinkMovementMethod" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#17202a;">
+          <mxGeometry x="184.0" y="30.0" width="138.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="node-P" value="ClickableSpan.onClick" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#17202a;">
+          <mxGeometry x="363.0" y="30.0" width="133.0" height="36.0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" edge="1" parent="1" source="node-C" target="node-S" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" edge="1" parent="1" source="node-C" target="node-L" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" edge="1" parent="1" source="node-L" target="node-A" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" edge="1" parent="1" source="node-L" target="node-U" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" edge="1" parent="1" source="node-V" target="node-M" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" edge="1" parent="1" source="node-M" target="node-P" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#475569;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

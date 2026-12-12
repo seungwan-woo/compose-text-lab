@@ -1,0 +1,7 @@
+flowchart LR
+    C["Compose 링크 범위"] --> S["기본 → 포커스 → 호버 → 누름"]
+    C --> L["링크 입력 처리"]
+    L --> A["앱 콜백"]
+    L --> U["URL 기본 열기"]
+    V["TextView 링크 범위"] --> M["LinkMovementMethod"]
+    M --> P["ClickableSpan.onClick"]

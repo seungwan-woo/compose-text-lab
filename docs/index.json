@@ -82,7 +82,9 @@
         "Semantics",
         "AutoSize",
         "Variable Fonts",
-        "Font Cache"
+        "Font Cache",
+        "PerLine",
+        "TextLinkStyles"
       ],
       "related": [
         "oem-compatibility",
@@ -92,7 +94,8 @@
         "text-accessibility",
         "text-autosize",
         "text-performance",
-        "briefing-publication"
+        "briefing-publication",
+        "rich-text"
       ],
       "source": "docs/briefing-visuals.md",
       "url": "guide/briefing-visuals.html"
@@ -104,7 +107,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-12",
       "verification": {
         "source": true,
         "build": false,
@@ -293,7 +296,7 @@
       "category": "measurement",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-12",
       "verification": {
         "source": true,
         "build": false,
@@ -310,7 +313,10 @@
         "FontScale",
         "Density",
         "TextMeasurer",
-        "PrecomputedText"
+        "PrecomputedText",
+        "LineHeightStyle",
+        "PerLine",
+        "setFallbackLineSpacing"
       ],
       "related": [
         "multilingual-lines",
@@ -392,7 +398,7 @@
       "summary": "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다.",
       "category": "rich-text",
       "language": "ko",
-      "last_verified": "2026-11-22",
+      "last_verified": "2026-12-12",
       "verification": {
         "source": true,
         "build": true,
@@ -404,11 +410,15 @@
         "Spannable",
         "LinkAnnotation",
         "InlineTextContent",
-        "ReplacementSpan"
+        "ReplacementSpan",
+        "TextLinkStyles",
+        "LinkMovementMethod",
+        "ClickableSpan"
       ],
       "related": [
         "measurement",
-        "selection-toolbar"
+        "selection-toolbar",
+        "text-accessibility"
       ],
       "source": "docs/rich-text.md",
       "url": "guide/rich-text.html"
@@ -471,7 +481,8 @@
         "selection-toolbar",
         "text-input",
         "measurement",
-        "oem-compatibility"
+        "oem-compatibility",
+        "rich-text"
       ],
       "source": "docs/text-accessibility.md",
       "url": "guide/text-accessibility.html"

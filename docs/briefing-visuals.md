@@ -11,8 +11,8 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache"]
-related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles"]
+related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
 # 브리핑 도식과 브라우저 실험
@@ -93,6 +93,18 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 ![Issue에서 Pages 발행까지](visuals/issue-23.svg)
 
 [Mermaid](visuals/issue-23.mmd) · [Draw.io](visuals/issue-23.drawio) · [SVG](visuals/issue-23.svg) · [PNG](visuals/issue-23.png)
+
+### 다국어 줄 높이 정책
+
+![다국어 줄 높이 정책](visuals/issue-28.svg)
+
+[Mermaid](visuals/issue-28.mmd) · [Draw.io](visuals/issue-28.drawio) · [SVG](visuals/issue-28.svg) · [PNG](visuals/issue-28.png) · [정본](measurement.md#다국어-줄-높이와-perline)
+
+### 인라인 링크 상태와 이벤트
+
+![인라인 링크 상태와 이벤트](visuals/issue-29.svg)
+
+[Mermaid](visuals/issue-29.mmd) · [Draw.io](visuals/issue-29.drawio) · [SVG](visuals/issue-29.svg) · [PNG](visuals/issue-29.png) · [정본](rich-text.md#인라인-링크-상태와-이벤트-계약)
 
 ## 원본과 검증 상태
 

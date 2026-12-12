@@ -1,0 +1,8 @@
+flowchart LR
+    C["Compose Text"] --> M["LineHeightStyle.Mode"]
+    M --> F["첫 줄 메트릭"]
+    M --> P["줄마다 전달된 메트릭"]
+    V["TextView"] --> S["LineSpacing과 fallback 정책"]
+    F --> L["줄 상단·하단·기준선"]
+    P --> L
+    S --> L

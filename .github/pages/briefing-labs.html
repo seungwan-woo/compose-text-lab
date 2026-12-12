@@ -1,5 +1,5 @@
 <div class="briefing-labs" aria-label="브라우저 개념 실험">
-<p>브라우저 개념 모델입니다. Android의 글꼴 변환, 접근성 트리, IME 또는 캐시를 실행하거나 계측하지 않습니다.</p>
+<p>각 실험은 브라우저 개념 모델입니다. Android와 One UI 실측은 정본 문서에서 확인할 수 있습니다.</p>
 <section data-briefing-lab="focus">
   <h3>편집과 포커스 복원</h3>
   <label>창 이벤트 <select name="event"><option value="resize">같은 편집기의 크기 변경</option><option value="recreate">Activity 재생성</option><option value="process">프로세스 새로 시작</option></select></label>
@@ -32,5 +32,25 @@
   <h3>글꼴 변경 관찰 순서</h3>
   <label>변경 <select name="kind"><option value="draw">색만 변경</option><option value="font">FontFamily 변경</option><option value="system">OS 글꼴 설정 변경</option></select></label>
   <output aria-live="polite"></output>
+</section>
+<section data-briefing-lab="perline" id="lab-perline">
+  <h3>다국어 줄 높이</h3>
+  <label>모드 <select name="mode"><option>Fixed</option><option>Minimum</option><option>PerLine</option></select></label>
+  <label>요청 높이 (모델 px) <input type="range" name="requested" min="16" max="56" value="24"></label>
+  <label>가운데 줄의 자연 높이 (모델 px) <input type="range" name="middle" min="20" max="64" value="40"></label>
+  <svg class="line-height-sample" viewBox="0 0 220 80" aria-hidden="true">
+    <rect x="0" y="6" height="16" rx="3"/><rect x="0" y="30" height="16" rx="3"/><rect x="0" y="54" height="16" rx="3"/>
+  </svg>
+  <output aria-live="polite"></output>
+  <a href="../guide/measurement.html#다국어-줄-높이와-perline">다국어 줄 높이 정본</a>
+</section>
+<section data-briefing-lab="link-styles" id="lab-link-styles">
+  <h3>인라인 링크 스타일 병합</h3>
+  <label><input type="checkbox" name="focused"> 포커스</label>
+  <label><input type="checkbox" name="hovered"> 호버</label>
+  <label><input type="checkbox" name="pressed"> 누름</label>
+  <p>Read <span class="link-style-sample">details</span></p>
+  <output aria-live="polite"></output>
+  <a href="../guide/rich-text.html#인라인-링크-상태와-이벤트-계약">링크 상태 정본</a>
 </section>
 </div>

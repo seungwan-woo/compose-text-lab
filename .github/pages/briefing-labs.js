@@ -47,6 +47,36 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         output.textContent = `wght ${weight} · wdth ${width} · CSS ${slant}° (별도 변형)`;
         break;
       }
+      case 'perline': {
+        const mode = control('mode').value;
+        const requested = number('requested');
+        const natural = [20, number('middle'), 20];
+        const heights = natural.map(height => {
+          if (mode === 'PerLine') return Math.max(requested, height);
+          if (mode === 'Minimum') return Math.max(requested, natural[0]);
+          return requested;
+        });
+        const overflow = heights.flatMap((height, i) => height < natural[i] ? [i + 1] : []);
+        lab.querySelectorAll('rect').forEach((bar, i) => {
+          bar.setAttribute('width', heights[i] * 3);
+          bar.classList.toggle('too-short', heights[i] < natural[i]);
+        });
+        const total = heights.reduce((sum, height) => sum + height, 0);
+        const risk = overflow.length ? `할당보다 큰 줄 ${overflow.join(', ')}` : '모든 줄의 자연 높이 확보';
+        output.textContent = `요청 ${requested}px · 자연 ${natural.join(' / ')}px · 할당 ${heights.join(' / ')}px · 합계 ${total}px · ${risk}`;
+        break;
+      }
+      case 'link-styles': {
+        const sample = lab.querySelector('.link-style-sample');
+        const focused = control('focused').checked;
+        const hovered = control('hovered').checked;
+        const pressed = control('pressed').checked;
+        sample.classList.toggle('is-focused', focused);
+        sample.classList.toggle('is-hovered', hovered);
+        sample.classList.toggle('is-pressed', pressed);
+        output.textContent = `${pressed ? '빨간색' : '파란색'} · ${focused ? '노란 배경' : '기본 배경'} · ${hovered ? '밑줄' : '밑줄 없음'}`;
+        break;
+      }
       case 'cache': {
         const paths = {
           draw: '이전 레이아웃 재사용 후보 → Draw 관찰',
