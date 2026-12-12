@@ -1,5 +1,6 @@
 package io.github.seungwanwoo.composetextlab
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
@@ -103,6 +104,8 @@ private fun applySelectionStyle(view: TextView, s: LabSettings, font: FontAsset?
             (paint.fontMetrics.descent - paint.fontMetrics.ascent), 1f)
 }
 
+// This probe measures the platform EditText and its native selection ActionMode.
+@SuppressLint("AppCompatCustomView")
 class ObservingEditText(context: Context) : EditText(context) {
     var onSelection: ((Int, Int) -> Unit)? = null
     override fun onSelectionChanged(selStart: Int, selEnd: Int) {
