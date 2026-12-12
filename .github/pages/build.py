@@ -10,6 +10,8 @@ from pathlib import Path
 SCENES = (
     ("render", "기본 렌더링", "왼쪽 Compose, 오른쪽 TextView에 같은 문단 방향 규칙을 적용합니다."),
     ("dark-font-scale", "다크 테마 · fontScale 1.6", "두 엔진에 같은 미리보기 배율을 적용합니다."),
+    ("material3-light", "Material 3 · 라이트", "Compose와 AppCompat에 동일한 bodyLarge 타이포그래피와 onSurface 색을 적용합니다."),
+    ("material3-dark", "Material 3 · 다크 · fontScale 1.6", "다크 색상과 확대 배율을 두 미리보기에 반영합니다."),
     ("gradient", "그라데이션", "같은 텍스트에 적용된 색상 변화를 비교합니다."),
 )
 

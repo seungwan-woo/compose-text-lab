@@ -1,5 +1,6 @@
 package io.github.seungwanwoo.composetextlab
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -287,6 +288,8 @@ private fun Modifier.observeEffectWork(playback: EffectPlayback?): Modifier {
     }
 }
 
+// Use framework TextView for the platform measurement and drawing baseline.
+@SuppressLint("AppCompatCustomView")
 internal class MeasuredTextView(context: Context) : TextView(context) {
     var measurement: ((ProbeMeasurement) -> Unit)? = null
     private var settings = LabSettings()

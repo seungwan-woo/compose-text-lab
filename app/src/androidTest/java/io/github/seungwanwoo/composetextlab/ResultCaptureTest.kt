@@ -6,7 +6,9 @@ import android.graphics.Rect
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -69,6 +71,7 @@ class ResultCaptureTest {
         prepareSideBySide()
         rule.onNodeWithTag("compose-probe").assertIsDisplayed()
         capture("render")
+        captureMaterialTheme("material3-light")
 
         rule.onNodeWithText("Settings").performClick()
         rule.onNodeWithText("Theme").performScrollTo()
@@ -81,6 +84,7 @@ class ResultCaptureTest {
         selectTab("Render")
         rule.onNodeWithTag("compose-probe").assertIsDisplayed()
         capture("dark-font-scale")
+        captureMaterialTheme("material3-dark")
 
         selectTab("Effects")
         rule.onNodeWithText("Gradient").performClick().assertIsSelected()
@@ -256,6 +260,26 @@ class ResultCaptureTest {
 
     private fun selectTab(name: String) {
         rule.onNodeWithText(name, useUnmergedTree = true).performClick()
+    }
+
+    private fun captureMaterialTheme(name: String) {
+        rule.onNodeWithTag("material3-theme-comparison").performScrollTo().assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        rule.onNodeWithTag("material3-theme-compose").performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            assertTrue(it(layouts))
+        }
+        val input = layouts.single().layoutInput
+        val expectedSize = with(input.density) { input.style.fontSize.toPx() }
+        val expectedLineHeight = with(input.density) { input.style.lineHeight.roundToPx() }
+        rule.runOnIdle {
+            val view = rule.activity.window.decorView.findViewWithTag<AppCompatTextView>("material3-theme-view")
+            assertEquals(input.text.text, view.text.toString())
+            assertEquals(input.style.color.toArgb(), view.currentTextColor)
+            assertEquals(expectedSize, view.textSize, 0.01f)
+            assertTrue(abs(expectedLineHeight - view.lineHeight) <= 1)
+            assertFalse(view.includeFontPadding)
+        }
+        capture(name)
     }
 
     private fun captureToolbar(name: String) {
