@@ -5,7 +5,39 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
   const number = name => Number(control(name).value);
 
   function update() {
+    const [a,b,c,d] = Array.from(lab.querySelectorAll('input[type="range"]'), input => {
+      if (input.nextElementSibling?.tagName === 'SPAN' && lab.dataset.briefingLab.startsWith('text')) {
+        input.nextElementSibling.textContent = input.value;
+      }
+      return Number(input.value);
+    });
+    function show(values, description) {
+      const scale = 310 / Math.max(...values, 1);
+      lab.querySelectorAll('rect').forEach((bar,i) => bar.setAttribute('width', values[i]*scale));
+      output.textContent = description;
+    }
     switch (lab.dataset.briefingLab) {
+      case 'text33': {
+        const need = a*b*0.65+2*c, reserved = Math.ceil(need);
+        show([need,40,reserved], '필요 '+need.toFixed(1)+'px · 고정 40px '+(need>40?'넘침':'충분')+' · 동적 '+reserved+'px · 앞 텍스트 115px과 '+(reserved+115>d?'줄바꿈':'한 줄'));
+        break;
+      }
+      case 'text34': {
+        const advance = a*b*0.65, ink = advance*0.87;
+        show([advance+2*c+10,advance,ink], '위젯 / 레이아웃 / 잉크 추정 폭 '+[advance+2*c+10,advance,ink].map(x=>x.toFixed(1)).join(' / ')+'px');
+        break;
+      }
+      case 'text35': {
+        const cap = Math.max(1,Math.floor(800/a));
+        show([160,Math.min(12,cap)*20*a/100,8*20*a/100], '부모 160px · 측정 배율 첫 줄 '+Math.min(12,cap)+'자, 전체 '+Math.ceil(12/cap)+'줄 · 레이어 첫 줄 8자, 전체 2줄');
+        break;
+      }
+      case 'text36': {
+        const first = Math.floor((a-b)/12), rest = Math.floor((a-c)/12);
+        show([a,a-b,a-c], '전체 / 첫 줄 / 다음 줄 폭 '+[a,a-b,a-c].join(' / ')+'px · 48자 기준 '+(1+Math.ceil((48-first)/rest))+'줄');
+        break;
+      }
+
       case 'focus': {
         const reopened = control('event').value !== 'resize';
         const state = !reopened || control('saved').checked;

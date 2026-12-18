@@ -11,7 +11,7 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing"]
+keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer"]
 related: ["multilingual-lines", "rich-text", "effects-motion", "oem-compatibility", "validation"]
 ---
 
@@ -244,3 +244,258 @@ View에도 같은 180dp 폭과 글꼴 설정을 사용합니다. `setFallbackLin
 ## 브리핑 시각 자료
 
 [공개 이관 원고 #16](https://github.com/seungwan-woo/compose-text-lab/issues/16) · [편집용 Draw.io](visuals/issue-16.drawio) · [도식과 브라우저 실험 모음](briefing-visuals.md)
+
+## 문자 상자와 잉크 경계
+
+[원고 #34](https://github.com/seungwan-woo/compose-text-lab/issues/34) · [브라우저 개념 실험](briefing-visuals.md#lab-text34)
+
+2026-12-14 원고의 출처 확인 범위를 기준으로 합니다. 이 절의 두 예제는 별도 파일로 사용하세요. 신규 빌드와 단말 검증은 수행하지 않았습니다.
+
+Widget bounds(패딩 포함), layout bounds(문단 배치), character layout box(UTF-16 offset), glyph ink bounds(글리프 시각 영역), 최종 픽셀 영역(효과/클리핑 포함)은 다른 계약이다. getBoundingBox는 픽셀 외곽선이 아니다. Paint.getTextBounds는 단순 문자열의 경계이며 Spanned 스타일을 반영하지 않는다. 실제 픽셀은 캡처에서 배경과 효과를 고려해 분석한다. 새 range API는 한 줄의 연속 시각 구간별 Rect를 반환하며 BiDi로 분리된 구간을 단일 사각형으로 합치지 않는다. 구버전에서는 getPathForRange 또는 개별 box를 사용하되 동일 결과라고 가정하지 않는다.
+
+| 기능 | View | Compose |
+|---|---|---|
+| 위젯 크기 | width/height | onSizeChanged |
+| 레이아웃 | Layout.width/height | TextLayoutResult.size |
+| 기준선 | getLineBaseline | getLineBaseline |
+| 문자 영역 | fillCharacterBounds | getBoundingBox |
+| 범위 | getSelectionPath | getPathForRange |
+| 시각 구간 | 개별 bounds 후 구간 처리 | getBoundingBoxesForRange (1.14.0-alpha02) |
+| 좌표 역변환 | getOffsetForHorizontal | getOffsetForPosition |
+| ink 추정 | Paint.getTextBounds | 별도 Paint 계측 |
+| 최종 픽셀 | 캡처 | 캡처 |
+
+```mermaid
+flowchart TD
+ subgraph APK["APK"]
+ C["BasicText"] --> R["TextLayoutResult"]
+ R --> A["Geometry adapter"]
+ end
+ subgraph OS["OS"]
+ V["TextView"] --> L["Layout"]
+ L --> P["TextPaint / shaping"]
+ end
+ C -.-> L
+ L --> A
+ P --> B["Rendered pixels"]
+ A --> D["Geometry-aware comparison"]
+ B --> D
+ classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+ classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+ class C,R,A apk
+ class V view
+ class L,P,B shared
+```
+책임 경계 개념도이며 실제 호출 스택 아님.
+
+### Compose 예제
+```kotlin
+import android.util.Log
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun GeometryProbe(sample: String = "Agj 한글") {
+    BasicText(
+        text = sample,
+        modifier = Modifier.onSizeChanged { Log.d("Geometry", "widget=$it") },
+        style = TextStyle(fontSize = 32.sp),
+        onTextLayout = { r ->
+            Log.d("Geometry", "layout=${r.size}")
+            repeat(r.lineCount) { i ->
+                Log.d("Geometry", "line=$i baseline=${r.getLineBaseline(i)}")
+            }
+            sample.indices.forEach { i ->
+                Log.d("Geometry", "offset=$i box=${r.getBoundingBox(i)}")
+            }
+        }
+    )
+}
+```
+기존 ComponentActivity.setContent에서 GeometryProbe() 호출. UTF-16 offset이며 grapheme 수가 아니다. 새 alpha API 실험은 별도 빌드 조합에서 r.getBoundingBoxesForRange(0, sample.length) 호출; 기존 BOM에서는 사용하지 않는다.
+
+### View 예제
+```kotlin
+import android.content.Context
+import android.graphics.Rect
+import android.os.Build
+import android.util.Log
+import android.widget.TextView
+
+fun viewGeometryProbe(context: Context, sample: String = "Agj 한글"): TextView =
+    TextView(context).apply {
+        text = sample
+        textSize = 32f
+        includeFontPadding = false
+        setPadding(0, 0, 0, 0)
+        addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val r = layout ?: return@addOnLayoutChangeListener
+            Log.d("Geometry", "widget=${width}x$height layout=${r.width}x${r.height}")
+            repeat(r.lineCount) { i ->
+                Log.d("Geometry", "line=$i baseline=${r.getLineBaseline(i)}")
+            }
+            if (Build.VERSION.SDK_INT >= 34 && sample.isNotEmpty()) {
+                val b = FloatArray(sample.length * 4)
+                r.fillCharacterBounds(0, sample.length, b, 0)
+                Log.d("Geometry", b.contentToString())
+            }
+            val ink = Rect()
+            paint.getTextBounds(sample, 0, sample.length, ink)
+            Log.d("Geometry", "paintBounds=$ink")
+        }
+    }
+```
+Activity.setContentView(viewGeometryProbe(this)). 고정 합성 문자열만 기록; 실사용 텍스트 로그 금지. Layout local과 widget local을 구분하고 padding, gravity, scroll, transform을 반영한다. Paint bounds는 원점 기준이며 최종 화면 픽셀과 다르다.
+
+### 시각 자료 및 재현
+개념 SVG/HTML 모델: fontSize f=20..72px, padding p=0..36px, sample=Agj/WWW/한글, italic boolean. advance=0.65*f*UTF16length, lineHeight=1.3*f, inkWidth=0.87*advance+(italic?0.15*f:0), widgetWidth=advance+2*p+10. SVG에서 회색 widget, 파랑 layout, 초록 character boxes, 주황 ink, 보라 baseline을 그린다. 실제 글꼴 측정이 아니며 고정 계수라 WWW와 Agj 차이를 재현하지 못한다. 추가 도식: 논리 a b c [d e R1 R2] R3 f g → 시각 a b c [d e] R3 [R2 R1] f g. 두 개의 rect를 유지하고 R3를 덮는 단일 union rect를 피한다. Mermaid 원본과 모델 규칙 전달; 별도 SVG/Draw.io 파일 없음.
+
+### OEM / 회귀
+TextView 내부 정책 변경은 기존 View APK에 조건부 반영, Compose APK 내부 정책은 앱 업데이트 필요. 공유 Layout, 폰트, shaping 변경은 두 경로에 조건부 영향. 동일 APK/OS 교차 매트릭스로 검증. Padding 0/8/16dp, fontScale 1/1.5/2, italic overhang, fi/ffi, emoji ZWJ, 결합 문자, RTL 혼합, fallback, shadow/stroke, resize, baseline 정렬 전후 pixel diff. BiDi 범위에서 시각 구간 사이의 미선택 문자가 덮이지 않는지 확인. 좌표계 및 범위 종류를 결과 스키마에 명시하고 미측정 값은 null. 접근성 hit target을 ink bounds로 축소하지 않는다.
+
+### 버전
+저장소 실제 설정 재조회: BOM 2025.12.00, 기존 UI 1.10.0 기준, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, compile/targetSdk36, minSdk26. getBoundingBox 1.0.0, Layout/Paint String getTextBounds API1, fillCharacterBounds API34 가드. 새 getBoundingBoxesForRange 1.14.0-alpha02는 별도 실험이며 BOM/compileSdk/AGP 요구는 미확인. 기존 프로젝트 업그레이드 지시 아님.
+
+### 공식 출처 (2026-12-14 조회)
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult
+- https://developer.android.com/reference/android/text/Layout
+- https://developer.android.com/reference/android/graphics/Paint
+공식 API 확인; AndroidX/AOSP 구현 소스 직접 대조, 최신 릴리스 재확인, Kotlin 빌드, 에뮬레이터, 삼성 단말 미실행. 오전 원고의 출처 상태와 구분.
+
+## 가로 배율과 줄바꿈
+
+[원고 #35](https://github.com/seungwan-woo/compose-text-lab/issues/35) · [브라우저 개념 실험](briefing-visuals.md#lab-text35)
+
+2026-12-15 원고의 출처 확인 범위를 기준으로 합니다. 이 절의 두 예제는 별도 파일로 사용하세요. 신규 빌드와 단말 검증은 수행하지 않았습니다.
+
+텍스트 자체의 가로 배율은 측정에 참여하지만 레이어 배율은 측정된 크기를 바꾸지 않는다. 좁은 폭에서 줄바꿈을 바꾸려면 전자, 시각적 확대 애니메이션이면 후자를 고려한다. 글꼴의 wdth 축은 별도 글꼴 디자인 선택이며 기하학적 압축과 동일하지 않다. 접근성 fontScale을 상쇄하기 위한 압축은 피한다.
+
+| 기능 | View | Compose |
+|---|---|---|
+| 텍스트 가로 배율 | TextView.setTextScaleX (API 1) | TextStyle.textGeometricTransform / TextGeometricTransform(scaleX) (1.0.0) |
+| 부분 가로 배율 | ScaleXSpan | SpanStyle.textGeometricTransform |
+| 레이어 배율 | View.scaleX (API 11) | Modifier.graphicsLayer |
+| 자간 | setLetterSpacing (API 21, em) | letterSpacing (em 또는 sp) |
+| 측정 관찰 | Layout.lineCount/getLineEnd | TextLayoutResult.lineCount/getLineEnd |
+
+AOSP main TextView.setTextScaleX는 값 변경 시 TextPaint를 변경하고 기존 Layout이 있으면 nullLayouts/requestLayout/invalidate를 호출한다. Compose 공식 graphicsLayer 문서는 측정 크기 및 배치를 변경하지 않는다고 명시한다. AndroidX 내부 Paint 적용 경로는 원고 작성 시 직접 확인하지 못했으므로 아래는 책임 경계 개념도이다.
+
+```mermaid
+flowchart TD
+ subgraph APK
+ C[Compose TextStyle] --> M[Compose text layout]
+ G[graphicsLayer] --> D[Layer transform]
+ end
+ subgraph OS
+ V[TextView.setTextScaleX] --> P[TextPaint / Layout]
+ P --> R[Rendering]
+ end
+ M -.-> P
+ M --> D
+ D --> R
+ classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+ classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+ class C,M,G,D apk
+ class V view
+ class P,R shared
+```
+
+### Compose 예제
+```kotlin
+import android.util.Log
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextGeometricTransform
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun ScaleProbe(scale: Float = 0.75f) {
+    val sample = "Android text layout comparison"
+    Column {
+        for (metric in listOf(true, false)) {
+            BasicText(
+                text = sample,
+                modifier = Modifier.width(160.dp).then(
+                    if (metric) Modifier else Modifier.graphicsLayer {
+                        scaleX = scale
+                        transformOrigin = TransformOrigin(0f, 0f)
+                    }
+                ),
+                style = TextStyle(
+                    fontSize = 24.sp,
+                    textGeometricTransform = TextGeometricTransform(
+                        scaleX = if (metric) scale else 1f
+                    )
+                ),
+                onTextLayout = { r ->
+                    Log.d("ScaleProbe", "metric=$metric size=${r.size} lines=${r.lineCount} ends=${(0 until r.lineCount).map { r.getLineEnd(it) }}")
+                }
+            )
+        }
+    }
+}
+```
+기존 ComponentActivity.setContent에서 ScaleProbe() 호출. 160dp 이상 부모 폭 필요.
+
+### View 예제
+```kotlin
+import android.content.Context
+import android.util.Log
+import android.widget.LinearLayout
+import android.widget.TextView
+import kotlin.math.roundToInt
+
+fun viewScaleProbe(context: Context, scale: Float = 0.75f): LinearLayout =
+    LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        val widthPx = (160 * resources.displayMetrics.density).roundToInt()
+        for (metric in listOf(true, false)) {
+            val v = TextView(context).apply {
+                text = "Android text layout comparison"
+                textSize = 24f
+                includeFontPadding = false
+                setPadding(0, 0, 0, 0)
+                textScaleX = if (metric) scale else 1f
+                scaleX = if (metric) 1f else scale
+                pivotX = 0f
+                pivotY = 0f
+                addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                    val r = layout ?: return@addOnLayoutChangeListener
+                    Log.d("ScaleProbe", "metric=$metric width=${r.width} lines=${r.lineCount} ends=${(0 until r.lineCount).map { r.getLineEnd(it) }}")
+                }
+            }
+            addView(v, LinearLayout.LayoutParams(widthPx, LinearLayout.LayoutParams.WRAP_CONTENT))
+        }
+    }
+```
+Activity.setContentView(viewScaleProbe(this)). 기본 폰트/줄바꿈 정책 차이가 있어 두 Toolkit의 절대 동일성을 주장하지 않는다. 같은 Toolkit 내부의 metric/layer 차이를 우선 검증한다.
+
+### 시각 자료 재현
+개념 모델: 고정 폭 160, 문자 advance 20, 문자 12개, 배율 s=0.5..1.5. metric capacity=max(1,floor(160/(20*s))), layer capacity=8; 줄 수=ceil(12/capacity). SVG에서 각 줄을 capacity로 분할, metric은 폭 20*s의 셀, layer는 폭 20의 셀을 배치한 뒤 x축만 s배. 부모 폭 160 고정. s=.75이면 metric 10+2, layer 8+4. 실제 단어 줄바꿈/kerning/BiDi/글꼴 측정 아님. Mermaid 및 재현 규칙 전달, 별도 이미지 파일 없음.
+
+### OEM / 회귀
+TextView 전용 정책은 기존 View APK에 조건부 반영, Compose 스타일 정책은 APK 업데이트 필요. 공유 Paint/폰트/렌더러 변경은 두 경로에 조건부 영향. 동일 APK를 OS 전후 비교하고 fontScale 1/1.5/2, 배율 .75/1/1.25, 폭 120/160/240dp, 한글/영어/아랍어/emoji, ellipsis, 선택 및 TalkBack bounds, 부모 clipping과 인접 위젯 겹침을 확인. layer 배율 변경 시 lineCount와 lineEnd 유지 여부, metric 변경 시 재측정과 줄바꿈 변화 여부를 확인. 실제 레이아웃 콜백 횟수는 Perfetto 등으로 측정하고 성능 수치를 추정하지 않는다. 실사용 텍스트 로그 금지.
+
+### 버전
+저장소 재조회: BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, minSdk26, compile/targetSdk36. TextGeometricTransform 1.0.0, View textScaleX API1, View scaleX API11. 신규 alpha 불필요. BOM 개별 artifact 매핑 및 실제 의존성 해석 미검증.
+
+### 출처 (2026-12-15 조회)
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextGeometricTransform
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle
+- https://developer.android.com/reference/kotlin/android/widget/TextView
+- https://developer.android.com/develop/ui/compose/graphics/draw/modifiers
+- https://android.googlesource.com/platform/frameworks/base/+/main/core/java/android/widget/TextView.java
+공식 API와 AOSP main 소스 확인. AndroidX 구현 소스, 최신 릴리스 번호, Kotlin 빌드, 에뮬레이터, 삼성 단말 미검증. 과거 미확보 원문 복원하지 않음.

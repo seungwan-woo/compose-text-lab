@@ -316,7 +316,10 @@
         "PrecomputedText",
         "LineHeightStyle",
         "PerLine",
-        "setFallbackLineSpacing"
+        "setFallbackLineSpacing",
+        "getBoundingBox",
+        "TextGeometricTransform",
+        "graphicsLayer"
       ],
       "related": [
         "multilingual-lines",
@@ -413,7 +416,10 @@
         "ReplacementSpan",
         "TextLinkStyles",
         "LinkMovementMethod",
-        "ClickableSpan"
+        "ClickableSpan",
+        "TextIndent",
+        "LeadingMarginSpan",
+        "가변 배지"
       ],
       "related": [
         "measurement",
