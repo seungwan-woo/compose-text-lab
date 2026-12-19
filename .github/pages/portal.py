@@ -118,6 +118,8 @@ def render_fence(tokens, idx, options, env):
         return f'<div class="diagram"><pre class="mermaid">{code}</pre></div>\n'
     if lang == "briefing-labs":
         return Path(__file__).with_name("briefing-labs.html").read_text(encoding="utf-8")
+    if lang == "issue-22-labs":
+        return Path(__file__).with_name("issue-22-labs.html").read_text(encoding="utf-8")
     if lang == "phone-offset-demo":
         return """<section class="offset-demo" data-offset>
 <h3>전화번호의 커서 위치</h3>
@@ -249,7 +251,7 @@ def publish_visuals(output):
 def build(output, entries):
     output.mkdir(parents=True, exist_ok=True)
     (output / "guide").mkdir(exist_ok=True)
-    for name in ("portal.css", "portal.js", "briefing-labs.js"):
+    for name in ("portal.css", "portal.js", "briefing-labs.js", "issue-22-labs.js"):
         (output / name).write_bytes(Path(__file__).with_name(name).read_bytes())
     for source_name, target in (
         ("app/src/main/res/font/lab_roboto_variable.ttf", "briefing-roboto.ttf"),

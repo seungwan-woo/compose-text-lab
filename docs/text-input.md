@@ -210,7 +210,7 @@ Android 14(API 34)부터 플랫폼은 지원되는 IME와 필기 입력을 연�
 
 OEM IME 또는 플랫폼 필기 진입 계층의 변경은 두 툴킷의 기존 APK에 영향을 줄 수 있습니다. 특정 제스처를 처리하는 `EditText` 구현 변경은 해당 기능을 AndroidX 코드에서 따로 처리하는 기존 Compose APK에 그대로 적용되지 않을 수 있습니다. 물리적 스타일러스와 지원 IME로 텍스트 입력·선택·삭제를 따로 확인하고, 터치 이벤트만 보낸 에뮬레이터 결과를 스타일러스 실기기 결과와 구분합니다.
 
-이 절과 스크롤 절은 [이슈 #22](https://github.com/seungwan-woo/compose-text-lab/issues/22)의 요약을 참고한 별도 공개 소스 분석입니다. Stylus Handwriting 및 Scroll & BringIntoView 회차의 전체 원문과 원본 자료는 미확보입니다. 신규 예제는 별도로 빌드하지 않았으며 에뮬레이터·삼성 단말 검증도 수행하지 않았습니다.
+이 절과 스크롤 절은 [이슈 #22](https://github.com/seungwan-woo/compose-text-lab/issues/22)의 요약을 참고한 별도 공개 소스 분석입니다. 이후 확인한 [26~27회 원본 코드와 도식](issue-22-briefing-recovery.md#26회-스타일러스-손글씨와-텍스트-편집)은 별도로 보존합니다. 신규 예제는 별도로 빌드하지 않았으며 에뮬레이터·삼성 단말 검증도 수행하지 않았습니다.
 
 ## 보안 입력의 표시 정책
 

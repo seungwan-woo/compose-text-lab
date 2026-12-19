@@ -72,7 +72,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#19](https://github.com/seungwan-woo/compose-text-lab/issues/19) | [Semantics와 가상 접근성 노드](text-accessibility.md#트리와-단말-검증-절차) | 이슈 재구성 원고 |
 | [#20](https://github.com/seungwan-woo/compose-text-lab/issues/20) | [AutoSize와 Android 14의 FontScale](text-autosize.md#검증과-oem-범위) | 이슈 재구성 원고 |
 | [#21](https://github.com/seungwan-woo/compose-text-lab/issues/21) | [글꼴 선택·fallback·캐시 계층](text-performance.md#font-resolution과-glyph-fallback) | 이슈 재구성 원고 |
-| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo](ime-composition.md#cursoranchorinfo와-커서의-화면-좌표) · [손글씨](text-input.md#stylus-handwriting-지원-계층) · [BringIntoView](text-input.md#커서가-보이는-영역과-스크롤) | 회차 #25~27 원문·원본 코드·도식 미확보로 추적 유지 |
+| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo](ime-composition.md#cursoranchorinfo와-커서의-화면-좌표) · [손글씨](text-input.md#stylus-handwriting-지원-계층) · [BringIntoView](text-input.md#커서가-보이는-영역과-스크롤) | [25~27회 원본 자료](issue-22-briefing-recovery.md) 확인 · 위젯은 새 개념 모델 |
 | [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md#정적-도식) · [브라우저 실험](briefing-visuals.md#브라우저-개념-실험) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
 | [#26](https://github.com/seungwan-woo/compose-text-lab/issues/26) | [보안 입력의 표시 정책](text-input.md#보안-입력의-표시-정책) | 이슈 재구성 원고 |
 | [#28](https://github.com/seungwan-woo/compose-text-lab/issues/28) | [다국어 줄 높이와 PerLine](measurement.md#다국어-줄-높이와-perline) · [줄 높이 실험](briefing-visuals.md#lab-perline) | 이슈 제출 원고 |
