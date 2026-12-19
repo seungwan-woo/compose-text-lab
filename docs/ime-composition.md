@@ -217,7 +217,7 @@ flowchart LR
 
 동일 위치의 텍스트를 좌우 방향, 스크롤, 회전, 창 크기 변경 조건에서 비교할 때는 업데이트 요청이 받아들여졌는지와 화면 좌표가 실제로 갱신됐는지를 구분합니다. `IMMEDIATE`는 현재 갱신 요청이고 `MONITOR`는 이후 갱신 감시 요청입니다. AndroidX와 OEM별 필터 지원을 API 존재만으로 판단하지 않습니다.
 
-이 절은 [이슈 #22](https://github.com/seungwan-woo/compose-text-lab/issues/22)의 요약을 참고한 공개 API 분석입니다. 원래 CursorAnchorInfo 회차의 원문과 다이어그램·코드 원본은 확보되지 않았습니다. 위 신규 예제와 분석은 공개 소스만 검토했으며 별도 빌드·에뮬레이터·삼성 단말 검증을 하지 않았습니다.
+이 절은 [이슈 #22](https://github.com/seungwan-woo/compose-text-lab/issues/22)의 요약을 참고한 공개 API 분석입니다. 이후 확인한 [25회 원본 코드와 도식](issue-22-briefing-recovery.md#25회-cursoranchorinfo와-ime-좌표)은 별도로 보존합니다. 위 신규 예제와 분석은 공개 소스만 검토했으며 별도 빌드·에뮬레이터·삼성 단말 검증을 하지 않았습니다.
 
 ## 공식 참고
 

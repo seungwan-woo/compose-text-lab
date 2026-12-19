@@ -290,6 +290,34 @@
       "url": "guide/ime-composition.html"
     },
     {
+      "id": "issue-22-briefing-recovery",
+      "title": "입력과 커서 브리핑 25~27회 원본 자료",
+      "summary": "세 회차의 원본 코드와 다이어그램을 모으고 도식과 별도로 브라우저 개념 모델을 제공합니다.",
+      "category": "briefings",
+      "language": "ko",
+      "created": "2026-12-19",
+      "last_verified": null,
+      "verification": {
+        "source": false,
+        "build": false,
+        "emulator": false,
+        "samsung_device": false
+      },
+      "keywords": [
+        "CursorAnchorInfo",
+        "Stylus Handwriting",
+        "BringIntoView",
+        "IME"
+      ],
+      "related": [
+        "ime-composition",
+        "text-input",
+        "briefings"
+      ],
+      "source": "docs/issue-22-briefing-recovery.md",
+      "url": "guide/issue-22-briefing-recovery.html"
+    },
+    {
       "id": "measurement",
       "title": "텍스트 측정과 기준선",
       "summary": "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하고 같은 조건에서 기준선을 비교합니다.",
