@@ -4,7 +4,7 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-12"
+last_verified: "2026-12-19"
 verification:
   source: true
   build: true
@@ -468,12 +468,12 @@ Activity.setContentView(badgeView(this,"999+")). 갱신 시 새 Span 설정. 오
 플랫폼 TextView/Span 처리 변경은 기존 View APK에 조건부 반영되나 Compose APK의 Placeholder 정책은 일반적으로 앱 업데이트 필요. 공유 폰트/셰이핑 변경은 양쪽에 조건부 영향. 공통 정책은 Fixed/ContentMeasured/SizeBucket 및 의미 정보로 정의하고 1:1 Span 포팅을 피한다.
 회귀: 1→99→999+, 동일 자릿수, 좁은 폭/RTL, 100/150/200% fontScale, 비선형 변환, 비동기 폰트, baseline/클리핑, TalkBack 중복 낭독, 복사 alternateText, LazyColumn 프레임 시간. 동일 APK 해시로 OS 변경과 AndroidX 재빌드를 분리. 측정 횟수/프레임 시간은 미측정.
 Lab BOM 2025.12.00, UI/Foundation 1.10.0(정본 기준), compileSdk/targetSdk 36, minSdk 26, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17. InlineTextContent/Placeholder 1.0.0, TextMeasurer 1.3.0, ReplacementSpan API1. 최신 안정판 및 소스 구현은 원고 작성 시 미재검증.
-공식 API 페이지 조회 2026-12-13:
+공식 API 페이지 재조회 2026-12-19:
 - https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/InlineTextContent
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/text/Placeholder
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextMeasurer
 - https://developer.android.com/reference/android/text/style/ReplacementSpan
-검증: API 문서 조회 완료; AndroidX/AOSP 소스 대조, Kotlin 빌드, 에뮬레이터, 삼성 단말 미실행. 신규 분석이며 이전 실측을 재사용하지 않는다.
+검증: API 문서를 다시 조회했습니다. AndroidX/AOSP 구현 소스 대조, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다. 신규 분석이며 이전 실측을 재사용하지 않습니다.
 
 ## 문단 들여쓰기와 가용 폭
 
@@ -576,8 +576,8 @@ Activity에서 240dp 폭의 부모에 배치. 동일 Typeface, 실제 폭, 줄�
 TextView 전용 변경은 기존 Compose APK에 일반적으로 전달되지 않는다. 플랫폼 Span/Layout 변경은 실제 호출 경로에 따라 양쪽에 반영될 수 있다. AndroidX 변환 정책 변경은 APK 업데이트 필요. RTL leading edge, 100/150/200% fontScale, 폭 120/240/360dp, 문단 경계, clipboard 원문, 동일 APK OS 업데이트 전후를 비교. View에서 px로 저장한 margin은 fontScale 변경 시 재생성 필요. adb logcat -s IndentProbe:D 및 View.layout.getLineStart/getLineLeft 비교.
 
 ### 버전/검증
-ParagraphStyle 1.0.0, LeadingMarginSpan.Standard API 1. 저장소 실제 Gradle: BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, minSdk26, compile/targetSdk36. 의존성 해석 및 최신 릴리스 미검증. 출처 확인 2026-12-18; Kotlin build=false, emulator=false, samsung_device=false.
+ParagraphStyle 1.0.0, LeadingMarginSpan.Standard API 1. 저장소 실제 Gradle: BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, minSdk26, compile/targetSdk36. 의존성 해석 및 최신 릴리스 미검증. 출처 재확인 2026-12-19; Kotlin build=false, emulator=false, samsung_device=false.
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/text/ParagraphStyle
 - https://developer.android.com/reference/android/text/style/LeadingMarginSpan
 - https://android.googlesource.com/platform/frameworks/support/+/f14914be1910f6350067ee342e4727b4737f46a2/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/extensions/SpannableExtensions.android.kt
-첫째와 셋째 자료 원고 작성 시 확인, View 링크는 참고용.
+`ParagraphStyle` API는 2026-12-19에 다시 확인했습니다. 고정 커밋의 `setTextIndent`는 역사적 소스 스냅샷이며 Lab의 해석된 1.10.0 바이너리와 동일한지는 확인하지 않았습니다. View 링크는 참고용입니다.

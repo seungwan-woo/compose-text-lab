@@ -5,7 +5,7 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-12"
+last_verified: "2026-12-19"
 verification:
   source: true
   build: false

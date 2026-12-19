@@ -5,7 +5,7 @@ summary: "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하
 category: measurement
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-12"
+last_verified: "2026-12-19"
 verification:
   source: true
   build: false
@@ -260,7 +260,7 @@ Widget bounds(패딩 포함), layout bounds(문단 배치), character layout box
 | 기준선 | getLineBaseline | getLineBaseline |
 | 문자 영역 | fillCharacterBounds | getBoundingBox |
 | 범위 | getSelectionPath | getPathForRange |
-| 시각 구간 | 개별 bounds 후 구간 처리 | getBoundingBoxesForRange (1.14.0-alpha02) |
+| 시각 구간 | 개별 bounds 후 구간 처리 | getBoundingBoxesForRange (1.14.0-alpha03) |
 | 좌표 역변환 | getOffsetForHorizontal | getOffsetForPosition |
 | ink 추정 | Paint.getTextBounds | 별도 Paint 계측 |
 | 최종 픽셀 | 캡처 | 캡처 |
@@ -359,13 +359,13 @@ Activity.setContentView(viewGeometryProbe(this)). 고정 합성 문자열만 기
 TextView 내부 정책 변경은 기존 View APK에 조건부 반영, Compose APK 내부 정책은 앱 업데이트 필요. 공유 Layout, 폰트, shaping 변경은 두 경로에 조건부 영향. 동일 APK/OS 교차 매트릭스로 검증. Padding 0/8/16dp, fontScale 1/1.5/2, italic overhang, fi/ffi, emoji ZWJ, 결합 문자, RTL 혼합, fallback, shadow/stroke, resize, baseline 정렬 전후 pixel diff. BiDi 범위에서 시각 구간 사이의 미선택 문자가 덮이지 않는지 확인. 좌표계 및 범위 종류를 결과 스키마에 명시하고 미측정 값은 null. 접근성 hit target을 ink bounds로 축소하지 않는다.
 
 ### 버전
-저장소 실제 설정 재조회: BOM 2025.12.00, 기존 UI 1.10.0 기준, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, compile/targetSdk36, minSdk26. getBoundingBox 1.0.0, Layout/Paint String getTextBounds API1, fillCharacterBounds API34 가드. 새 getBoundingBoxesForRange 1.14.0-alpha02는 별도 실험이며 BOM/compileSdk/AGP 요구는 미확인. 기존 프로젝트 업그레이드 지시 아님.
+저장소 실제 설정 재조회: BOM 2025.12.00, 기존 UI 1.10.0 기준, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, compile/targetSdk36, minSdk26. getBoundingBox 1.0.0, Layout/Paint String getTextBounds API1, fillCharacterBounds API34 가드. 새 getBoundingBoxesForRange 1.14.0-alpha03는 별도 실험이며 BOM/compileSdk/AGP 요구는 미확인. 기존 프로젝트 업그레이드 지시 아님.
 
-### 공식 출처 (2026-12-14 조회)
+### 공식 출처 (2026-12-19 재조회)
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult
 - https://developer.android.com/reference/android/text/Layout
 - https://developer.android.com/reference/android/graphics/Paint
-공식 API 확인; AndroidX/AOSP 구현 소스 직접 대조, 최신 릴리스 재확인, Kotlin 빌드, 에뮬레이터, 삼성 단말 미실행. 오전 원고의 출처 상태와 구분.
+공식 API를 다시 조회해 `getBoundingBoxesForRange`의 도입 버전을 1.14.0-alpha03으로 정정했습니다. 함수 계약과 기존 `getBoundingBox`, 플랫폼 `Layout`·`Paint` API를 대조했습니다. AndroidX 구현 소스 대조, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다.
 
 ## 가로 배율과 줄바꿈
 

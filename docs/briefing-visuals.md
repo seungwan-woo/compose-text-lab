@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: null
+last_verified: "2026-12-19"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent"]
 related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -20,6 +20,8 @@ related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composit
 [Issue #23](https://github.com/seungwan-woo/compose-text-lab/issues/23)의 시각 자료를 표준 웹과 편집 가능한 파일로 재구성했습니다. 상세 기술 근거와 적용 버전은 각 정본 문서에 있습니다. APK 경로는 파랑, View 전용 경로는 빨강, 공유 플랫폼 경로는 초록으로 표현하며 노드의 이름과 그룹으로도 구분합니다. 원격 선택 툴바 그림은 과거의 조건부 AOSP 경로를 보여줍니다.
 
 ## 브라우저 개념 실험
+
+Issue #33~#36의 가변 배지 예약 폭, 문자 상자와 잉크 경계, 측정 배율과 레이어 배율, 문단 들여쓰기 모델을 포함합니다. 슬라이더와 막대는 이슈에 기록된 고정 계수 계산을 재현하는 브라우저 개념 모델이며 Android 측정값이 아닙니다. 입력과 계산 결과는 텍스트로도 제공되고, 기술 계약과 실제 검증 범위는 연결된 정본에서 확인합니다.
 
 ```briefing-labs
 ```
