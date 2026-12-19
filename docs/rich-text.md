@@ -4,13 +4,13 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-12"
+last_verified: "2026-12-19"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지"]
 related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
@@ -310,3 +310,274 @@ View 예제는 기본 링크 스타일과 클릭 콜백을 보여줍니다. 기�
 - [Compose UI 1.13.0 AAR](https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-android/1.13.0/ui-android-1.13.0.aar) · [Foundation 1.13.0 AAR](https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.13.0/foundation-android-1.13.0.aar)
 
 다음 비교 주제는 `EditText`와 Compose `TextField`의 IME 연결, 입력 필터, `TextFieldState`, 선택 범위와 조합 범위입니다.
+
+## 가변 배지와 예약 폭
+
+[원고 #33](https://github.com/seungwan-woo/compose-text-lab/issues/33) · [브라우저 개념 실험](briefing-visuals.md#lab-text33)
+
+2026-12-13 원고의 출처 확인 범위를 기준으로 합니다. 이 절의 두 예제는 별도 파일로 사용하세요. 신규 빌드와 단말 검증은 수행하지 않았습니다.
+
+ReplacementSpan은 getSize에서 폭과 선택적 FontMetricsInt를 제공하고 draw에서 렌더링한다. InlineTextContent는 먼저 Placeholder의 sp/em 크기를 예약한 후 자식을 측정한다. 자식의 자연 크기가 예약 공간을 자동 확장하지 않는다. 가변 배지는 선측정하거나 최대 폭/크기 구간을 예약한다. 선측정 결과가 자식 측정 캐시에 자동 공유된다고 가정하지 않는다.
+
+|기능|View|Compose|
+|---|---|---|
+|폭|Paint.measureText + padding|getSize 대응: TextMeasurer + Placeholder.width|
+|높이|FontMetricsInt|Placeholder.height|
+|정렬|baseline y|PlaceholderVerticalAlign|
+|그리기|Canvas|자식 Composable|
+|갱신|새 Spannable/Span|state 및 placeholder 재계산|
+|관찰|Layout, baseline|TextLayoutResult.placeholderRects|
+|접근성|원문/Span 설명|alternateText 및 semantics; 중복 낭독 검증|
+
+```mermaid
+flowchart TD
+ subgraph APK["Application APK"]
+ D["Badge label"] --> M["TextMeasurer"]
+ M --> P["Placeholder"]
+ P --> C["BasicText + child"]
+ D --> S["Custom ReplacementSpan"]
+ end
+ subgraph OS["Android framework"]
+ V["TextView / Layout"]
+ E["Shared font and shaping"]
+ end
+ V -.-> S
+ M -.-> E
+ C -.-> E
+ V --> E
+ classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+ classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+ class D,M,P,C,S apk
+ class V view
+ class E shared
+```
+점선은 조건부 연동, 호출 스택이 아닌 책임 개념도.
+
+### Compose probe
+```kotlin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun BadgeProbe(label: String) {
+    require(label.isNotEmpty())
+    val density = LocalDensity.current
+    val style = TextStyle(fontSize = 12.sp, color = Color.White)
+    val measured = rememberTextMeasurer().measure(
+        text = label, style = style, maxLines = 1, softWrap = false
+    )
+    val w = with(density) { (measured.size.width + 16.dp.toPx()).toSp() }
+    val h = with(density) { (measured.size.height + 6.dp.toPx()).toSp() }
+    val badge = InlineTextContent(
+        Placeholder(w, h, PlaceholderVerticalAlign.TextCenter)
+    ) {
+        Box(Modifier.background(Color.Blue), contentAlignment = Alignment.Center) {
+            BasicText(label, style = style, maxLines = 1, softWrap = false)
+        }
+    }
+    BasicText(
+        text = buildAnnotatedString {
+            append("Messages ")
+            appendInlineContent("badge", label)
+        },
+        inlineContent = mapOf("badge" to badge),
+        style = TextStyle(fontSize = 20.sp),
+        onTextLayout = { android.util.Log.d("BadgeProbe", it.placeholderRects.toString()) }
+    )
+}
+```
+호스트 Activity의 setContent에서 BadgeProbe("999+") 호출. px→sp→px 반올림 및 비선형 fontScale 검증 필요. 비동기 폰트 갱신 및 자식의 실제 크기 계측 필요.
+
+### View probe
+```kotlin
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ReplacementSpan
+import android.util.TypedValue
+import android.widget.TextView
+import kotlin.math.ceil
+import kotlin.math.floor
+
+class BadgeSpan(private val label: String, private val pad: Float,
+                private val vertical: Float, private val size: Float) : ReplacementSpan() {
+    private fun ink(p: Paint) = Paint(p).apply { textSize = size; color = Color.WHITE }
+    override fun getSize(paint: Paint, text: CharSequence, start: Int, end: Int,
+                         fm: Paint.FontMetricsInt?): Int {
+        val p = ink(paint)
+        if (fm != null) {
+            val base = paint.fontMetricsInt
+            fm.ascent = minOf(base.ascent, floor(p.ascent() - vertical).toInt())
+            fm.descent = maxOf(base.descent, ceil(p.descent() + vertical).toInt())
+            fm.top = minOf(base.top, fm.ascent)
+            fm.bottom = maxOf(base.bottom, fm.descent)
+            fm.leading = base.leading
+        }
+        return ceil(p.measureText(label) + 2 * pad).toInt()
+    }
+    override fun draw(canvas: Canvas, text: CharSequence, start: Int, end: Int,
+                      x: Float, top: Int, y: Int, bottom: Int, paint: Paint) {
+        val p = ink(paint)
+        val w = getSize(paint, text, start, end, null)
+        val bg = Paint(paint).apply { color = Color.BLUE; style = Paint.Style.FILL }
+        canvas.drawRect(x, y + p.ascent() - vertical, x + w,
+                        y + p.descent() + vertical, bg)
+        canvas.drawText(label, x + pad, y.toFloat(), p)
+    }
+}
+fun badgeView(context: Context, label: String): TextView {
+    require(label.isNotEmpty())
+    val m = context.resources.displayMetrics
+    fun dp(n: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, n, m)
+    val size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, m)
+    val prefix = "Messages "
+    return TextView(context).apply {
+        textSize = 20f
+        text = SpannableString(prefix + label).apply {
+            setSpan(BadgeSpan(label, dp(8f), dp(3f), size), prefix.length,
+                length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+}
+```
+Activity.setContentView(badgeView(this,"999+")). 갱신 시 새 Span 설정. 오전 예제와 달리 줄 높이 확장 계약을 추가했다. View baseline 정렬과 Compose TextCenter는 동일하지 않으므로 픽셀 동등성을 주장하지 않는다.
+
+### 시각 모델 및 재현
+입력 label=1/99/999+, font=10~26, padding=2~16, available=120~310, policy=fixed/dynamic. 상태 변경마다 required=label.length*font*0.65+2*padding; reserved=fixed?40:ceil(required); overflow=required>reserved; wrap=reserved+115>available. SVG에 Messages와 예약 폭 사각형을 그려 overflow는 빨강, 정상은 파랑, wrap이면 다음 줄에 배치. 합성 단일 줄 모델이며 실제 shaping/FontScale/줄바꿈 데이터 아님. 원본 별도 SVG/Draw.io/HTML 파일 없음. 크기 구간 대안: 1~9,10~99,100~999,999+; 각 구간 최대 폭을 실제 측정해 예약. 비례 숫자 글꼴에서는 같은 자릿수라도 폭이 다를 수 있음.
+
+### OEM / 검증
+플랫폼 TextView/Span 처리 변경은 기존 View APK에 조건부 반영되나 Compose APK의 Placeholder 정책은 일반적으로 앱 업데이트 필요. 공유 폰트/셰이핑 변경은 양쪽에 조건부 영향. 공통 정책은 Fixed/ContentMeasured/SizeBucket 및 의미 정보로 정의하고 1:1 Span 포팅을 피한다.
+회귀: 1→99→999+, 동일 자릿수, 좁은 폭/RTL, 100/150/200% fontScale, 비선형 변환, 비동기 폰트, baseline/클리핑, TalkBack 중복 낭독, 복사 alternateText, LazyColumn 프레임 시간. 동일 APK 해시로 OS 변경과 AndroidX 재빌드를 분리. 측정 횟수/프레임 시간은 미측정.
+Lab BOM 2025.12.00, UI/Foundation 1.10.0(정본 기준), compileSdk/targetSdk 36, minSdk 26, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17. InlineTextContent/Placeholder 1.0.0, TextMeasurer 1.3.0, ReplacementSpan API1. 최신 안정판 및 소스 구현은 원고 작성 시 미재검증.
+공식 API 페이지 재조회 2026-12-19:
+- https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/InlineTextContent
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/Placeholder
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextMeasurer
+- https://developer.android.com/reference/android/text/style/ReplacementSpan
+검증: API 문서를 다시 조회했습니다. AndroidX/AOSP 구현 소스 대조, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다. 신규 분석이며 이전 실측을 재사용하지 않습니다.
+
+## 문단 들여쓰기와 가용 폭
+
+[원고 #36](https://github.com/seungwan-woo/compose-text-lab/issues/36) · [브라우저 개념 실험](briefing-visuals.md#lab-text36)
+
+2026-12-18 원고의 출처 확인 범위를 기준으로 합니다. 이 절의 두 예제는 별도 파일로 사용하세요. 신규 빌드와 단말 검증은 수행하지 않았습니다.
+
+Compose ParagraphStyle은 부분 범위에도 시각적 문단 경계를 형성한다. 실제 문자열에 개행을 삽입하지 않는다. View SPAN_PARAGRAPH는 실제 문단 경계를 요구한다. AndroidX 공개 커밋 f14914be1910f6350067ee342e4727b4737f46a2의 setTextIndent는 SP 또는 EM을 px로 해석하고 ceil로 정수화한 뒤 플랫폼 LeadingMarginSpan.Standard를 적용한다. 이 커밋과 Lab의 1.10.0 바이너리 동일성은 미검증이다. 따라서 TextView를 우회해도 공유 플랫폼 Span/Layout 변경은 조건부로 영향을 줄 수 있다.
+
+| 기능 | Compose | View |
+|---|---|---|
+| 첫 줄/이후 줄 | TextIndent(firstLine, restLine) | LeadingMarginSpan.Standard(first, rest) |
+| 단위 | SP/EM | 정수 px |
+| 문단 범위 | ParagraphStyle | SPAN_PARAGRAPH |
+| 처음 N줄 | 직접 대응 없음 | LeadingMarginSpan2 |
+| 사용자 정의 여백 그리기 | 별도 구현 | drawLeadingMargin |
+| 컨테이너 여백 | Modifier.padding | setPadding |
+
+```mermaid
+flowchart TD
+ subgraph APK
+ C[AnnotatedString / TextIndent] --> X[SP or EM to px / ceil]
+ V[Spannable]
+ end
+ subgraph OS
+ T[TextView] --> L[Platform Layout]
+ S[LeadingMarginSpan] --> L
+ end
+ V --> T
+ X -. verified source snapshot .-> S
+ classDef apk fill:#dbeafe,stroke:#2563eb
+ classDef view fill:#fee2e2,stroke:#dc2626
+ classDef shared fill:#dcfce7,stroke:#16a34a
+ class C,X,V apk
+ class T view
+ class S,L shared
+```
+
+### Compose
+```kotlin
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextIndent
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import android.util.Log
+
+@Composable
+fun IndentProbe() {
+    BasicText("A long paragraph for testing first line indentation and wrapping.",
+        modifier = Modifier.width(240.dp),
+        style = TextStyle(fontSize = 18.sp,
+            textIndent = TextIndent(24.sp, 0.sp)),
+        onTextLayout = { r ->
+            repeat(r.lineCount) { i ->
+                Log.d("IndentProbe", "$i: "+r.getLineStart(i)+","+r.getLineLeft(i))
+            }
+        })
+}
+```
+기존 ComponentActivity의 setContent에서 호출.
+
+### View
+```kotlin
+import android.content.Context
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.LeadingMarginSpan
+import android.util.TypedValue
+import android.widget.TextView
+import kotlin.math.ceil
+
+fun indentProbe(context: Context): TextView {
+    val px = ceil(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
+        24f, context.resources.displayMetrics)).toInt()
+    return TextView(context).apply {
+        textSize = 18f
+        includeFontPadding = false
+        setPadding(0,0,0,0)
+        text = SpannableString("A long paragraph for testing first line indentation and wrapping.").apply {
+            setSpan(LeadingMarginSpan.Standard(px,0),0,length,Spanned.SPAN_PARAGRAPH)
+        }
+    }
+}
+```
+Activity에서 240dp 폭의 부모에 배치. 동일 Typeface, 실제 폭, 줄바꿈 정책, font padding을 통제해야 한다.
+
+### 개념 도식 데이터
+| 폭 px | 첫 줄 indent px | 이후 indent px | 첫 줄 가용 폭 | 이후 가용 폭 |
+|---|---|---|---|---|
+|240|24|0|216|240|
+|240|0|24|240|216|
+|240|24|24|216|216|
+브라우저 재현: 입력 W=120..300, first/rest=0..80, 고정 advance 12px, 48개 문자. 각 줄 capacity=max(1,floor((W-indent)/12)); 남은 문자에서 capacity만큼 차감. 실제 shaping/BiDi/줄바꿈이 아닌 개념 모델. 반올림 실험은 px 입력에 floor/round/ceil 출력. 문단 범위 충돌 모델은 A=[0,5+n), B=[5,10+n), n=0..5, 겹침 n; 실제 편집 엔진 실행 아님.
+
+### OEM 및 회귀
+TextView 전용 변경은 기존 Compose APK에 일반적으로 전달되지 않는다. 플랫폼 Span/Layout 변경은 실제 호출 경로에 따라 양쪽에 반영될 수 있다. AndroidX 변환 정책 변경은 APK 업데이트 필요. RTL leading edge, 100/150/200% fontScale, 폭 120/240/360dp, 문단 경계, clipboard 원문, 동일 APK OS 업데이트 전후를 비교. View에서 px로 저장한 margin은 fontScale 변경 시 재생성 필요. adb logcat -s IndentProbe:D 및 View.layout.getLineStart/getLineLeft 비교.
+
+### 버전/검증
+ParagraphStyle 1.0.0, LeadingMarginSpan.Standard API 1. 저장소 실제 Gradle: BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM17, minSdk26, compile/targetSdk36. 의존성 해석 및 최신 릴리스 미검증. 출처 재확인 2026-12-19; Kotlin build=false, emulator=false, samsung_device=false.
+- https://developer.android.com/reference/kotlin/androidx/compose/ui/text/ParagraphStyle
+- https://developer.android.com/reference/android/text/style/LeadingMarginSpan
+- https://android.googlesource.com/platform/frameworks/support/+/f14914be1910f6350067ee342e4727b4737f46a2/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/extensions/SpannableExtensions.android.kt
+`ParagraphStyle` API는 2026-12-19에 다시 확인했습니다. 고정 커밋의 `setTextIndent`는 역사적 소스 스냅샷이며 Lab의 해석된 1.10.0 바이너리와 동일한지는 확인하지 않았습니다. View 링크는 참고용입니다.

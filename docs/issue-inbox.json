@@ -113,6 +113,46 @@
       ],
       "original": "issue-draft",
       "source_sha256": "34ff49a2a15ca8ee78780dd85a5f45671585a65d536a87c756351e7ce215311a"
+    },
+    {
+      "number": 33,
+      "status": "published",
+      "guides": [
+        "rich-text",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "858af2d10ab6af0bcfd46a257e7fb0129853a2840efa4cd52eaa671ddcfc7fc9"
+    },
+    {
+      "number": 34,
+      "status": "published",
+      "guides": [
+        "measurement",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "b20a0d43a2a7ad1217aa6e5017e89f845cc2eb67c9d1c239b9c306d63afa0957"
+    },
+    {
+      "number": 35,
+      "status": "published",
+      "guides": [
+        "measurement",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "bf98c034054b7d9294de9778e61aeca5af5acf5f5779230335af5aac69648295"
+    },
+    {
+      "number": 36,
+      "status": "published",
+      "guides": [
+        "rich-text",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft",
+      "source_sha256": "4e78a8beaf46a214b29d783814be3b2a8f4c38cd31626dc1265ebc5cd7ee5706"
     }
   ]
 }
