@@ -72,15 +72,15 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#19](https://github.com/seungwan-woo/compose-text-lab/issues/19) | [Semantics와 가상 접근성 노드](text-accessibility.md#트리와-단말-검증-절차) | 이슈 재구성 원고 |
 | [#20](https://github.com/seungwan-woo/compose-text-lab/issues/20) | [AutoSize와 Android 14의 FontScale](text-autosize.md#검증과-oem-범위) | 이슈 재구성 원고 |
 | [#21](https://github.com/seungwan-woo/compose-text-lab/issues/21) | [글꼴 선택·fallback·캐시 계층](text-performance.md#font-resolution과-glyph-fallback) | 이슈 재구성 원고 |
-| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo](ime-composition.md#cursoranchorinfo와-커서의-화면-좌표) · [손글씨](text-input.md#stylus-handwriting-지원-계층) · [BringIntoView](text-input.md#커서가-보이는-영역과-스크롤) | 회차 #25~27 원문·원본 코드·도식 미확보로 추적 유지 |
+| [#22](https://github.com/seungwan-woo/compose-text-lab/issues/22) | [CursorAnchorInfo](ime-composition.md#cursoranchorinfo와-커서의-화면-좌표) · [손글씨](text-input.md#stylus-handwriting-지원-계층) · [BringIntoView](text-input.md#커서가-보이는-영역과-스크롤) | [25~27회 원본 자료](issue-22-briefing-recovery.md) 확인 · 위젯은 새 개념 모델 |
 | [#23](https://github.com/seungwan-woo/compose-text-lab/issues/23) | [편집 가능한 도식과 브라우저 실험](briefing-visuals.md#정적-도식) · [브라우저 실험](briefing-visuals.md#브라우저-개념-실험) | 원본 SVG·PNG·Draw.io·인터랙션 미확보. 공개 요약으로 재구성 |
 | [#26](https://github.com/seungwan-woo/compose-text-lab/issues/26) | [보안 입력의 표시 정책](text-input.md#보안-입력의-표시-정책) | 이슈 재구성 원고 |
 | [#28](https://github.com/seungwan-woo/compose-text-lab/issues/28) | [다국어 줄 높이와 PerLine](measurement.md#다국어-줄-높이와-perline) · [줄 높이 실험](briefing-visuals.md#lab-perline) | 이슈 제출 원고 |
 | [#29](https://github.com/seungwan-woo/compose-text-lab/issues/29) | [인라인 링크 상태와 이벤트 계약](rich-text.md#인라인-링크-상태와-이벤트-계약) · [접근성 검증](text-accessibility.md#트리와-단말-검증-절차) · [링크 스타일 실험](briefing-visuals.md#lab-link-styles) | 이슈 제출 원고 |
-| [#36](https://github.com/seungwan-woo/compose-text-lab/issues/36) | [문단 들여쓰기와 가용 폭](rich-text.md#문단-들여쓰기와-가용-폭) · [개념 실험](briefing-visuals.md#lab-text36) | 이슈 제출 원고 |
-| [#35](https://github.com/seungwan-woo/compose-text-lab/issues/35) | [가로 배율과 줄바꿈](measurement.md#가로-배율과-줄바꿈) · [개념 실험](briefing-visuals.md#lab-text35) | 이슈 제출 원고 |
-| [#34](https://github.com/seungwan-woo/compose-text-lab/issues/34) | [문자 상자와 잉크 경계](measurement.md#문자-상자와-잉크-경계) · [개념 실험](briefing-visuals.md#lab-text34) | 이슈 제출 원고 |
 | [#33](https://github.com/seungwan-woo/compose-text-lab/issues/33) | [가변 배지와 예약 폭](rich-text.md#가변-배지와-예약-폭) · [개념 실험](briefing-visuals.md#lab-text33) | 이슈 제출 원고 |
+| [#34](https://github.com/seungwan-woo/compose-text-lab/issues/34) | [문자 상자와 잉크 경계](measurement.md#문자-상자와-잉크-경계) · [개념 실험](briefing-visuals.md#lab-text34) | 이슈 제출 원고 |
+| [#35](https://github.com/seungwan-woo/compose-text-lab/issues/35) | [가로 배율과 줄바꿈](measurement.md#가로-배율과-줄바꿈) · [개념 실험](briefing-visuals.md#lab-text35) | 이슈 제출 원고 |
+| [#36](https://github.com/seungwan-woo/compose-text-lab/issues/36) | [문단 들여쓰기와 가용 폭](rich-text.md#문단-들여쓰기와-가용-폭) · [개념 실험](briefing-visuals.md#lab-text36) | 이슈 제출 원고 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
 
