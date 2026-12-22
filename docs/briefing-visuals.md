@@ -111,7 +111,7 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 
 ### TextDecoration과 Paint flags {#lab-text39}
 
-[장식 비트 개념 실험](../lab/#lab-text39) · [정본](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임)
+[장식 비트 개념 실험](#lab-text39) · [정본](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임)
 
 밑줄과 취소선의 네 상태, Compose 개념 마스크와 명시적 제거를 조작한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
 
