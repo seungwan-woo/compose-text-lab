@@ -153,6 +153,16 @@
       ],
       "original": "issue-draft",
       "source_sha256": "4e78a8beaf46a214b29d783814be3b2a8f4c38cd31626dc1265ebc5cd7ee5706"
+    },
+    {
+      "number": 39,
+      "status": "published",
+      "guides": [
+        "rich-text",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft; original-widget-svg-missing",
+      "source_sha256": "8ec7789981ed19d3d98a998c5d6e23d564b4245f427332ae7824afabe1f80039"
     }
   ]
 }

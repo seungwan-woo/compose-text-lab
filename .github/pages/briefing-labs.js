@@ -38,6 +38,16 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         break;
       }
 
+      case 'text39': {
+        const underline = control('underline').checked;
+        const strike = control('strike').checked;
+        const mask = (underline ? 1 : 0) | (strike ? 2 : 0);
+        const sample = lab.querySelector('.text-decoration-sample');
+        sample.style.textDecorationLine = [underline ? 'underline' : '', strike ? 'line-through' : ''].filter(Boolean).join(' ') || 'none';
+        const names = ['None', 'Underline', 'LineThrough', 'Underline + LineThrough'];
+        output.textContent = '개념 마스크 ' + mask + ' (0b' + mask.toString(2).padStart(2, '0') + ') · ' + names[mask] + ' · 측정 크기 변화는 주장하지 않음';
+        break;
+      }
       case 'focus': {
         const reopened = control('event').value !== 'resize';
         const state = !reopened || control('saved').checked;

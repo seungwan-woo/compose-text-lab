@@ -4,13 +4,13 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-19"
+last_verified: "2026-12-22"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "TextDecoration", "Paint flags"]
 related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
@@ -581,3 +581,115 @@ ParagraphStyle 1.0.0, LeadingMarginSpan.Standard API 1. 저장소 실제 Gradle:
 - https://developer.android.com/reference/android/text/style/LeadingMarginSpan
 - https://android.googlesource.com/platform/frameworks/support/+/f14914be1910f6350067ee342e4727b4737f46a2/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/extensions/SpannableExtensions.android.kt
 `ParagraphStyle` API는 2026-12-19에 다시 확인했습니다. 고정 커밋의 `setTextIndent`는 역사적 소스 스냅샷이며 Lab의 해석된 1.10.0 바이너리와 동일한지는 확인하지 않았습니다. View 링크는 참고용입니다.
+
+## TextDecoration과 플랫폼 Paint 렌더링 책임
+
+[원고 #39](https://github.com/seungwan-woo/compose-text-lab/issues/39) · [브라우저 개념 실험](briefing-visuals.md#lab-text39)
+
+표준 밑줄과 취소선은 텍스트 측정 폭·높이를 늘리는 API가 아니라 그리기 속성이다. 커스텀 선은 clipping, 여러 줄, BiDi, 선택 영역과 접근성을 별도 검증해야 한다. 가격 취소선처럼 의미가 달라지는 경우에는 시각 효과만으로 전달하지 말고 접근성용 설명도 제공한다.
+
+| 기능 | Android View | Compose |
+|---|---|---|
+| 전체 밑줄 | \`Paint.UNDERLINE_TEXT_FLAG\` | \`TextDecoration.Underline\` |
+| 전체 취소선 | \`Paint.STRIKE_THRU_TEXT_FLAG\` | \`TextDecoration.LineThrough\` |
+| 부분 범위 | \`UnderlineSpan\` / \`StrikethroughSpan\` | \`SpanStyle.textDecoration\` |
+| 결합 | bitwise OR | \`Underline + LineThrough\` |
+| 명시적 제거 | 해당 Paint flag만 clear | \`TextDecoration.None\` |
+| 미지정 | 기존 \`paintFlags\`와 Span에 의존 | 병합 전 \`null\`; 최종 적용 동작은 구현 스냅샷 확인 |
+| 두께·위치 변경 | 별도 Canvas 그리기 | 별도 DrawScope 그리기 |
+
+\`\`\`mermaid
+flowchart TD
+ subgraph APK["Application APK"]
+ C["Compose TextDecoration"] --> A["AndroidTextPaint"]
+ V["View application"]
+ end
+ subgraph OS["Android Framework"]
+ T["TextView / CharacterStyle"] --> P["TextPaint / Paint flags"] --> R["Platform text drawing"]
+ end
+ V --> T
+ A -.-> P
+ classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+ classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+ classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+ class C,A,V apk
+ class T view
+ class P,R shared
+\`\`\`
+
+### Compose probe
+
+\`\`\`kotlin
+@Composable
+fun DecorationProbe() {
+    Column {
+        listOf(
+            TextDecoration.None,
+            TextDecoration.Underline,
+            TextDecoration.LineThrough,
+            TextDecoration.Underline + TextDecoration.LineThrough
+        ).forEach { decoration ->
+            BasicText(
+                text = "Android Typography",
+                style = TextStyle(fontSize = 24.sp, textDecoration = decoration),
+                onTextLayout = {
+                    Log.d(
+                        "DecorationProbe",
+                        "mask=" + decoration.mask + " size=" + it.size +
+                            " baseline=" + it.firstBaseline
+                    )
+                }
+            )
+        }
+    }
+}
+\`\`\`
+
+부분 범위는 \`buildAnnotatedString\`과 \`withStyle(SpanStyle(textDecoration = ...))\`로 지정한다. 이 예제는 이번 통합에서 컴파일하지 않았다.
+
+### View probe
+
+\`\`\`kotlin
+fun decorationProbe(context: Context): LinearLayout {
+    val decorations = Paint.UNDERLINE_TEXT_FLAG or Paint.STRIKE_THRU_TEXT_FLAG
+    return LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        listOf(0, Paint.UNDERLINE_TEXT_FLAG, Paint.STRIKE_THRU_TEXT_FLAG, decorations)
+            .forEach { selected ->
+                addView(TextView(context).apply {
+                    text = "Android Typography"
+                    textSize = 24f
+                    includeFontPadding = false
+                    setPadding(0, 0, 0, 0)
+                    paintFlags = (paintFlags and decorations.inv()) or selected
+                    addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                        Log.d(
+                            "DecorationProbe",
+                            "flags=" + paintFlags + " size=" + width + "x" + height +
+                                " baseline=" + baseline
+                        )
+                    }
+                })
+            }
+    }
+}
+\`\`\`
+
+부분 범위는 \`SpannableString.setSpan(StrikethroughSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)\`처럼 적용한다. 다른 Paint flag를 보존하려고 장식 비트만 지운 뒤 선택 비트를 더한다. 이 예제도 이번 통합에서 컴파일하지 않았다.
+
+### 병합, 구현 스냅샷과 OEM 경계
+
+\`TextStyle\` 병합 단계의 \`null\`은 미지정이다. 반면 이 원고가 인용한 AndroidX 고정 커밋 \`1200825…\`의 \`AndroidTextPaint.setTextDecoration\`은 최종 적용 시 \`null\`을 \`None\`으로 바꾼다. 다른 AndroidX 커밋에는 \`null\`이면 기존 상태를 유지하는 구현도 있으므로 고정 스냅샷의 동작을 현재 모든 버전으로 일반화하지 않는다. 실제 Lab 1.10.0 바이너리와 그 커밋의 동일성도 확인하지 않았다.
+
+TextView 전용 정책은 기존 View APK에 조건부 반영되며 Compose에는 일반적으로 전달되지 않는다. 공유 \`TextPaint\`, 글꼴 또는 플랫폼 렌더러 변경은 실제 호출 경로에 따라 두 툴킷에 조건부로 영향을 줄 수 있다. AndroidX 구현 변경은 Compose 라이브러리를 포함한 APK 업데이트가 필요하다. 동일 APK의 OTA 전후, fontScale 1/1.5/2, 한글·영문·아랍어·emoji, 부분 범위, clipping, clipboard 원문과 TalkBack 의미를 비교한다.
+
+### 버전과 검증 범위
+
+\`TextDecoration\`은 Compose UI 1.0.0, \`TextDecoration.valueOf(mask)\`는 1.10.0에 추가되었다. View Paint 장식 flag는 API 1부터 존재한다. 저장소 조합은 BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM 17, minSdk 26, compile/targetSdk 36이다. 실제 dependency resolution, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았다.
+
+- [TextDecoration API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextDecoration) — 2026-12-22 재확인
+- [TextStyle API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle) — 2026-12-22 재확인
+- [AndroidTextPaint 고정 소스](https://android.googlesource.com/platform/frameworks/support/+/1200825284a60254ff72367f509bc65ff993edd1/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/AndroidTextPaint.android.kt) — 역사적 스냅샷
+
+원본 UI 위젯과 SVG 파일은 확보되지 않았다. 연결된 HTML 실험은 원고의 공개 재현 명세로 새로 만든 접근 가능한 개념 모델이며 원본 복원이거나 Android 실행 증거가 아니다.
+

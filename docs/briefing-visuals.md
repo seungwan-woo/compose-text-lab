@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-19"
+last_verified: "2026-12-22"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration"]
 related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -107,6 +107,13 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 ![인라인 링크 상태와 이벤트](visuals/issue-29.svg)
 
 [Mermaid](visuals/issue-29.mmd) · [Draw.io](visuals/issue-29.drawio) · [SVG](visuals/issue-29.svg) · [PNG](visuals/issue-29.png) · [정본](rich-text.md#인라인-링크-상태와-이벤트-계약)
+
+
+### TextDecoration과 Paint flags {#lab-text39}
+
+[장식 비트 개념 실험](../lab/#lab-text39) · [정본](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임)
+
+밑줄과 취소선의 네 상태, Compose 개념 마스크와 명시적 제거를 조작한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
 
 ## 원본과 검증 상태
 
