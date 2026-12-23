@@ -42,10 +42,27 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         const underline = control('underline').checked;
         const strike = control('strike').checked;
         const mask = (underline ? 1 : 0) | (strike ? 2 : 0);
-        const sample = lab.querySelector('.text-decoration-sample');
-        sample.style.textDecorationLine = [underline ? 'underline' : '', strike ? 'line-through' : ''].filter(Boolean).join(' ') || 'none';
+        const clip = control('clip').checked;
+        const custom = lab.querySelector('[data-custom]');
+        custom.setAttribute('visibility', 'visible');
+        if (clip) custom.setAttribute('clip-path', 'url(#text39-box)');
+        else custom.removeAttribute('clip-path');
+        lab.querySelector('[data-underline]').setAttribute('visibility', underline ? 'visible' : 'hidden');
+        lab.querySelector('[data-strike]').setAttribute('visibility', strike ? 'visible' : 'hidden');
         const names = ['None', 'Underline', 'LineThrough', 'Underline + LineThrough'];
-        output.textContent = '개념 마스크 ' + mask + ' (0b' + mask.toString(2).padStart(2, '0') + ') · ' + names[mask] + ' · 측정 크기 변화는 주장하지 않음';
+        const merge = {inherit: '밑줄 유지', clear: '장식 제거', replace: '취소선으로 대체'};
+        const oem = {
+          view: '기존 View APK에 조건부 반영. Compose APK는 일반적으로 영향 없음',
+          paint: '공유 호출 경로를 쓰는 View·Compose APK에 조건부 반영',
+          androidx: 'Compose 라이브러리를 포함한 APK 업데이트 필요',
+          font: '시스템 글꼴을 해석하는 View·Compose APK에 조건부 반영',
+        };
+        output.textContent = [
+          '마스크 ' + mask + ' (0b' + mask.toString(2).padStart(2, '0') + ') · ' + names[mask],
+          '스타일 병합: ' + merge[control('merge').value],
+          '기준선 y=82 · 커스텀 선 y=118 ' + (clip ? '클리핑됨' : '표시'),
+          oem[control('oem').value],
+        ].join(' / ');
         break;
       }
       case 'focus': {

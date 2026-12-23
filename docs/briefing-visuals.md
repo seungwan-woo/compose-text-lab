@@ -109,11 +109,11 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 [Mermaid](visuals/issue-29.mmd) · [Draw.io](visuals/issue-29.drawio) · [SVG](visuals/issue-29.svg) · [PNG](visuals/issue-29.png) · [정본](rich-text.md#인라인-링크-상태와-이벤트-계약)
 
 
-### TextDecoration과 Paint flags {#lab-text39}
+### TextDecoration과 Paint flags
 
 [장식 비트 개념 실험](#lab-text39) · [정본](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임)
 
-밑줄과 취소선의 네 상태, Compose 개념 마스크와 명시적 제거를 조작한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
+장식 마스크, 상위·하위 스타일 병합, 커스텀 선 클리핑, OEM 변경 계층을 조작한다. SVG는 합성 좌표 모델이며 결과를 텍스트로도 제공한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
 
 ## 원본과 검증 상태
 

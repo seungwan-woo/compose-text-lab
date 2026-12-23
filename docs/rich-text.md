@@ -590,15 +590,16 @@ ParagraphStyle 1.0.0, LeadingMarginSpan.Standard API 1. 저장소 실제 Gradle:
 
 | 기능 | Android View | Compose |
 |---|---|---|
-| 전체 밑줄 | \`Paint.UNDERLINE_TEXT_FLAG\` | \`TextDecoration.Underline\` |
-| 전체 취소선 | \`Paint.STRIKE_THRU_TEXT_FLAG\` | \`TextDecoration.LineThrough\` |
-| 부분 범위 | \`UnderlineSpan\` / \`StrikethroughSpan\` | \`SpanStyle.textDecoration\` |
-| 결합 | bitwise OR | \`Underline + LineThrough\` |
-| 명시적 제거 | 해당 Paint flag만 clear | \`TextDecoration.None\` |
-| 미지정 | 기존 \`paintFlags\`와 Span에 의존 | 병합 전 \`null\`; 최종 적용 동작은 구현 스냅샷 확인 |
+| 전체 밑줄 | `Paint.UNDERLINE_TEXT_FLAG` | `TextDecoration.Underline` |
+| 전체 취소선 | `Paint.STRIKE_THRU_TEXT_FLAG` | `TextDecoration.LineThrough` |
+| 부분 범위 | `UnderlineSpan` / `StrikethroughSpan` | `SpanStyle.textDecoration` |
+| 결합 | bitwise OR | `Underline + LineThrough` |
+| 명시적 제거 | 해당 Paint flag만 clear | `TextDecoration.None` |
+| 미지정 | 기존 `paintFlags`와 Span에 의존 | 병합 전 `null`; 최종 적용 동작은 구현 스냅샷 확인 |
+| 마스크 복원 | 장식 비트를 목록과 비교 | `TextDecoration.valueOf(mask)` (1.10.0) |
 | 두께·위치 변경 | 별도 Canvas 그리기 | 별도 DrawScope 그리기 |
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
  subgraph APK["Application APK"]
  C["Compose TextDecoration"] --> A["AndroidTextPaint"]
@@ -615,11 +616,19 @@ flowchart TD
  class C,A,V apk
  class T view
  class P,R shared
-\`\`\`
+```
 
 ### Compose probe
 
-\`\`\`kotlin
+```kotlin
+import android.util.Log
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.sp
+
 @Composable
 fun DecorationProbe() {
     Column {
@@ -643,13 +652,19 @@ fun DecorationProbe() {
         }
     }
 }
-\`\`\`
+```
 
-부분 범위는 \`buildAnnotatedString\`과 \`withStyle(SpanStyle(textDecoration = ...))\`로 지정한다. 이 예제는 이번 통합에서 컴파일하지 않았다.
+`ComponentActivity.setContent { DecorationProbe() }`에서 실행한다. 부분 범위는 `buildAnnotatedString`과 `withStyle(SpanStyle(textDecoration = ...))`로 지정한다. 이 예제는 이번 통합에서 컴파일하지 않았다.
 
 ### View probe
 
-\`\`\`kotlin
+```kotlin
+import android.content.Context
+import android.graphics.Paint
+import android.util.Log
+import android.widget.LinearLayout
+import android.widget.TextView
+
 fun decorationProbe(context: Context): LinearLayout {
     val decorations = Paint.UNDERLINE_TEXT_FLAG or Paint.STRIKE_THRU_TEXT_FLAG
     return LinearLayout(context).apply {
@@ -673,23 +688,25 @@ fun decorationProbe(context: Context): LinearLayout {
             }
     }
 }
-\`\`\`
+```
 
-부분 범위는 \`SpannableString.setSpan(StrikethroughSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)\`처럼 적용한다. 다른 Paint flag를 보존하려고 장식 비트만 지운 뒤 선택 비트를 더한다. 이 예제도 이번 통합에서 컴파일하지 않았다.
+Activity에서 `setContentView(decorationProbe(this))`로 실행한다. 부분 범위는 `SpannableString.setSpan(StrikethroughSpan(), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)`처럼 적용한다. 다른 Paint flag를 보존하려고 장식 비트만 지운 뒤 선택 비트를 더한다. 이 예제도 이번 통합에서 컴파일하지 않았다.
 
 ### 병합, 구현 스냅샷과 OEM 경계
 
-\`TextStyle\` 병합 단계의 \`null\`은 미지정이다. 반면 이 원고가 인용한 AndroidX 고정 커밋 \`1200825…\`의 \`AndroidTextPaint.setTextDecoration\`은 최종 적용 시 \`null\`을 \`None\`으로 바꾼다. 다른 AndroidX 커밋에는 \`null\`이면 기존 상태를 유지하는 구현도 있으므로 고정 스냅샷의 동작을 현재 모든 버전으로 일반화하지 않는다. 실제 Lab 1.10.0 바이너리와 그 커밋의 동일성도 확인하지 않았다.
+`TextStyle` 병합 단계의 `null`은 미지정이다. 반면 이 원고가 인용한 AndroidX 고정 커밋 `1200825…`의 `AndroidTextPaint.setTextDecoration`은 최종 적용 시 `null`을 `None`으로 바꾼다. 다른 AndroidX 커밋에는 `null`이면 기존 상태를 유지하는 구현도 있으므로 고정 스냅샷의 동작을 현재 모든 버전으로 일반화하지 않는다. 실제 Lab 1.10.0 바이너리와 그 커밋의 동일성도 확인하지 않았다.
 
-TextView 전용 정책은 기존 View APK에 조건부 반영되며 Compose에는 일반적으로 전달되지 않는다. 공유 \`TextPaint\`, 글꼴 또는 플랫폼 렌더러 변경은 실제 호출 경로에 따라 두 툴킷에 조건부로 영향을 줄 수 있다. AndroidX 구현 변경은 Compose 라이브러리를 포함한 APK 업데이트가 필요하다. 동일 APK의 OTA 전후, fontScale 1/1.5/2, 한글·영문·아랍어·emoji, 부분 범위, clipping, clipboard 원문과 TalkBack 의미를 비교한다.
+TextView 전용 정책은 기존 View APK에 조건부 반영되며 Compose에는 일반적으로 전달되지 않는다. 공유 `TextPaint`, 글꼴 또는 플랫폼 렌더러 변경은 실제 호출 경로에 따라 두 툴킷에 조건부로 영향을 줄 수 있다. AndroidX 구현 변경은 Compose 라이브러리를 포함한 APK 업데이트가 필요하다. 동일 APK의 OTA 전후, fontScale 1/1.5/2, 한글·영문·아랍어·emoji, 부분 범위, clipping, clipboard 원문과 TalkBack 의미를 비교한다.
+
+같은 글꼴·폭·lineHeight·padding으로 네 장식 상태의 크기와 기준선을 기록한다. 로그는 `adb logcat -s DecorationProbe:D`에서 확인한다.
 
 ### 버전과 검증 범위
 
-\`TextDecoration\`은 Compose UI 1.0.0, \`TextDecoration.valueOf(mask)\`는 1.10.0에 추가되었다. View Paint 장식 flag는 API 1부터 존재한다. 저장소 조합은 BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM 17, minSdk 26, compile/targetSdk 36이다. 실제 dependency resolution, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았다.
+`TextDecoration`은 Compose UI 1.0.0, `TextDecoration.valueOf(mask)`는 1.10.0에 추가되었다. View Paint 장식 flag는 API 1부터 존재한다. 저장소 조합은 BOM 2025.12.00, AGP 8.13.2, Kotlin/Compose plugin 2.2.21, JVM 17, minSdk 26, compile/targetSdk 36이다. 실제 dependency resolution, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았다.
 
 - [TextDecoration API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextDecoration) — 2026-12-22 재확인
 - [TextStyle API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle) — 2026-12-22 재확인
 - [AndroidTextPaint 고정 소스](https://android.googlesource.com/platform/frameworks/support/+/1200825284a60254ff72367f509bc65ff993edd1/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/AndroidTextPaint.android.kt) — 역사적 스냅샷
 
-원본 UI 위젯과 SVG 파일은 확보되지 않았다. 연결된 HTML 실험은 원고의 공개 재현 명세로 새로 만든 접근 가능한 개념 모델이며 원본 복원이거나 Android 실행 증거가 아니다.
+접수된 원고는 공개용 재구성본이다. 전체 원문과 원본 UI 위젯·SVG는 미확보 상태다. 연결된 HTML 실험은 원고의 공개 재현 명세로 새로 만든 접근 가능한 개념 모델이며 원본 복원이거나 Android 실행 증거가 아니다.
 

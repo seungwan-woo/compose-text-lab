@@ -17,16 +17,7 @@
   <label>가용 폭 (모델 px) <input type="range" name="width" min="100" max="500" value="260"></label>
   <label>FontScale (%) <input type="range" name="scale" min="100" max="200" step="10" value="130"></label>
   <output aria-live="polite"></output>
-  <div class="autosize-sample" aria-hidden="true">Android Text Lab<section data-briefing-lab="text39" id="lab-text39">
-  <h3>TextDecoration과 Paint flags</h3>
-  <p>Compose 개념 마스크입니다. Android Paint flag의 실제 정수값과 같지 않습니다.</p>
-  <label><input type="checkbox" name="underline"> 밑줄</label>
-  <label><input type="checkbox" name="strike"> 취소선</label>
-  <p class="text-decoration-sample" aria-hidden="true">Android Typography</p>
-  <output aria-live="polite"></output>
-  <a href="../guide/rich-text.html#textdecoration과-플랫폼-paint-렌더링-책임">TextDecoration 정본</a>
-</section>
-</div>
+  <div class="autosize-sample" aria-hidden="true">Android Text Lab</div>
 </section>
 <section data-briefing-lab="variable">
   <h3>Variable Font 축</h3>
@@ -100,5 +91,30 @@
   <svg viewBox="0 0 320 66" width="100%" aria-hidden="true"><rect x="0" y="0" width="0" height="16" fill="#2563eb"/><rect x="0" y="22" width="0" height="16" fill="#0f766e"/><rect x="0" y="44" width="0" height="16" fill="#b45309"/></svg>
   <output aria-live="polite"></output>
   <a href="../guide/rich-text.html#문단-들여쓰기와-가용-폭">문단 들여쓰기와 가용 폭 정본</a>
+</section>
+<section data-briefing-lab="text39" id="lab-text39">
+  <h3>TextDecoration과 Paint flags</h3>
+  <p>Compose 개념 마스크입니다. Android Paint flag의 실제 정수값과 같지 않습니다.</p>
+  <label><input type="checkbox" name="underline"> 밑줄</label>
+  <label><input type="checkbox" name="strike"> 취소선</label>
+  <svg viewBox="0 0 280 122" width="280" aria-hidden="true">
+    <defs><clipPath id="text39-box"><rect x="10" y="15" width="260" height="95"/></clipPath></defs>
+    <rect x="10" y="15" width="260" height="95" fill="none" stroke="currentColor"/>
+    <line x1="20" x2="260" y1="82" y2="82" stroke="currentColor" stroke-dasharray="4 4"/>
+    <text x="20" y="82" fill="currentColor">Android Typography</text>
+    <line data-strike x1="20" x2="175" y1="75" y2="75" stroke="currentColor" visibility="hidden"/>
+    <line data-underline x1="20" x2="175" y1="98" y2="98" stroke="currentColor" visibility="hidden"/>
+    <line data-custom x1="20" x2="175" y1="118" y2="118" stroke="currentColor" visibility="hidden"/>
+  </svg>
+  <label>상위 Underline에 적용할 하위 스타일
+    <select name="merge"><option value="inherit">null (미지정)</option><option value="clear">None (제거)</option><option value="replace">LineThrough (대체)</option></select>
+  </label>
+  <label><input type="checkbox" name="clip" checked> y=118 커스텀 선에 레이아웃 클리핑 적용</label>
+  <label>OEM 변경 계층
+    <select name="oem"><option value="view">TextView 전용</option><option value="paint">공유 Paint</option><option value="androidx">AndroidX</option><option value="font">시스템 글꼴</option></select>
+  </label>
+  <noscript><p>마스크 0 / 1 / 2 / 3은 장식 없음 / 밑줄 / 취소선 / 두 장식을 뜻합니다. 기준선 y=82이며, 박스 y=15–110에 클리핑하면 커스텀 선 y=118은 보이지 않습니다.</p></noscript>
+  <output aria-live="polite"></output>
+  <a href="../guide/rich-text.html#textdecoration과-플랫폼-paint-렌더링-책임">TextDecoration 정본</a>
 </section>
 </div>
