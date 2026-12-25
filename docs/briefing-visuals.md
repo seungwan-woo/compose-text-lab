@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: null
+last_verified: "2026-12-22"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration"]
 related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -20,6 +20,8 @@ related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composit
 [Issue #23](https://github.com/seungwan-woo/compose-text-lab/issues/23)의 시각 자료를 표준 웹과 편집 가능한 파일로 재구성했습니다. 상세 기술 근거와 적용 버전은 각 정본 문서에 있습니다. APK 경로는 파랑, View 전용 경로는 빨강, 공유 플랫폼 경로는 초록으로 표현하며 노드의 이름과 그룹으로도 구분합니다. 원격 선택 툴바 그림은 과거의 조건부 AOSP 경로를 보여줍니다.
 
 ## 브라우저 개념 실험
+
+Issue #33~#36의 가변 배지 예약 폭, 문자 상자와 잉크 경계, 측정 배율과 레이어 배율, 문단 들여쓰기 모델을 포함합니다. 슬라이더와 막대는 이슈에 기록된 고정 계수 계산을 재현하는 브라우저 개념 모델이며 Android 측정값이 아닙니다. 입력과 계산 결과는 텍스트로도 제공되고, 기술 계약과 실제 검증 범위는 연결된 정본에서 확인합니다.
 
 ```briefing-labs
 ```
@@ -105,6 +107,13 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 ![인라인 링크 상태와 이벤트](visuals/issue-29.svg)
 
 [Mermaid](visuals/issue-29.mmd) · [Draw.io](visuals/issue-29.drawio) · [SVG](visuals/issue-29.svg) · [PNG](visuals/issue-29.png) · [정본](rich-text.md#인라인-링크-상태와-이벤트-계약)
+
+
+### TextDecoration과 Paint flags
+
+[장식 비트 개념 실험](#lab-text39) · [정본](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임)
+
+장식 마스크, 상위·하위 스타일 병합, 커스텀 선 클리핑, OEM 변경 계층을 조작한다. SVG는 합성 좌표 모델이며 결과를 텍스트로도 제공한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
 
 ## 원본과 검증 상태
 

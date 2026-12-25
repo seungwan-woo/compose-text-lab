@@ -53,4 +53,68 @@
   <output aria-live="polite"></output>
   <a href="../guide/rich-text.html#인라인-링크-상태와-이벤트-계약">링크 상태 정본</a>
 </section>
+<section data-briefing-lab="text33" id="lab-text33">
+  <h3>가변 배지와 예약 폭</h3>
+  <p>필요 폭 / 고정 폭 / 동적 폭을 비교합니다.</p>
+  <label>자릿수 <input type="range" name="a" min="1" max="5" value="4"><span>4</span></label>
+  <label>글자 크기 <input type="range" name="b" min="10" max="26" value="16"><span>16</span></label>
+  <label>좌우 여백 <input type="range" name="c" min="2" max="16" value="6"><span>6</span></label>
+  <label>가용 폭 <input type="range" name="d" min="120" max="310" value="170"><span>170</span></label>
+  <svg viewBox="0 0 320 66" width="100%" aria-hidden="true"><rect x="0" y="0" width="0" height="16" fill="#2563eb"/><rect x="0" y="22" width="0" height="16" fill="#0f766e"/><rect x="0" y="44" width="0" height="16" fill="#b45309"/></svg>
+  <output aria-live="polite"></output>
+  <a href="../guide/rich-text.html#가변-배지와-예약-폭">가변 배지와 예약 폭 정본</a>
+</section>
+<section data-briefing-lab="text34" id="lab-text34">
+  <h3>문자 상자와 잉크 경계</h3>
+  <p>위젯 / 레이아웃 / 잉크의 폭을 고정 계수로 추정합니다.</p>
+  <label>문자 수 <input type="range" name="a" min="1" max="6" value="3"><span>3</span></label>
+  <label>글자 크기 <input type="range" name="b" min="20" max="72" value="36"><span>36</span></label>
+  <label>안쪽 여백 <input type="range" name="c" min="0" max="36" value="8"><span>8</span></label>
+  <svg viewBox="0 0 320 66" width="100%" aria-hidden="true"><rect x="0" y="0" width="0" height="16" fill="#2563eb"/><rect x="0" y="22" width="0" height="16" fill="#0f766e"/><rect x="0" y="44" width="0" height="16" fill="#b45309"/></svg>
+  <output aria-live="polite"></output>
+  <a href="../guide/measurement.html#문자-상자와-잉크-경계">문자 상자와 잉크 경계 정본</a>
+</section>
+<section data-briefing-lab="text35" id="lab-text35">
+  <h3>가로 배율과 줄바꿈</h3>
+  <p>부모 / 측정 배율 / 레이어 배율의 첫 줄 폭입니다.</p>
+  <label>배율 (%) <input type="range" name="a" min="50" max="150" value="75"><span>75</span></label>
+  <svg viewBox="0 0 320 66" width="100%" aria-hidden="true"><rect x="0" y="0" width="0" height="16" fill="#2563eb"/><rect x="0" y="22" width="0" height="16" fill="#0f766e"/><rect x="0" y="44" width="0" height="16" fill="#b45309"/></svg>
+  <output aria-live="polite"></output>
+  <a href="../guide/measurement.html#가로-배율과-줄바꿈">가로 배율과 줄바꿈 정본</a>
+</section>
+<section data-briefing-lab="text36" id="lab-text36">
+  <h3>문단 들여쓰기와 가용 폭</h3>
+  <p>전체 / 첫 줄 / 다음 줄의 폭입니다. 문자 폭은 12px로 가정합니다.</p>
+  <label>문단 폭 <input type="range" name="a" min="120" max="300" value="240"><span>240</span></label>
+  <label>첫 줄 여백 <input type="range" name="b" min="0" max="80" value="24"><span>24</span></label>
+  <label>다음 줄 여백 <input type="range" name="c" min="0" max="80" value="0"><span>0</span></label>
+  <svg viewBox="0 0 320 66" width="100%" aria-hidden="true"><rect x="0" y="0" width="0" height="16" fill="#2563eb"/><rect x="0" y="22" width="0" height="16" fill="#0f766e"/><rect x="0" y="44" width="0" height="16" fill="#b45309"/></svg>
+  <output aria-live="polite"></output>
+  <a href="../guide/rich-text.html#문단-들여쓰기와-가용-폭">문단 들여쓰기와 가용 폭 정본</a>
+</section>
+<section data-briefing-lab="text39" id="lab-text39">
+  <h3>TextDecoration과 Paint flags</h3>
+  <p>Compose 개념 마스크입니다. Android Paint flag의 실제 정수값과 같지 않습니다.</p>
+  <label><input type="checkbox" name="underline"> 밑줄</label>
+  <label><input type="checkbox" name="strike"> 취소선</label>
+  <svg viewBox="0 0 280 122" width="280" aria-hidden="true">
+    <defs><clipPath id="text39-box"><rect x="10" y="15" width="260" height="95"/></clipPath></defs>
+    <rect x="10" y="15" width="260" height="95" fill="none" stroke="currentColor"/>
+    <line x1="20" x2="260" y1="82" y2="82" stroke="currentColor" stroke-dasharray="4 4"/>
+    <text x="20" y="82" fill="currentColor">Android Typography</text>
+    <line data-strike x1="20" x2="175" y1="75" y2="75" stroke="currentColor" visibility="hidden"/>
+    <line data-underline x1="20" x2="175" y1="98" y2="98" stroke="currentColor" visibility="hidden"/>
+    <line data-custom x1="20" x2="175" y1="118" y2="118" stroke="currentColor" visibility="hidden"/>
+  </svg>
+  <label>상위 Underline에 적용할 하위 스타일
+    <select name="merge"><option value="inherit">null (미지정)</option><option value="clear">None (제거)</option><option value="replace">LineThrough (대체)</option></select>
+  </label>
+  <label><input type="checkbox" name="clip" checked> y=118 커스텀 선에 레이아웃 클리핑 적용</label>
+  <label>OEM 변경 계층
+    <select name="oem"><option value="view">TextView 전용</option><option value="paint">공유 Paint</option><option value="androidx">AndroidX</option><option value="font">시스템 글꼴</option></select>
+  </label>
+  <noscript><p>마스크 0 / 1 / 2 / 3은 장식 없음 / 밑줄 / 취소선 / 두 장식을 뜻합니다. 기준선 y=82이며, 박스 y=15–110에 클리핑하면 커스텀 선 y=118은 보이지 않습니다.</p></noscript>
+  <output aria-live="polite"></output>
+  <a href="../guide/rich-text.html#textdecoration과-플랫폼-paint-렌더링-책임">TextDecoration 정본</a>
+</section>
 </div>
