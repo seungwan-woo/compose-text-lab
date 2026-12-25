@@ -117,4 +117,28 @@
   <output aria-live="polite"></output>
   <a href="../guide/rich-text.html#textdecoration과-플랫폼-paint-렌더링-책임">TextDecoration 정본</a>
 </section>
+<section data-briefing-lab="text40" id="lab-text40">
+  <h3>숫자 2의 위치와 크기</h3>
+  <svg viewBox="0 0 340 128" width="100%" role="img" aria-label="점선 기준선 위에 x의 2와 m의 3, 아래에 물 분자식의 2를 놓은 합성 예시">
+    <path d="M5 90H335" stroke="currentColor" stroke-dasharray="5 4"/>
+    <g fill="currentColor" font-size="54"><text x="12" y="90">x</text><text x="98" y="90">H</text><text x="166" y="90">O</text><text x="244" y="90">m</text></g>
+    <g fill="currentColor" font-size="28"><text x="44" y="56">2</text><text x="143" y="107">2</text><text x="296" y="56">3</text></g>
+    <path d="M53 90V60m-5 5 5-5 5 5M165 90v17m-5-5 5 5 5-5M304 90V60m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <p>위 그림은 고정 예시입니다. 아래 x의 2를 움직여 보세요. 일반 2를 이동해도 문자열은 x2입니다. x²의 ²는 별도 문자입니다.</p>
+  <label>위치 선택 <select name="mode"><option value="super">위첨자</option><option value="sub">아래첨자</option><option value="custom">직접 조절</option></select></label>
+  <label>이동 계수 <input name="shift" type="range" min="-1" max="1" step="0.05" value="0.5"><span>0.5</span></label>
+  <label>크기 비율 <input name="ratio" type="range" min="0.4" max="1.2" step="0.05" value="0.65"><span>0.65</span></label>
+  <label>본문 크기(px) <input name="size" type="range" min="24" max="72" step="2" value="48"><span>48</span></label>
+  <svg viewBox="0 -60 220 252" width="100%" height="208" aria-hidden="true" fill="currentColor">
+    <path d="M10 95H210" stroke="currentColor" stroke-dasharray="4 4"/>
+    <text data-base x="35" y="95" font-size="48">x</text>
+    <text data-digit x="64.76" y="82.52" font-size="31.2">2</text>
+    <line data-offset x1="174" x2="174" y1="95" y2="82.52" stroke="currentColor" stroke-width="3"/>
+  </svg>
+  <output aria-live="polite">본문 48px · 첨자 31.2px · 기준선 위로 12.48px</output>
+  <p>가상 ascent는 첨자 크기의 80%입니다. 프리셋 +0.5, −0.5, 0은 브라우저 예시이며 Android 실측값이 아닙니다.</p>
+  <noscript>고정 그림에서 x와 m의 숫자는 위에, 물 분자식의 숫자는 아래에 있습니다. 계수 0이면 두 글자의 기준선이 같습니다.</noscript>
+  <a href="../guide/rich-text.html#위첨자와-아래첨자">Kotlin 예제와 회귀 검사</a>
+</section>
 </div>

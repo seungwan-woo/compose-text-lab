@@ -4,7 +4,14 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
   const control = name => lab.querySelector(`[name="${name}"]`);
   const number = name => Number(control(name).value);
 
-  function update() {
+  function update(event) {
+    if (lab.dataset.briefingLab === 'text40') {
+      if (event?.target === control('mode')) {
+        control('shift').value = {super: 0.5, sub: -0.5, custom: 0}[control('mode').value];
+      } else if (event?.target === control('shift')) {
+        control('mode').value = 'custom';
+      }
+    }
     const [a,b,c,d] = Array.from(lab.querySelectorAll('input[type="range"]'), input => {
       if (input.nextElementSibling?.tagName === 'SPAN' && lab.dataset.briefingLab.startsWith('text')) {
         input.nextElementSibling.textContent = input.value;
@@ -17,6 +24,22 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text40': {
+        const size = number('size');
+        const script = size * number('ratio');
+        const offset = script * 0.8 * number('shift');
+        const y = 95 - offset;
+        const digit = lab.querySelector('[data-digit]');
+        lab.querySelector('[data-base]').setAttribute('font-size', size);
+        digit.setAttribute('font-size', script);
+        digit.setAttribute('x', 35 + size * 0.62);
+        digit.setAttribute('y', y);
+        lab.querySelector('[data-offset]').setAttribute('y2', y);
+        const direction = offset > 0 ? '위로 +' : offset < 0 ? '아래로 −' : '같은 위치 ';
+        output.textContent = '본문 ' + size + 'px · 첨자 ' + script.toFixed(2) +
+          'px · 기준선 ' + direction + Math.abs(offset).toFixed(2) + 'px';
+        break;
+      }
       case 'text33': {
         const need = a*b*0.65+2*c, reserved = Math.ceil(need);
         show([need,40,reserved], '필요 '+need.toFixed(1)+'px · 고정 40px '+(need>40?'넘침':'충분')+' · 동적 '+reserved+'px · 앞 텍스트 115px과 '+(reserved+115>d?'줄바꿈':'한 줄'));
