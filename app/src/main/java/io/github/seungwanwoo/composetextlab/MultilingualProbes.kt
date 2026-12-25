@@ -98,16 +98,7 @@ internal fun MultilingualProbes(
         }
         Toggle("Automatic hyphenation", hyphenate, "line-hyphenation") { hyphenate = it }
         LabeledSlider("Maximum line panel width (dp)", panelWidth, 140f..600f, "line-panel-width") { panelWidth = it }
-    }) {
-        Text("Multilingual line layout", style = MaterialTheme.typography.titleMedium)
-        key(probe, policy, font?.sha256, previewContext) {
-            CompositionLocalProvider(LocalContext provides previewContext,
-                LocalConfiguration provides previewContext.resources.configuration, LocalDensity provides previewDensity) {
-                ComparisonProbes(probe, font, policy, icu.graphemes) { value ->
-                    measurements = measurements + (value.engine to value)
-                }
-            }
-        }
+    }, {
         if (compose != null && view != null) {
             val ranges = if (sameRanges) "match" else "differ"
             val scope = if (complete) "All line ranges" else "Measured line ranges (clipped)"
@@ -138,6 +129,16 @@ internal fun MultilingualProbes(
                     .setPrimaryClip(ClipData.newPlainText("Multilingual line report", report.toString(2)))
             }
         }) { Text("Copy line report") }
+    }) {
+        Text("Multilingual line layout", style = MaterialTheme.typography.titleMedium)
+        key(probe, policy, font?.sha256, previewContext) {
+            CompositionLocalProvider(LocalContext provides previewContext,
+                LocalConfiguration provides previewContext.resources.configuration, LocalDensity provides previewDensity) {
+                ComparisonProbes(probe, font, policy, icu.graphemes) { value ->
+                    measurements = measurements + (value.engine to value)
+                }
+            }
+        }
     }
 }
 

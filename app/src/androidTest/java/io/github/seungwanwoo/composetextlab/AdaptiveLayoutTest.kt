@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.DpSize
@@ -88,6 +89,32 @@ class AdaptiveLayoutTest {
         rule.onNodeWithTag("change-sample").performScrollTo().performClick()
         preview.assertIsDisplayed()
         assertEquals(tabletTop, bounds("live-preview").top, 1f)
+    }
+
+    @Test fun oversizedPreviewKeepsRoomForResultsOnACompactWindow() {
+        rule.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(DpSize(360.dp, 320.dp))) {
+                MaterialTheme {
+                    LabWorkspace(
+                        showSettings = true,
+                        settings = { repeat(20) { Text("Control ${it + 1}") } },
+                        details = {
+                            repeat(20) { Text("Result ${it + 1}") }
+                            Text("Final result", Modifier.testTag("last-result"))
+                        },
+                    ) {
+                        repeat(40) { Text("Large sample ${it + 1}") }
+                    }
+                }
+            }
+        }
+
+        val initial = bounds("pinned-preview")
+        rule.onNodeWithText("Results").performClick()
+        rule.onNodeWithTag("last-result").performScrollTo().assertIsDisplayed()
+        assertEquals(initial, bounds("pinned-preview"))
+        assertTrue(bounds("mobile-results").top > initial.bottom)
+        assertTrue(bounds("mobile-results").height > 0f)
     }
 
     private fun bounds(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
