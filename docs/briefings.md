@@ -5,13 +5,13 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-22"
+last_verified: "2026-12-26"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages"]
+keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
 related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication", "briefing-visuals"]
 ---
 
@@ -82,6 +82,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#35](https://github.com/seungwan-woo/compose-text-lab/issues/35) | [가로 배율과 줄바꿈](measurement.md#가로-배율과-줄바꿈) · [개념 실험](briefing-visuals.md#lab-text35) | 이슈 제출 원고 |
 | [#36](https://github.com/seungwan-woo/compose-text-lab/issues/36) | [문단 들여쓰기와 가용 폭](rich-text.md#문단-들여쓰기와-가용-폭) · [개념 실험](briefing-visuals.md#lab-text36) | 이슈 제출 원고 |
 | [#39](https://github.com/seungwan-woo/compose-text-lab/issues/39) | [TextDecoration과 Paint 렌더링 책임](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임) · [개념 실험](briefing-visuals.md#lab-text39) | 공개용 재구성 원고 · 전체 원문과 원본 위젯/SVG 미확보, 새 개념 모델 |
+| [#40](https://github.com/seungwan-woo/compose-text-lab/issues/40) | [기준선 이동과 크기](rich-text.md#위첨자와-아래첨자) · [첨자 실험](briefing-visuals.md#lab-text40) | 2026-12-26 오전 원고 · Kotlin 두 예제와 Mermaid 보존, 원본 위젯 미확보 · 재현 모델 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
 

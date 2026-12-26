@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-22"
+last_verified: "2026-12-26"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
 related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -115,8 +115,14 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 
 장식 마스크, 상위·하위 스타일 병합, 커스텀 선 클리핑, OEM 변경 계층을 조작한다. SVG는 합성 좌표 모델이며 결과를 텍스트로도 제공한다. 원본 위젯·SVG는 미확보이며 공개 원고의 재현 명세로 새로 만든 HTML 모델이다. 화면 낭독기를 위한 label과 live output을 제공하지만 Android 렌더링이나 TalkBack 실측은 아니다.
 
+## 위첨자와 아래첨자 실험
+
+[이동과 크기 조절](#lab-text40) · [예제와 문자열 비교](rich-text.md#위첨자와-아래첨자)
+
+2026-12-26 · #40의 재현 명세로 새로 만든 SVG와 조작 모델입니다. 원본 채팅 위젯은 확보하지 못했습니다. 본문 크기 × 크기 비율의 80%를 가상 ascent로 둡니다. 양수는 위로, 음수는 아래로 이동하며 프리셋은 실험용 값입니다. 글꼴 엔진의 측정값이나 AndroidX 상수값을 나타내지 않습니다.
+
 ## 원본과 검증 상태
 
-도식은 Issue에 남아 있는 공개 요약과 Mermaid를 바탕으로 재구성한 것입니다. 과거 브리핑의 원본 이미지, Draw.io 파일 및 인터랙티브 구현은 확보되지 않았습니다. #22의 세 회차도 전체 원문이 없어 [IME 정본](ime-composition.md)의 공개 근거와 별도로 추적합니다. 브라우저 조작 결과는 Android·One UI 실측, Kotlin 컴파일 결과 또는 OEM 구현의 증거로 사용하지 않습니다.
+도식은 Issue에 남아 있는 공개 요약과 Mermaid를 바탕으로 재구성한 것입니다. 과거 브리핑의 원본 이미지, Draw.io 파일 및 인터랙티브 구현은 확보되지 않았습니다. #22는 [25~27회 코드·도식 발췌](issue-22-briefing-recovery.md)를 확보했고 전체 본문과 원본 위젯은 미확보입니다. 브라우저 조작 결과는 Android·One UI 실측, Kotlin 컴파일 결과 또는 OEM 구현의 증거로 사용하지 않습니다.
 
 도식과 시뮬레이터는 일반 PR에서 검토합니다. 원고 자동화의 `docs/*.md` 제한이 적용되므로 Issue 본문에서 SVG나 JavaScript를 내려받아 실행하거나 게시하지 않습니다. [자료 전달과 발행](briefing-publication.md)

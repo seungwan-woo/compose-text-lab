@@ -70,9 +70,11 @@
       "status": "missing-original",
       "guides": [
         "ime-composition",
-        "text-input"
+        "text-input",
+        "issue-22-briefing-recovery"
       ],
-      "original": "issue-summary-only"
+      "original": "issue-summary-and-code-diagram-excerpts; full-text-and-widget-missing",
+      "source_sha256": "16efa1dfb11ca30f9af260fd5c6084cb10ca8f151d2cc5f79eb973b929a7a531"
     },
     {
       "number": 23,
@@ -163,6 +165,16 @@
       ],
       "original": "issue-draft; full-original-and-widget-svg-missing",
       "source_sha256": "8ec7789981ed19d3d98a998c5d6e23d564b4245f427332ae7824afabe1f80039"
+    },
+    {
+      "number": 40,
+      "status": "missing-original",
+      "guides": [
+        "rich-text",
+        "briefing-visuals"
+      ],
+      "original": "issue-draft-with-code-and-mermaid; original-widget-missing",
+      "source_sha256": "fb4acc34264a53ae8e61f93758a5bcb0aaf777de19c3ccc4ae178896eac6ad6d"
     }
   ]
 }

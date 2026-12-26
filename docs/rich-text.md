@@ -4,13 +4,13 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-22"
+last_verified: "2026-12-26"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "TextDecoration", "Paint flags"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "TextDecoration", "Paint flags", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
 related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
@@ -709,4 +709,165 @@ TextView 전용 정책은 기존 View APK에 조건부 반영되며 Compose에�
 - [AndroidTextPaint 고정 소스](https://android.googlesource.com/platform/frameworks/support/+/1200825284a60254ff72367f509bc65ff993edd1/compose/ui/ui-text/src/androidMain/kotlin/androidx/compose/ui/text/platform/AndroidTextPaint.android.kt) — 역사적 스냅샷
 
 접수된 원고는 공개용 재구성본이다. 전체 원문과 원본 UI 위젯·SVG는 미확보 상태다. 연결된 HTML 실험은 원고의 공개 재현 명세로 새로 만든 접근 가능한 개념 모델이며 원본 복원이거나 Android 실행 증거가 아니다.
+
+## 위첨자와 아래첨자
+
+숫자 2가 작아지는 효과와 기준선 이동을 따로 비교합니다. 먼저 글자 크기를 유지한 채 위치만 바꾸고 다음으로 크기를 줄입니다. 같은 배율도 글꼴의 ascent와 크기에 따라 실제 이동 거리가 달라질 수 있습니다. [기준선 실험](briefing-visuals.md#lab-text40)에서 두 변수를 바꿔 보세요.
+
+```mermaid
+flowchart TD
+    subgraph APK["Application APK"]
+        A["SpannableString"]
+        B["AnnotatedString"]
+        C["SpanStyle"]
+        D["Compose Paragraph policy"]
+        B --> C --> D
+    end
+
+    subgraph OS["Android Framework"]
+        E["TextView"]
+        F["SuperscriptSpan / SubscriptSpan"]
+        G["TextPaint / Font Metrics"]
+        H["Platform text layout"]
+        I["Text rendering"]
+        E --> F
+        F --> G
+        G --> H --> I
+    end
+
+    A --> E
+    D -. Android backend .-> G
+
+    classDef apk fill:#dbeafe,stroke:#2563eb
+    classDef view fill:#fee2e2,stroke:#dc2626
+    classDef shared fill:#dcfce7,stroke:#16a34a
+
+    class A,B,C,D apk
+    class E view
+    class F,G,H,I shared
+```
+
+그림은 논리적 책임을 나타냅니다. AndroidX가 어떤 플랫폼 Span을 호출하는지까지 검증한 호출 스택은 아닙니다. View 전용 변경은 그 경로를 거치는 기존 APK에만 영향을 줄 수 있습니다. APK에 포함된 Compose 정책을 고치려면 앱을 다시 빌드해야 합니다. 공통 글꼴·플랫폼 메트릭 변경은 실제로 공유하는 경로에서 양쪽에 영향을 줄 수 있습니다.
+
+|기능|View|Compose|
+|---|---|---|
+|위첨자/아래첨자|SuperscriptSpan / SubscriptSpan|BaselineShift.Superscript / Subscript|
+|사용자 이동량|MetricAffectingSpan, TextPaint.baselineShift|BaselineShift(multiplier)|
+|상대 크기|RelativeSizeSpan|SpanStyle.fontSize(em)|
+|절대 크기|AbsoluteSizeSpan|SpanStyle.fontSize(sp)|
+|부분 서식|SpannableString|AnnotatedString|
+|측정/그리기|updateMeasureState / updateDrawState|Paragraph 측정 및 그리기|
+|줄 baseline|Layout.getLineBaseline|TextLayoutResult.getLineBaseline|
+
+### 같은 숫자를 다른 위치에 그리기
+
+두 예제는 같은 문자열의 UTF-16 범위 [1, 2)와 [6, 7)에 원래 크기의 65%와 이동을 함께 지정합니다. Compose는 Activity의 setContent에서 BaselineShiftProbe()를 호출합니다.
+
+```kotlin
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun BaselineShiftProbe() {
+    val sample = buildAnnotatedString {
+        append("x")
+
+        withStyle(
+            SpanStyle(
+                fontSize = 0.65.em,
+                baselineShift = BaselineShift.Superscript
+            )
+        ) {
+            append("2")
+        }
+
+        append("   H")
+
+        withStyle(
+            SpanStyle(
+                fontSize = 0.65.em,
+                baselineShift = BaselineShift.Subscript
+            )
+        ) {
+            append("2")
+        }
+
+        append("O")
+    }
+
+    BasicText(
+        text = sample,
+        style = TextStyle(fontSize = 32.sp)
+    )
+}
+```
+
+View는 Activity의 setContentView(baselineShiftViewProbe(this))로 연결합니다.
+
+```kotlin
+import android.content.Context
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
+import android.text.style.SubscriptSpan
+import android.text.style.SuperscriptSpan
+import android.widget.TextView
+
+fun baselineShiftViewProbe(
+    context: Context
+): TextView {
+
+    val sample = SpannableString("x2   H2O")
+    val flags = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+
+    sample.setSpan(
+        RelativeSizeSpan(0.65f), 1, 2, flags
+    )
+    sample.setSpan(
+        SuperscriptSpan(), 1, 2, flags
+    )
+
+    sample.setSpan(
+        RelativeSizeSpan(0.65f), 6, 7, flags
+    )
+    sample.setSpan(
+        SubscriptSpan(), 6, 7, flags
+    )
+
+    return TextView(context).apply {
+        text = sample
+        textSize = 32f
+        includeFontPadding = false
+        setPadding(0, 0, 0, 0)
+    }
+}
+```
+
+### 문자열과 화면을 따로 검사하기
+
+| 입력 | 화면에서 의도한 표현 | 복사한 일반 텍스트와 검색 기준 |
+| --- | --- | --- |
+| x², H₂O | 첨자 문자 자체 | ²와 ₂의 코드 포인트 유지 여부 확인 |
+| x2, H2O + 범위 스타일 | 숫자 2를 위나 아래로 이동 | 서식을 제거한 뒤 일반 2인지 확인 |
+
+검색기의 정규화와 TalkBack 발화는 따로 기록합니다. [접근성 점검](text-accessibility.md)에서 선택 범위와 읽기 순서를 확인하고 수식이나 화학식의 의미가 음성으로도 전달되는지 들어 보세요.
+
+1. 기존 앱의 Rich Text 화면을 비교 출발점으로 삼고 위 예제는 별도 화면에 배치합니다. 같은 글꼴·굵기·부모 제약에서 두 쪽의 줄 높이와 글꼴 패딩 조건을 맞춥니다. 예제 자체가 동일한 픽셀 결과를 보장하지 않습니다.
+2. 50·65·80% 크기와 시스템 글자 크기 100·150·200%를 교차합니다. 한글·아랍어·이모지를 섞어 첫 줄 위와 마지막 줄 아래가 잘리는지 패딩을 켜고 끄며 확인합니다. [측정 가이드](measurement.md)의 줄 기준선과 실제 글리프 경계를 구분합니다.
+3. 선택 가능한 컨테이너와 선택을 허용한 TextView에서 복사·검색을 비교합니다. 같은 APK로 OTA 전후 시스템 글꼴을 바꾸며 OS와 글꼴, 줄 경계, 화면 캡처를 함께 남깁니다.
+
+### 버전과 근거
+
+- [BaselineShift](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/BaselineShift)의 Superscript와 Subscript는 1.0.0, 공개 multiplier 생성자는 1.2.0부터입니다. 이동 거리 공식은 `multiplier × (baseline − ascent)`입니다. [getLineBaseline](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult)은 줄의 기준선 위치를 제공합니다.
+- [SuperscriptSpan](https://developer.android.com/reference/android/text/style/SuperscriptSpan), [SubscriptSpan](https://developer.android.com/reference/android/text/style/SubscriptSpan), [RelativeSizeSpan](https://developer.android.com/reference/android/text/style/RelativeSizeSpan)은 API 1부터입니다.
+- 저장소 설정은 BOM 2025.12.00, compile/targetSdk 36, minSdk 26, AGP 8.13.2, Kotlin 2.2.21입니다. 기존 UI·Foundation 1.10.0 기록은 이번에 다시 해석하지 않았습니다. 별도 AGP 하한은 미확인입니다.
+
+2026-12-26 · [#40](https://github.com/seungwan-woo/compose-text-lab/issues/40)의 비교표·도식·예제와 공개 API를 대조했습니다. 기존 문서의 빌드·에뮬레이터 검증은 이 절에 적용되지 않습니다. 새 Kotlin 빌드, 단말·TalkBack·OEM 실측은 미실행입니다.
 
