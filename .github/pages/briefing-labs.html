@@ -134,11 +134,26 @@
     <path d="M10 95H210" stroke="currentColor" stroke-dasharray="4 4"/>
     <text data-base x="35" y="95" font-size="48">x</text>
     <text data-digit x="64.76" y="82.52" font-size="31.2">2</text>
-    <line data-offset x1="174" x2="174" y1="95" y2="82.52" stroke="currentColor" stroke-width="3"/>
+    <line data-script-offset x1="174" x2="174" y1="95" y2="82.52" stroke="currentColor" stroke-width="3"/>
   </svg>
   <output aria-live="polite">본문 48px · 첨자 31.2px · 기준선 위로 12.48px</output>
   <p>가상 ascent는 첨자 크기의 80%입니다. 프리셋 +0.5, −0.5, 0은 브라우저 예시이며 Android 실측값이 아닙니다.</p>
   <noscript>고정 그림에서 x와 m의 숫자는 위에, 물 분자식의 숫자는 아래에 있습니다. 계수 0이면 두 글자의 기준선이 같습니다.</noscript>
   <a href="../guide/rich-text.html#위첨자와-아래첨자">Kotlin 예제와 회귀 검사</a>
+</section>
+<section data-briefing-lab="text43" id="lab-text43">
+  <h3>마지막 줄에 얼마나 남을까요?</h3>
+  <svg viewBox="0 0 320 98" width="100%" role="img" aria-label="개념상 줄 길이. Simple은 140, 125, 138, 43이고 Balanced는 113, 111, 110, 112입니다.">
+    <g fill="currentColor"><text x="4" y="17">Simple</text><text x="166" y="17">Balanced</text></g>
+    <path stroke="currentColor" stroke-width="9" d="M4 32h140M4 50h125M4 68h138M4 86h43M166 32h113M166 50h111M166 68h110M166 86h112"/>
+  </svg>
+  <p>고정 도식에서 왼쪽은 마지막 줄이 짧고 오른쪽은 네 줄이 비슷합니다. 아래는 영문 단어와 공백으로 계산하는 별도 실험입니다. CJK 금칙이나 Android 실측을 나타내지 않습니다.</p>
+  <label>영문 문장 <input name="sentence" type="text" maxlength="300" value="Short lines can leave a very small last word alone"></label>
+  <label>최대 문자 수 <input name="width" type="range" min="12" max="50" value="25"><span>25</span></label>
+  <label>전략 <select name="strategy"><option>Simple</option><option>Balanced</option></select></label>
+  <output aria-live="polite"></output>
+  <ol data-lines style="overflow-wrap:anywhere"></ol>
+  <noscript>폭 12에서 one two three!는 한 줄에 들어가지 않습니다. Simple은 one two와 three!로 나눕니다.</noscript>
+  <a href="../guide/multilingual-lines.html#cjk-금칙-처리와-줄바꿈-전략">CJK 예제와 버전 조건</a>
 </section>
 </div>

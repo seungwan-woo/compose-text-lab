@@ -24,6 +24,50 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text43': {
+        const list = lab.querySelector('[data-lines]');
+        list.replaceChildren();
+        const words = control('sentence').value.trim().split(/\s+/);
+        const width = number('width');
+        if (!words[0] || words.some(word => word.length > width || /[^!-~]/.test(word))) {
+          output.textContent = '폭 이하 길이의 영문 단어를 공백으로 구분해 입력하세요.';
+          break;
+        }
+        const balanced = control('strategy').value === 'Balanced';
+        const cost = Array(words.length + 1).fill(Infinity);
+        const next = [];
+        cost[words.length] = 0;
+        // Include the final line in the cost. Simple takes the longest fitting prefix.
+        for (let i = words.length - 1; i >= 0; i--) {
+          let used = 0;
+          for (let j = i; j < words.length; j++) {
+            used += words[j].length + (j === i ? 0 : 1);
+            if (used > width) break;
+            const score = (width - used) ** 2 + cost[j + 1];
+            if (!balanced || score < cost[i]) {
+              cost[i] = score;
+              next[i] = j + 1;
+            }
+          }
+        }
+        let total = 0;
+        for (let i = 0; i < words.length; i = next[i]) {
+          const line = words.slice(i, next[i]).join(' ');
+          const row = document.createElement('li');
+          row.textContent = line + ' · ' + line.length + '자 ';
+          const bar = document.createElement('meter');
+          bar.max = width;
+          bar.value = line.length;
+          bar.setAttribute('aria-label', (list.childElementCount + 1) + '행 채움');
+          row.append(bar);
+          list.append(row);
+          total += line.length;
+        }
+        const count = list.childElementCount;
+        output.textContent = count + '줄 · 평균 채움률 ' +
+          (100 * total / (count * width)).toFixed(1) + '% · 여백 제곱합 ' + cost[0];
+        break;
+      }
       case 'text40': {
         const size = number('size');
         const script = size * number('ratio');
@@ -34,7 +78,7 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         digit.setAttribute('font-size', script);
         digit.setAttribute('x', 35 + size * 0.62);
         digit.setAttribute('y', y);
-        lab.querySelector('[data-offset]').setAttribute('y2', y);
+        lab.querySelector('[data-script-offset]').setAttribute('y2', y);
         const direction = offset > 0 ? '위로 +' : offset < 0 ? '아래로 −' : '같은 위치 ';
         output.textContent = '본문 ' + size + 'px · 첨자 ' + script.toFixed(2) +
           'px · 기준선 ' + direction + Math.abs(offset).toFixed(2) + 'px';

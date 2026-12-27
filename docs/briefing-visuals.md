@@ -5,14 +5,14 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-26"
+last_verified: "2026-12-27"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
-related: ["oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens"]
+related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
 # 브리핑 도식과 브라우저 실험
@@ -120,6 +120,12 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 [이동과 크기 조절](#lab-text40) · [예제와 문자열 비교](rich-text.md#위첨자와-아래첨자)
 
 2026-12-26 · #40의 재현 명세로 새로 만든 SVG와 조작 모델입니다. 원본 채팅 위젯은 확보하지 못했습니다. 본문 크기 × 크기 비율의 80%를 가상 ascent로 둡니다. 양수는 위로, 음수는 아래로 이동하며 프리셋은 실험용 값입니다. 글꼴 엔진의 측정값이나 AndroidX 상수값을 나타내지 않습니다.
+
+## 줄 길이와 금칙 처리
+
+[줄 채움 실험](#lab-text43) · [CJK 정책과 예제](multilingual-lines.md#cjk-금칙-처리와-줄바꿈-전략)
+
+2026-12-27 · #43의 공개 명세로 만든 개념 모델입니다. 공백으로 나뉜 영문 단어를 순서대로 채우는 Simple과 마지막 줄을 포함해 남는 칸의 제곱합을 최소화하는 Balanced를 비교하세요. 평균 채움률은 줄 안의 공백을 포함한 문자 수 합계를 전체 줄 수와 폭의 곱으로 나눈 값입니다. 실제 글리프 폭, 언어별 금칙과 Android 최적화는 모사하지 않습니다.
 
 ## 원본과 검증 상태
 

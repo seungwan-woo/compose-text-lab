@@ -66,7 +66,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verification": {
         "source": false,
         "build": false,
@@ -92,9 +92,14 @@
         "TextDecoration",
         "BaselineShift",
         "SuperscriptSpan",
-        "SubscriptSpan"
+        "SubscriptSpan",
+        "CJK",
+        "금칙",
+        "LineBreakConfig",
+        "Hyphens"
       ],
       "related": [
+        "multilingual-lines",
         "oem-compatibility",
         "measurement",
         "selection-toolbar",
@@ -115,7 +120,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verification": {
         "source": true,
         "build": false,
@@ -130,7 +135,11 @@
         "GitHub Pages",
         "BaselineShift",
         "SuperscriptSpan",
-        "SubscriptSpan"
+        "SubscriptSpan",
+        "CJK",
+        "금칙",
+        "LineBreakConfig",
+        "Hyphens"
       ],
       "related": [
         "measurement",
@@ -376,7 +385,7 @@
       "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
       "category": "line-breaking",
       "language": "ko",
-      "last_verified": null,
+      "last_verified": "2026-12-27",
       "verification": {
         "source": true,
         "build": true,
@@ -389,9 +398,14 @@
         "LineBreak",
         "Hyphenation",
         "BreakIterator",
-        "Unicode"
+        "Unicode",
+        "CJK",
+        "금칙",
+        "LineBreakConfig",
+        "Hyphens"
       ],
       "related": [
+        "briefing-visuals",
         "measurement",
         "text-input",
         "unicode-grapheme"
