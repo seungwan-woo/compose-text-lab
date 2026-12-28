@@ -194,6 +194,16 @@
       ],
       "original": "partial-issue-draft-sections-1-7; full-original-and-widget-missing",
       "source_sha256": "04b121a3df3f26d03349f5b828dc282f59922ad9c20f7ebe0da18243e4d72b39"
+    },
+    {
+      "number": 45,
+      "status": "missing-original",
+      "guides": [
+        "measurement",
+        "briefing-visuals"
+      ],
+      "original": "partial-issue-draft-sections-1-7; full-original-and-widget-missing",
+      "source_sha256": "99efb809d4e3ff7551a2526f420862029358f5369661fb171dabfc7878089fd6"
     }
   ]
 }

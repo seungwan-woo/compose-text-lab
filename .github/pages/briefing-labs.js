@@ -24,6 +24,28 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text45': {
+        const chars = Array.from(control('sample').value);
+        const width = number('width');
+        const mode = control('mode').value;
+        const extra = Math.max(0, chars.length - width);
+        let result = chars.join('');
+        if (extra && mode !== 'visible') {
+          if (mode === 'clip') {
+            result = chars.slice(0, width).join('');
+          } else {
+            const room = width - 1;
+            const left = mode === 'end' ? room : mode === 'start' ? 0 : Math.ceil(room / 2);
+            result = chars.slice(0, left).join('') + '…' +
+              chars.slice(chars.length - (room - left)).join('');
+          }
+        }
+        const boundary = lab.querySelector('[data-boundary]');
+        boundary.style.width = width + 'ch';
+        boundary.textContent = result;
+        output.textContent = '원본 ' + chars.length + '칸 · 초과 ' + extra + '칸 · 결과 ' + result;
+        break;
+      }
       case 'text43': {
         const list = lab.querySelector('[data-lines]');
         list.replaceChildren();

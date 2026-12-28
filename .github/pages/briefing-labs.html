@@ -156,4 +156,31 @@
   <noscript>폭 12에서 one two three!는 한 줄에 들어가지 않습니다. Simple은 one two와 three!로 나눕니다.</noscript>
   <a href="../guide/multilingual-lines.html#cjk-금칙-처리와-줄바꿈-전략">CJK 예제와 버전 조건</a>
 </section>
+<section id="lab-text45" data-briefing-lab="text45">
+  <h3>말줄임 위치와 표시 경계</h3>
+  <svg viewBox="0 0 320 136" width="100%" role="img" aria-label="15칸 예시. Clip은 앞 15칸만, End는 앞부분, Start는 뒷부분, Middle은 양 끝을 남깁니다. Visible은 점선 밖까지 이어집니다.">
+    <g font-family="monospace" font-size="14" fill="currentColor">
+      <text x="4" y="20">Clip</text><text x="90" y="20">Samsung One UI </text>
+      <text x="4" y="46">End</text><text x="90" y="46">Samsung One UI…</text>
+      <text x="4" y="72">Start</text><text x="90" y="72">…One UI Toolkit</text>
+      <text x="4" y="98">Middle</text><text x="90" y="98">Samsung…Toolkit</text>
+      <text x="4" y="124">Visible</text><text x="90" y="124">Samsung One UI Toolkit</text>
+    </g>
+    <path d="M217 3V133" stroke="currentColor" stroke-dasharray="4 3"/>
+  </svg>
+  <p>위 그림은 고정 예시입니다. 아래 점선은 선택한 폭을 나타냅니다. 코드 포인트 하나를 한 칸으로 세므로 실제 글리프 폭과 다르며 결합 문자가 나뉠 수 있습니다.</p>
+  <label>원본 문자열 <input name="sample" maxlength="100" value="Samsung One UI Toolkit"></label>
+  <label>표시 폭(칸) <input name="width" type="range" min="5" max="35" value="15"><span>15</span></label>
+  <label>표시 방식 <select name="mode">
+    <option value="clip">Clip · 자르기</option><option value="end" selected>End · 끝</option>
+    <option value="start">Start · 앞</option><option value="middle">Middle · 중간</option>
+    <option value="visible">Visible · 전체</option>
+  </select></label>
+  <div tabindex="0" role="region" aria-label="결과 가로 스크롤" style="min-width:0;overflow-x:auto">
+    <div data-boundary aria-hidden="true" style="width:15ch;border-right:2px dashed currentColor;font:16px monospace;white-space:pre;min-height:2em;line-height:2">Samsung One UI…</div>
+  </div>
+  <output aria-live="polite">원본 22칸 · 초과 7칸 · 결과 Samsung One UI…</output>
+  <noscript>고정 그림에서 앞과 중간을 생략하면 Toolkit이 남습니다.</noscript>
+  <a href="../guide/measurement.html#말줄임과-잘라내기">측정 코드와 다중 행 제약</a>
+</section>
 </div>
