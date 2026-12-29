@@ -5,14 +5,14 @@ summary: "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하
 category: measurement
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-19"
+last_verified: "2026-12-28"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer"]
-related: ["multilingual-lines", "rich-text", "effects-motion", "oem-compatibility", "validation"]
+keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis"]
+related: ["briefing-visuals", "multilingual-lines", "rich-text", "effects-motion", "oem-compatibility", "validation"]
 ---
 
 # 텍스트 측정과 기준선
@@ -499,3 +499,211 @@ TextView 전용 정책은 기존 View APK에 조건부 반영, Compose 스타일
 - https://developer.android.com/develop/ui/compose/graphics/draw/modifiers
 - https://android.googlesource.com/platform/frameworks/base/+/main/core/java/android/widget/TextView.java
 공식 API와 AOSP main 소스 확인. AndroidX 구현 소스, 최신 릴리스 번호, Kotlin 빌드, 에뮬레이터, 삼성 단말 미검증. 과거 미확보 원문 복원하지 않음.
+
+## 말줄임과 잘라내기
+
+한 줄짜리 파일 이름에서 확장자를 남기려면 중간 말줄임을 시험하세요. 먼저 영역 초과 여부와 말줄임표가 실제로 들어갔는지 따로 기록합니다. Clip은 텍스트가 잘려도 말줄임표를 넣지 않습니다. Visible은 부모가 그리기를 자르거나 이웃 요소가 겹치면 전체가 보이지 않을 수 있습니다.
+
+| 기능 | Compose | TextView |
+|---|---|---|
+| 끝부분 말줄임 | `TextOverflow.Ellipsis` | `TruncateAt.END` |
+| 앞부분 말줄임 | `TextOverflow.StartEllipsis` | `TruncateAt.START` |
+| 중간 말줄임 | `TextOverflow.MiddleEllipsis` | `TruncateAt.MIDDLE` |
+| 영역 잘림 | `TextOverflow.Clip` | Ellipsize 미설정 및 clipping |
+| 영역 밖 표시 | `TextOverflow.Visible` | 부모 clipping 등 별도 제어 |
+| 최대 줄 수 | `maxLines` | `setMaxLines()` |
+| 줄바꿈 금지 | `softWrap = false` | `setSingleLine(true)` 등 |
+| Marquee | `Modifier.basicMarquee()` | `TruncateAt.MARQUEE` |
+| Overflow 검사 | `hasVisualOverflow` | `Layout` 및 영역 검사 |
+| 말줄임 발생 검사 | `isLineEllipsized()` | `getEllipsisCount()` |
+| 말줄임 위치 | 직접 대응 API 제한 | `getEllipsisStart()` |
+
+Android에서 Compose의 `StartEllipsis`, `MiddleEllipsis`는 단일 행을 대상으로 지원되며, 다중 행에서는 Clip으로 대체됩니다. `TextView` 역시 두 줄 이상으로 maxLines를 지정하면 END와 MARQUEE만 지원합니다. 이 설정만으로 스크롤이 시작되지는 않습니다.
+
+**API 이름이 대응한다고 해서 실제 동작까지 동일하다는 의미는 아닙니다.** 특히 `softWrap = false`와 `setSingleLine(true)`는 개행 처리와 수평 스크롤 측면에서 차이가 있습니다.
+
+### APK와 OS의 책임
+
+```mermaid
+flowchart TD
+    subgraph APK["Application APK"]
+        A["Compose BasicText"]
+        B["Constraints / maxLines / softWrap"]
+        C["TextOverflow policy"]
+        D["AndroidParagraph / TextLayout"]
+        A --> B --> C --> D
+        M["basicMarquee modifier"]
+        A -.-> M
+    end
+
+    subgraph OS["Android OS"]
+        V["TextView"]
+        P["Ellipsize / maxLines policy"]
+        L["StaticLayout / BoringLayout"]
+        F["Font metrics / shaping"]
+        R["Canvas / rendering"]
+        V --> P --> L
+        L --> F --> R
+        T["TextView Marquee"]
+        V -.-> T
+    end
+
+    D -->|"플랫폼 및 버전별 경로"| L
+    M -.-> R
+    T -.-> R
+
+    classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+    classDef platform fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class A,B,C,D,M apk
+    class V,P,T view
+    class L,F,R platform
+```
+
+이 다이어그램은 논리적인 책임 분리를 표현합니다. AndroidX 및 AOSP 버전별 정확한 호출 스택은 이번 회차에서 소스 재검증을 완료하지 못했습니다.
+
+OEM이 TextView 기본값이나 Marquee 처리를 바꾸면 해당 경로를 이용하는 기존 View APK에 영향을 줄 수 있습니다. Compose 정책은 앱에 포함되므로 정책 변경에는 APK 갱신이 필요합니다. 공유 글꼴이나 플랫폼 측정이 달라지면 같은 APK에서도 양쪽 생략 위치가 달라질 수 있습니다.
+
+[다섯 가지 표시 방식 비교](briefing-visuals.md#lab-text45)에서 폭과 정책을 바꿔 보세요. [기존 앱의 Overflow 캡처](https://seungwan-woo.github.io/compose-text-lab/lab/index.html#overflow)는 Clip과 끝 말줄임 비교용입니다.
+
+### Compose 예제
+
+```kotlin
+import android.util.Log
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun OverflowSample() {
+    val content = "Samsung One UI Toolkit"
+
+    val modes = listOf(
+        TextOverflow.Clip,
+        TextOverflow.Ellipsis,
+        TextOverflow.StartEllipsis,
+        TextOverflow.MiddleEllipsis,
+        TextOverflow.Visible
+    )
+
+    Column {
+        modes.forEach { mode ->
+            BasicText(
+                text = content,
+                modifier = Modifier.width(140.dp),
+                style = TextStyle(fontSize = 18.sp),
+                maxLines = 1,
+                overflow = mode,
+                onTextLayout = { result ->
+                    Log.d(
+                        "ComposeOverflow",
+                        "mode=$mode " +
+                        "overflow=${result.hasVisualOverflow} " +
+                        "ellipsized=${result.isLineEllipsized(0)}"
+                    )
+                }
+            )
+        }
+    }
+}
+```
+
+### View 예제
+
+```kotlin
+import android.content.Context
+import android.text.TextUtils
+import android.widget.LinearLayout
+import android.widget.TextView
+import kotlin.math.roundToInt
+
+fun createOverflowSample(
+    context: Context
+): LinearLayout {
+
+    val container = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+    }
+
+    val widthPx = (
+        140 * context.resources.displayMetrics.density
+    ).roundToInt()
+
+    val modes = listOf(
+        null,
+        TextUtils.TruncateAt.END,
+        TextUtils.TruncateAt.START,
+        TextUtils.TruncateAt.MIDDLE
+    )
+
+    modes.forEach { mode ->
+        val label = TextView(context).apply {
+            text = "Samsung One UI Toolkit"
+            textSize = 18f
+            maxLines = 1
+            ellipsize = mode
+            includeFontPadding = false
+        }
+
+        container.addView(
+            label,
+            LinearLayout.LayoutParams(
+                widthPx,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
+
+        label.post {
+            label.layout?.let { result ->
+                if (result.lineCount > 0) {
+                    android.util.Log.d(
+                        "ViewOverflow",
+                        "mode=$mode " +
+                        "start=${result.getEllipsisStart(0)} " +
+                        "count=${result.getEllipsisCount(0)}"
+                    )
+                }
+            }
+        }
+    }
+
+    return container
+}
+```
+
+View 예제에는 `Visible`을 포함하지 않았습니다. TextView에서 부모의 clipping을 해제하는 것만으로 Compose의 `TextOverflow.Visible`과 동일한 동작이 보장되지는 않기 때문입니다.
+
+두 예제 모두 실제 Kotlin 빌드 및 실행은 미검증 상태입니다.
+
+### 버전과 검증 범위
+
+| 항목 | 조건 |
+|---|---|
+| Compose `Clip`, `Ellipsis` | UI 1.0.0 |
+| Compose `Visible` | UI 1.0.0 |
+| `StartEllipsis`, `MiddleEllipsis` | UI 1.8.0 |
+| 예제 의존성 후보 | `foundation:1.8.0` |
+| BOM 후보 | 2025.04.01 |
+| View `TextView.setEllipsize()` | API 1 |
+| View `TextUtils.TruncateAt` | API 1 |
+| compileSdk / AGP / Kotlin | AAR metadata 및 Compiler 조합 검증 필요 |
+
+최신 안정 버전 전체와 BOM의 정확한 매핑은 이번 회차에서 확정하지 않았습니다. 위 BOM은 적용 후보이며 검증된 빌드 환경으로 표시하지 않습니다.
+
+기존 앱 설정은 0.2.0, minSdk 26, compileSdk·targetSdk 36, Compose BOM 2025.12.00입니다. 위 두 예제의 새 빌드, 에뮬레이터 및 삼성 단말 검증은 미수행입니다.
+
+### 회귀 검사
+
+- 합성 문구로 140dp·18sp에서 시작해 실제 콘텐츠 폭, 글꼴, padding과 fontScale을 맞춥니다. View의 post 시점에 layout이 없다면 레이아웃 완료 후 읽습니다.
+- 폭을 늘려 모두 들어가는 경우와 줄여서 넘치는 경우를 비교합니다. View의 getEllipsisStart는 줄 시작 기준이므로 전체 오프셋은 getLineStart를 더해 구합니다. 생략 개수가 0이면 위치를 해석하지 않습니다.
+- maxLines를 1에서 2로 바꾸고 명시적 개행, RTL, 이모지, 큰 글꼴에서 앞·중간 말줄임의 대체 동작과 주변 요소 겹침을 점검합니다.
+
+2026-12-28 · [#45 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/45)의 1~7절을 통합했습니다. 8절 이후와 원본 위젯은 미확보입니다. Visible은 공식 API의 1.0.0 표기로 정정했습니다.
+
+[TextOverflow](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextOverflow) · [TextView](https://developer.android.com/reference/android/widget/TextView) · [Layout](https://developer.android.com/reference/android/text/Layout) · [TextUtils.TruncateAt](https://developer.android.com/reference/android/text/TextUtils.TruncateAt) · [TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult)

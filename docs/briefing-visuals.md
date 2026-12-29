@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-27"
+last_verified: "2026-12-28"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -126,6 +126,10 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 [줄 채움 실험](#lab-text43) · [CJK 정책과 예제](multilingual-lines.md#cjk-금칙-처리와-줄바꿈-전략)
 
 2026-12-27 · #43의 공개 명세로 만든 개념 모델입니다. 공백으로 나뉜 영문 단어를 순서대로 채우는 Simple과 마지막 줄을 포함해 남는 칸의 제곱합을 최소화하는 Balanced를 비교하세요. 평균 채움률은 줄 안의 공백을 포함한 문자 수 합계를 전체 줄 수와 폭의 곱으로 나눈 값입니다. 실제 글리프 폭, 언어별 금칙과 Android 최적화는 모사하지 않습니다.
+
+## 말줄임 위치 비교
+
+2026-12-28 · [표시 범위 실험](#lab-text45)에서 폭을 줄이고 파일 이름의 확장자가 보이는지 확인하세요. [두 툴킷의 측정 예제](measurement.md#말줄임과-잘라내기)와 달리 코드 포인트마다 한 칸을 배정합니다. #45 명세를 바탕으로 새로 만든 모델이며 결합 문자나 가족 이모지가 분리될 수 있습니다.
 
 ## 원본과 검증 상태
 
