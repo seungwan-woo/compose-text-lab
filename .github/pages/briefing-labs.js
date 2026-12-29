@@ -106,6 +106,31 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
           'px · 기준선 ' + direction + Math.abs(offset).toFixed(2) + 'px';
         break;
       }
+      case 'text47': {
+        const font = number('font');
+        const width = font * number('width');
+        const height = font * number('height');
+        const top = 100 - font * 0.8;
+        const bottom = 100 + font * 0.2;
+        const align = control('align').value;
+        const y = {
+          AboveBaseline: 100 - height, TextTop: top,
+          TextCenter: (top + bottom - height) / 2, TextBottom: bottom - height
+        }[align];
+        const set = (selector, attrs) => {
+          const node = lab.querySelector(selector);
+          for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+        };
+        set('[data-font-box]', {y: top, height: font});
+        set('[data-word]', {'font-size': font});
+        set('[data-badge]', {y, width, height});
+        set('[data-label]', {x: 164 + width / 2, y: y + height / 2,
+          'font-size': Math.min(12, width / 3, height * 0.8)});
+        output.textContent = align + ' · 폭 ' + width.toFixed(1) + 'px, 높이 ' +
+          height.toFixed(1) + 'px · 위 ' + y.toFixed(2) + 'px, 아래 ' +
+          (y + height).toFixed(2) + 'px';
+        break;
+      }
       case 'text33': {
         const need = a*b*0.65+2*c, reserved = Math.ceil(need);
         show([need,40,reserved], '필요 '+need.toFixed(1)+'px · 고정 40px '+(need>40?'넘침':'충분')+' · 동적 '+reserved+'px · 앞 텍스트 115px과 '+(reserved+115>d?'줄바꿈':'한 줄'));
