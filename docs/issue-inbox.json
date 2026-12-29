@@ -127,6 +127,16 @@
       "source_sha256": "858af2d10ab6af0bcfd46a257e7fb0129853a2840efa4cd52eaa671ddcfc7fc9"
     },
     {
+      "number": 47,
+      "status": "missing-original",
+      "guides": [
+        "rich-text",
+        "briefing-visuals"
+      ],
+      "original": "partial-through-compose-example; view-code-truncated; full-original-and-widget-missing",
+      "source_sha256": "f2ff18817c57108e14a2f64eaf9eca4bb76c145a9b4c983eb57e2fe086408b46"
+    },
+    {
       "number": 34,
       "status": "published",
       "guides": [

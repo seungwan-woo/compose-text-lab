@@ -78,6 +78,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#28](https://github.com/seungwan-woo/compose-text-lab/issues/28) | [다국어 줄 높이와 PerLine](measurement.md#다국어-줄-높이와-perline) · [줄 높이 실험](briefing-visuals.md#lab-perline) | 이슈 제출 원고 |
 | [#29](https://github.com/seungwan-woo/compose-text-lab/issues/29) | [인라인 링크 상태와 이벤트 계약](rich-text.md#인라인-링크-상태와-이벤트-계약) · [접근성 검증](text-accessibility.md#트리와-단말-검증-절차) · [링크 스타일 실험](briefing-visuals.md#lab-link-styles) | 이슈 제출 원고 |
 | [#33](https://github.com/seungwan-woo/compose-text-lab/issues/33) | [가변 배지와 예약 폭](rich-text.md#가변-배지와-예약-폭) · [개념 실험](briefing-visuals.md#lab-text33) | 이슈 제출 원고 |
+| [#47](https://github.com/seungwan-woo/compose-text-lab/issues/47) | [고정 배지와 수직 정렬](rich-text.md#고정-배지와-수직-정렬) · [정렬 실험](briefing-visuals.md#lab-text47) | 2026-12-29 오전 · #33 관련 후속. 6.1절까지 확인, View 원본 코드와 후반부 미확보 |
 | [#34](https://github.com/seungwan-woo/compose-text-lab/issues/34) | [문자 상자와 잉크 경계](measurement.md#문자-상자와-잉크-경계) · [개념 실험](briefing-visuals.md#lab-text34) | 이슈 제출 원고 |
 | [#35](https://github.com/seungwan-woo/compose-text-lab/issues/35) | [가로 배율과 줄바꿈](measurement.md#가로-배율과-줄바꿈) · [개념 실험](briefing-visuals.md#lab-text35) | 이슈 제출 원고 |
 | [#36](https://github.com/seungwan-woo/compose-text-lab/issues/36) | [문단 들여쓰기와 가용 폭](rich-text.md#문단-들여쓰기와-가용-폭) · [개념 실험](briefing-visuals.md#lab-text36) | 이슈 제출 원고 |

@@ -454,7 +454,7 @@
       "summary": "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다.",
       "category": "rich-text",
       "language": "ko",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-29",
       "verification": {
         "source": true,
         "build": true,
@@ -473,6 +473,9 @@
         "TextIndent",
         "LeadingMarginSpan",
         "가변 배지",
+        "고정 배지",
+        "PlaceholderVerticalAlign",
+        "TextCenter",
         "TextDecoration",
         "Paint flags",
         "BaselineShift",

@@ -4,13 +4,13 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-26"
+last_verified: "2026-12-29"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "TextDecoration", "Paint flags", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "고정 배지", "PlaceholderVerticalAlign", "TextCenter", "TextDecoration", "Paint flags", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
 related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
@@ -474,6 +474,158 @@ Lab BOM 2025.12.00, UI/Foundation 1.10.0(정본 기준), compileSdk/targetSdk 36
 - https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextMeasurer
 - https://developer.android.com/reference/android/text/style/ReplacementSpan
 검증: API 문서를 다시 조회했습니다. AndroidX/AOSP 구현 소스 대조, Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다. 신규 분석이며 이전 실측을 재사용하지 않습니다.
+
+## 고정 배지와 수직 정렬
+
+업데이트 문구에 NEW 배지를 넣을 때는 문단이 예약하는 공간과 배지 자체가 그려지는 크기를 따로 확인하세요. 아래 Compose 예제의 2.5em × 1.2em은 본문 크기에 비례합니다. 배경을 그리는 Box가 그 영역을 모두 채운다고 가정하면 안 됩니다.
+
+| 기능 | Compose | Android View |
+|---|---|---|
+| 인라인 콘텐츠 삽입 | `InlineTextContent` | `ReplacementSpan` |
+| 문자열 범위 연결 | `appendInlineContent()` | `Spannable.setSpan()` |
+| 영역 크기 지정 | `Placeholder` | `getSize()` |
+| 수직 정렬 | `PlaceholderVerticalAlign` | `FontMetricsInt`, draw 좌표 |
+| 이미지 삽입 | `Image` | `ImageSpan` |
+| Drawable 삽입 | Composable로 구현 | `DynamicDrawableSpan` |
+| 렌더링 | Composable의 Draw 단계 | `ReplacementSpan.draw()` |
+| 애니메이션 | Compose Animation API | Drawable·Canvas 및 invalidate |
+| 독립적인 입력 처리 | Modifier 활용 가능 | 별도 hit testing 필요 |
+| 접근성 | Semantics 및 대체 문자열 | Span·TextView 접근성 계약 |
+| 편집 가능한 Rich Text | 별도 설계 필요 | `Editable`과 Span 활용 가능 |
+
+특히 `ReplacementSpan`은 단순한 이미지 삽입 API가 아닙니다. 개발자가 직접 폭을 계산하고 FontMetrics를 조정하며 Canvas에 원하는 콘텐츠를 그릴 수 있습니다.
+
+반면 `InlineTextContent`는 일반적인 Compose UI 구성 방식을 재사용할 수 있지만, 텍스트 레이아웃에 예약할 영역의 크기를 먼저 결정해야 합니다.
+
+---
+
+```mermaid
+flowchart TD
+    subgraph APK["Application APK"]
+        A["BasicText"]
+        B["AnnotatedString"]
+        C["InlineTextContent"]
+        D["Placeholder"]
+        E["Inline Composable"]
+        F["Compose Layout / Draw"]
+
+        A --> B --> C
+        C --> D
+        C --> E --> F
+    end
+
+    subgraph OS["Android OS"]
+        V["TextView"]
+        S["Spannable"]
+        R["ReplacementSpan contract"]
+        G["getSize"]
+        H["draw"]
+        L["Platform Text Layout"]
+        K["Canvas / Rendering"]
+
+        V --> S --> R
+        R --> G --> L
+        R --> H --> K
+        L --> K
+    end
+
+    D -->|"AndroidX text layout bridge"| L
+    L -.->|"Placeholder geometry"| F
+    F --> K
+
+    classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+    classDef platform fill:#dcfce7,stroke:#16a34a,color:#052e16
+
+    class A,B,C,D,E,F apk
+    class V,S,R,G,H view
+    class L,K platform
+```
+
+이 도식은 논리적 책임과 배포 경계를 표현합니다. `ReplacementSpan`의 구체적인 구현 클래스는 앱 APK에 존재할 수도 있으며, AndroidX 내부에서도 플랫폼 Span을 활용할 수 있습니다. 모든 Span이 View 전용이라는 의미는 아닙니다.
+
+### 기준선과 앞 글자 비교
+
+[정렬 실험](briefing-visuals.md#lab-text47)에서 배지 높이를 고정하고 기준을 바꿔 보세요. AboveBaseline은 배지 아래를 기준선에 붙입니다. TextTop, TextCenter, TextBottom은 각각 앞 글자의 위, 중앙, 아래에 맞춥니다. 서로 다른 크기의 글자가 섞인 줄에서는 줄 전체를 기준으로 삼는 Center와 TextCenter가 다를 수 있습니다.
+
+### Compose 고정 배지 예제
+
+```kotlin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun InlineBadgeSample() {
+    val content = buildAnnotatedString {
+        append("Software update ")
+        appendInlineContent(
+            id = "badge",
+            alternateText = "NEW"
+        )
+        append(" available")
+    }
+
+    val inlineContent = mapOf(
+        "badge" to InlineTextContent(
+            placeholder = Placeholder(
+                width = 2.5.em,
+                height = 1.2.em,
+                placeholderVerticalAlign =
+                    PlaceholderVerticalAlign.TextCenter
+            )
+        ) {
+            Box(
+                modifier = Modifier.background(
+                    color = Color(0xFF1565C0),
+                    shape = RoundedCornerShape(4.dp)
+                ),
+                contentAlignment = Alignment.Center
+            ) {
+                BasicText(
+                    text = "NEW",
+                    style = TextStyle(
+                        color = Color.White,
+                        fontSize = 10.sp
+                    )
+                )
+            }
+        }
+    )
+
+    BasicText(
+        text = content,
+        style = TextStyle(fontSize = 18.sp),
+        inlineContent = inlineContent
+    )
+}
+```
+
+### View 비교와 적용 범위
+
+[기존 #33의 View Kotlin 예제](#view-probe)는 getSize에서 예약 폭과 줄 메트릭을 제공하고 draw에서 기준선에 맞춰 그립니다. #47의 View 원문은 클래스 선언 도중 끊겨 싣지 않았습니다. 두 예제는 서로 다른 폭 정책을 보여 주므로 픽셀 일치 기준으로 쓰지 마세요.
+
+- Rich Text 실험에서 본문 글꼴과 폭을 고정한 뒤 배지 높이와 fontScale을 각각 바꿉니다. Compose의 placeholderRects와 View의 draw 좌표를 같은 줄 기준선에 맞춰 비교합니다. 큰 글자와 RTL에서 잘림, 줄 높이, 대체 문자열과 TalkBack 중복 낭독을 확인합니다.
+- OEM의 TextView 변경은 해당 경로를 쓰는 기존 앱에 영향을 줄 수 있습니다. 앱에 포함된 사용자 정의 Span과 Compose의 예약 크기 정책은 앱 갱신이 필요하고, 공유 글꼴 변경은 양쪽 측정에 영향을 줄 수 있습니다.
+- InlineTextContent·Placeholder·PlaceholderVerticalAlign은 1.0.0, ReplacementSpan은 API 1부터 제공됩니다. 기존 앱의 BOM 2025.12.00과 compileSdk 36은 위 예제의 빌드 근거가 아닙니다. 신규 예제 컴파일과 에뮬레이터·삼성 단말 실행은 미검증입니다.
+
+2026-12-29 · [#47 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/47)에서 6.1절까지 확인했습니다. 12월 28일 오후 별도 원문과 이번 회차 후반부는 미확보입니다.
+
+[InlineTextContent](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/InlineTextContent) · [Placeholder](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/Placeholder) · [PlaceholderVerticalAlign](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/PlaceholderVerticalAlign) · [ReplacementSpan](https://developer.android.com/reference/android/text/style/ReplacementSpan)
 
 ## 문단 들여쓰기와 가용 폭
 
