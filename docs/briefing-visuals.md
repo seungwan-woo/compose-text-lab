@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-28"
+last_verified: "2026-12-30"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -132,6 +132,12 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 ## 말줄임 위치 비교
 
 2026-12-28 · [표시 범위 실험](#lab-text45)에서 폭을 줄이고 파일 이름의 확장자가 보이는지 확인하세요. [두 툴킷의 측정 예제](measurement.md#말줄임과-잘라내기)와 달리 코드 포인트마다 한 칸을 배정합니다. #45 명세를 바탕으로 새로 만든 모델이며 결합 문자나 가족 이모지가 분리될 수 있습니다.
+
+## 한 줄 라벨 실험
+
+2026-12-30 · [#49 자동 축소 실험](#lab-text49) · [두 Kotlin 예제](text-autosize.md#한-줄-라벨과-최소-가독성)
+
+기존 #20 실험과 별도로 #49의 선형 계산식을 사용합니다. 폭을 코드 포인트 수 × 0.52 × 배율로 나누고 내린 값을 허용 범위로 제한합니다. 빈 문자열이거나 자동 축소를 끄면 최대 크기를 선택합니다. 초기값은 예제에 맞춰 정했습니다. 실제 글리프 폭, 높이 제약, Android 14의 비선형 변환을 모사하지 않습니다.
 
 ## 원본과 검증 상태
 

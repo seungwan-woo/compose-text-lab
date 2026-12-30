@@ -133,7 +133,7 @@
         "rich-text",
         "briefing-visuals"
       ],
-      "original": "partial-through-compose-example; view-code-truncated; full-original-and-widget-missing",
+      "original": "issue-through-compose; view-method-excerpts; draw-incomplete; full-original-and-widget-missing",
       "source_sha256": "f2ff18817c57108e14a2f64eaf9eca4bb76c145a9b4c983eb57e2fe086408b46"
     },
     {
@@ -202,7 +202,7 @@
         "multilingual-lines",
         "briefing-visuals"
       ],
-      "original": "partial-issue-draft-sections-1-7; full-original-and-widget-missing",
+      "original": "issue-sections-1-7; sections-8-9-excerpts; full-original-and-widget-missing",
       "source_sha256": "04b121a3df3f26d03349f5b828dc282f59922ad9c20f7ebe0da18243e4d72b39"
     },
     {
@@ -212,8 +212,18 @@
         "measurement",
         "briefing-visuals"
       ],
-      "original": "partial-issue-draft-sections-1-7; full-original-and-widget-missing",
+      "original": "issue-sections-1-7; sections-8-9-excerpts; full-original-and-widget-missing",
       "source_sha256": "99efb809d4e3ff7551a2526f420862029358f5369661fb171dabfc7878089fd6"
+    },
+    {
+      "number": 49,
+      "status": "missing-original",
+      "guides": [
+        "text-autosize",
+        "briefing-visuals"
+      ],
+      "original": "partial-transcript; code-and-mermaid; full-original-and-widget-missing",
+      "source_sha256": "93f5c15c5aa1d3fecbb82893bfbdd1c33f196deabfe4a85114914af69e95a11d"
     }
   ]
 }

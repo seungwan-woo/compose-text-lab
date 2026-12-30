@@ -4,13 +4,13 @@ title: "AnnotatedString vs Spannable"
 summary: "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다."
 category: rich-text
 language: ko
-last_verified: "2026-12-29"
+last_verified: "2026-12-30"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "고정 배지", "PlaceholderVerticalAlign", "TextCenter", "TextDecoration", "Paint flags", "BaselineShift", "SuperscriptSpan", "SubscriptSpan"]
+keywords: ["AnnotatedString", "Spannable", "LinkAnnotation", "InlineTextContent", "ReplacementSpan", "TextLinkStyles", "LinkMovementMethod", "ClickableSpan", "TextIndent", "LeadingMarginSpan", "가변 배지", "고정 배지", "PlaceholderVerticalAlign", "TextCenter", "TextDecoration", "Paint flags", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "createInlineBadgeTextView"]
 related: ["measurement", "selection-toolbar", "text-accessibility"]
 ---
 
@@ -617,13 +617,45 @@ fun InlineBadgeSample() {
 
 ### View 비교와 적용 범위
 
-[기존 #33의 View Kotlin 예제](#view-probe)는 getSize에서 예약 폭과 줄 메트릭을 제공하고 draw에서 기준선에 맞춰 그립니다. #47의 View 원문은 클래스 선언 도중 끊겨 싣지 않았습니다. 두 예제는 서로 다른 폭 정책을 보여 주므로 픽셀 일치 기준으로 쓰지 마세요.
+[기존 #33의 View Kotlin 예제](#view-probe)는 getSize에서 예약 폭과 줄 메트릭을 제공하고 draw에서 기준선에 맞춰 그립니다. #47은 폭을 본문 크기의 2.5배로 고정합니다. #33과 이름이 같은 BadgeSpan은 별도 파일과 패키지로 구분하세요.
+
+2026-12-30 · #47의 6.2절에서 확인한 두 코드 발췌입니다. 첫 블록은 ReplacementSpan 하위 클래스 내부의 메서드이고 두 번째는 그 클래스의 호출부입니다. draw 후반은 확보하지 못해 독립 실행할 수 없습니다.
+
+```kotlin
+override fun getSize(
+    paint: Paint,
+    text: CharSequence,
+    start: Int,
+    end: Int,
+    fm: Paint.FontMetricsInt?
+): Int {
+    return ceil(paint.textSize * 2.5f).toInt()
+}
+```
+
+```kotlin
+fun createInlineBadgeTextView(context: Context): TextView {
+    val content = "Software update NEW available"
+    val start = content.indexOf("NEW")
+    val spannable = SpannableString(content).apply {
+        setSpan(BadgeSpan(), start, start + 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    return TextView(context).apply {
+        textSize = 18f
+        text = spannable
+    }
+}
+```
+
+확인한 draw 앞부분은 본문 크기 1배 높이의 배경을 글꼴 ascent와 descent의 중앙에 맞춥니다. getSize는 폭을 올림하고 fm을 갱신하지 않습니다. Compose 예제의 예약 높이 1.2em과 View 배경 높이는 서로 다른 값입니다. [ReplacementSpan](https://developer.android.com/reference/android/text/style/ReplacementSpan) · [Canvas](https://developer.android.com/reference/android/graphics/Canvas)
+
+후속 원고에서는 배지와 상태 애니메이션에 인라인 UI를 사용하되 문장 전체를 글자별로 분할할 때는 별도 검증을 권합니다. 아랍어 연결과 합자, 양방향 순서, 이모지 묶음, 선택·편집 동작을 확인하세요.
 
 - Rich Text 실험에서 본문 글꼴과 폭을 고정한 뒤 배지 높이와 fontScale을 각각 바꿉니다. Compose의 placeholderRects와 View의 draw 좌표를 같은 줄 기준선에 맞춰 비교합니다. 큰 글자와 RTL에서 잘림, 줄 높이, 대체 문자열과 TalkBack 중복 낭독을 확인합니다.
 - OEM의 TextView 변경은 해당 경로를 쓰는 기존 앱에 영향을 줄 수 있습니다. 앱에 포함된 사용자 정의 Span과 Compose의 예약 크기 정책은 앱 갱신이 필요하고, 공유 글꼴 변경은 양쪽 측정에 영향을 줄 수 있습니다.
 - InlineTextContent·Placeholder·PlaceholderVerticalAlign은 1.0.0, ReplacementSpan은 API 1부터 제공됩니다. 기존 앱의 BOM 2025.12.00과 compileSdk 36은 위 예제의 빌드 근거가 아닙니다. 신규 예제 컴파일과 에뮬레이터·삼성 단말 실행은 미검증입니다.
 
-2026-12-29 · [#47 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/47)에서 6.1절까지 확인했습니다. 12월 28일 오후 별도 원문과 이번 회차 후반부는 미확보입니다.
+2026-12-29 · [#47 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/47)에서 6.1절까지 확인했습니다. 12월 28일 오후 별도 원문과 이번 회차 전체 원문은 미확보입니다.
 
 [InlineTextContent](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/InlineTextContent) · [Placeholder](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/Placeholder) · [PlaceholderVerticalAlign](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/PlaceholderVerticalAlign) · [ReplacementSpan](https://developer.android.com/reference/android/text/style/ReplacementSpan)
 

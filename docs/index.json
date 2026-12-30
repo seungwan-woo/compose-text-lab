@@ -66,7 +66,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": false,
         "build": false,
@@ -100,7 +100,8 @@
         "TextOverflow",
         "말줄임",
         "Ellipsize",
-        "MiddleEllipsis"
+        "MiddleEllipsis",
+        "최소 가독성"
       ],
       "related": [
         "multilingual-lines",
@@ -124,7 +125,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": true,
         "build": false,
@@ -147,7 +148,8 @@
         "TextOverflow",
         "말줄임",
         "Ellipsize",
-        "MiddleEllipsis"
+        "MiddleEllipsis",
+        "AutoSize"
       ],
       "related": [
         "measurement",
@@ -352,7 +354,7 @@
       "category": "measurement",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": true,
         "build": false,
@@ -379,7 +381,8 @@
         "TextOverflow",
         "말줄임",
         "Ellipsize",
-        "MiddleEllipsis"
+        "MiddleEllipsis",
+        "didOverflowHeight"
       ],
       "related": [
         "briefing-visuals",
@@ -398,7 +401,7 @@
       "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
       "category": "line-breaking",
       "language": "ko",
-      "last_verified": "2026-12-27",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": true,
         "build": true,
@@ -415,7 +418,8 @@
         "CJK",
         "금칙",
         "LineBreakConfig",
-        "Hyphens"
+        "Hyphens",
+        "줄바꿈 정책"
       ],
       "related": [
         "briefing-visuals",
@@ -467,7 +471,7 @@
       "summary": "스타일 범위, 링크, 인라인 콘텐츠의 Compose와 View API 및 검증 범위를 비교합니다.",
       "category": "rich-text",
       "language": "ko",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": true,
         "build": true,
@@ -493,7 +497,8 @@
         "Paint flags",
         "BaselineShift",
         "SuperscriptSpan",
-        "SubscriptSpan"
+        "SubscriptSpan",
+        "createInlineBadgeTextView"
       ],
       "related": [
         "measurement",
@@ -574,7 +579,7 @@
       "category": "fontscale",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-30",
       "verification": {
         "source": true,
         "build": false,
@@ -588,9 +593,11 @@
         "fontScale",
         "nonlinear font scaling",
         "TypedValue",
-        "접근성"
+        "접근성",
+        "최소 가독성"
       ],
       "related": [
+        "briefing-visuals",
         "measurement",
         "text-performance",
         "oem-compatibility"
