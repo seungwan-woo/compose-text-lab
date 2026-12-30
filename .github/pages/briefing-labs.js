@@ -197,6 +197,24 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         output.textContent = views[control('tree').value];
         break;
       }
+      case 'text49': {
+        const min = number('min');
+        const maxInput = control('max');
+        maxInput.min = min + 1;
+        maxInput.nextElementSibling.textContent = maxInput.value;
+        const max = number('max');
+        const width = number('width');
+        const unit = Array.from(control('label').value).length * 0.52 * number('scale');
+        const size = control('auto').checked && unit > 0
+          ? Math.min(max, Math.max(min, Math.floor(width / unit))) : max;
+        const need = unit * size;
+        const factor = 240 / Math.max(width, need);
+        lab.querySelector('[data-space]').setAttribute('width', width * factor);
+        lab.querySelector('[data-need]').setAttribute('width', need * factor);
+        output.textContent = '선택 ' + size + 'sp · 가용 ' + width + ' · 필요 ' +
+          need.toFixed(2) + ' · 초과 ' + Math.max(0, need - width).toFixed(2);
+        break;
+      }
       case 'autosize': {
         const width = number('width');
         const scale = number('scale');

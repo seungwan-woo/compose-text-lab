@@ -5,14 +5,14 @@ summary: "AutoSize의 크기 후보 탐색과 시스템 접근성 배율의 SP �
 category: fontscale
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-09"
+last_verified: "2026-12-30"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextAutoSize", "StepBased", "TextView", "fontScale", "nonlinear font scaling", "TypedValue", "접근성"]
-related: ["measurement", "text-performance", "oem-compatibility"]
+keywords: ["TextAutoSize", "StepBased", "TextView", "fontScale", "nonlinear font scaling", "TypedValue", "접근성", "최소 가독성"]
+related: ["briefing-visuals", "measurement", "text-performance", "oem-compatibility"]
 ---
 
 # Text AutoSize와 Android 14 비선형 글자 크기
@@ -109,3 +109,116 @@ fun viewAutoSizeProbe(context: Context): TextView = TextView(context).apply {
 ## 브리핑 시각 자료
 
 [공개 이관 원고 #20](https://github.com/seungwan-woo/compose-text-lab/issues/20) · [편집용 Draw.io](visuals/issue-20.drawio) · [도식과 브라우저 실험 모음](briefing-visuals.md)
+
+## 한 줄 라벨과 최소 가독성
+
+본문과 접근성 안내문은 사용자 글자 크기를 우선하고 줄바꿈과 영역 확장을 허용합니다. 버튼은 영역을 먼저 늘리고 배지·타이머·제한된 Wear OS 영역은 최소 가독성을 보장할 수 있을 때만 자동 축소를 검토합니다. 입력 필드는 크기 유지와 스크롤을 우선합니다.
+
+```mermaid
+flowchart TD
+subgraph APK["Application APK"]
+A["Compose BasicText"]
+B["Layout Constraints"]
+C["TextAutoSize Policy"]
+D["Candidate Font Size"]
+E["AndroidX Text Measurement"]
+A --> B --> C --> D --> E
+E -->|"재측정 필요"| C
+X["AppCompat AutoSize"]
+end
+subgraph OS["Android OS"]
+V["TextView"]
+P["Platform AutoSize Policy"]
+L["Platform Text Layout"]
+F["Font Metrics / Shaping"]
+R["Canvas / Rendering"]
+V --> P --> L
+L --> F --> R
+end
+E --> L
+X -.->|"버전별 호환 경로"| V
+X -.-> L
+classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+class A,B,C,D,E,X apk
+class V,P view
+class L,F,R shared
+```
+
+도식은 정책의 소속을 설명합니다. AppCompat의 실제 위임 경로는 버전별로 확인해야 합니다. OEM이 TextView의 후보 탐색을 바꾸더라도 기존 BasicText가 같은 정책을 쓰게 되지는 않습니다.
+
+### 180dp 라벨 비교
+
+| 조건 | Compose | View |
+| --- | --- | --- |
+| 사용 공간 | 180dp × 48dp | 부모가 동일 크기로 배치 |
+| 후보 | StepBased 12~24sp, 1sp 간격 | API 26 이상에서 같은 범위, 그 미만은 예제의 24sp 유지 |
+| 결과 | 선택 크기와 시각적 초과 여부 | 실제 px와 줄 수 |
+
+아래 코드는 별도 파일에서 비교하세요. 두 로그만으로 말줄임 여부를 단정하지 말고 위 표의 줄별 검사도 함께 수행합니다. View에서 post 시점에 layout이 없으면 배치가 끝난 뒤 다시 읽습니다.
+
+```kotlin
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun AutoSizeTextSample() {
+    BasicText(
+        text = "Software update available",
+        modifier = Modifier.size(width = 180.dp, height = 48.dp),
+        style = TextStyle(fontSize = 24.sp),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(
+            minFontSize = 12.sp, maxFontSize = 24.sp, stepSize = 1.sp
+        ),
+        onTextLayout = { result ->
+            android.util.Log.d(
+                "ComposeAutoSize",
+                "fontSize=${result.layoutInput.style.fontSize}, " +
+                    "overflow=${result.hasVisualOverflow}"
+            )
+        }
+    )
+}
+```
+
+```kotlin
+import android.content.Context
+import android.os.Build
+import android.util.TypedValue
+import android.widget.TextView
+import android.text.TextUtils
+
+fun createAutoSizeTextView(context: Context): TextView {
+    return TextView(context).apply {
+        text = "Software update available"
+        textSize = 24f
+        maxLines = 1
+        ellipsize = TextUtils.TruncateAt.END
+        if (Build.VERSION.SDK_INT >= 26) {
+            setAutoSizeTextTypeUniformWithConfiguration(
+                12, 24, 1, TypedValue.COMPLEX_UNIT_SP
+            )
+        }
+        post {
+            android.util.Log.d(
+                "ViewAutoSize",
+                "textSizePx=$textSize, " + "lineCount=${layout?.lineCount}"
+            )
+        }
+    }
+}
+```
+
+[최소 글자 크기 실험](briefing-visuals.md#lab-text49)에서 배율을 올리며 선택 크기와 초과 폭을 확인하세요. 최소 크기에서도 넘치면 문구를 줄이거나 공간을 확장하는 경우와 비교합니다. 실제 단말에서는 180dp의 콘텐츠 영역과 패딩을 맞춘 뒤 배율별 px와 말줄임을 기록하세요.
+
+2026-12-30 · [12월 29일 오후 #49 발췌](https://github.com/seungwan-woo/compose-text-lab/issues/49)를 추가했습니다. [TextAutoSize](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/TextAutoSize)는 1.8.0, 현재 StepBased 시그니처는 1.10.0, [TextView 자동 크기 설정](https://developer.android.com/reference/android/widget/TextView#setAutoSizeTextTypeUniformWithConfiguration(int,int,int,int))은 API 26부터입니다. 기존 Lab의 BOM 2025.12.00과 별개로 이 예제는 컴파일·에뮬레이터·삼성 단말 미검증입니다.

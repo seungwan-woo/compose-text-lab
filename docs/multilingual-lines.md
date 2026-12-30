@@ -4,13 +4,13 @@ title: "ICU · BiDi · 다국어 줄바꿈"
 summary: "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다."
 category: line-breaking
 language: ko
-last_verified: "2026-12-27"
+last_verified: "2026-12-30"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode", "CJK", "금칙", "LineBreakConfig", "Hyphens"]
+keywords: ["ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode", "CJK", "금칙", "LineBreakConfig", "Hyphens", "줄바꿈 정책"]
 related: ["briefing-visuals", "measurement", "text-input", "unicode-grapheme"]
 ---
 
@@ -215,4 +215,18 @@ fun createCjkTextView(context: Context): TextView {
 | View | 전략과 하이픈 빈도 API 23, 금칙과 구문 설정 API 33. View 예제 컴파일에는 compileSdk 33 이상 필요 |
 | 기존 실험 앱 | 앱 0.2.0, minSdk 26, compileSdk와 targetSdk 36, Compose BOM 2025.12.00. 상단의 빌드·에뮬레이터 상태는 기존 앱에 한정 |
 
-2026-12-27 · [#43 공개 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/43)의 1~7절을 반영했습니다. 8절 이후와 원본 위젯은 미확보입니다. [단락 스타일](https://developer.android.com/develop/ui/compose/text/style-paragraph), [LineBreak](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/LineBreak), [TextView](https://developer.android.com/reference/android/widget/TextView), [LineBreakConfig](https://developer.android.com/reference/android/graphics/text/LineBreakConfig)를 확인했습니다. 신규 Kotlin 예제의 컴파일, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다.
+2026-12-27 · [#43 공개 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/43)의 1~7절을 반영했습니다. 전체 원문과 원본 위젯은 미확보입니다. [단락 스타일](https://developer.android.com/develop/ui/compose/text/style-paragraph), [LineBreak](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/LineBreak), [TextView](https://developer.android.com/reference/android/widget/TextView), [LineBreakConfig](https://developer.android.com/reference/android/graphics/text/LineBreakConfig)를 확인했습니다. 신규 Kotlin 예제의 컴파일, 에뮬레이터 및 삼성 단말 검증은 수행하지 않았습니다.
+
+### 기존 APK에서 달라지는 줄바꿈
+
+2026-12-30 · #43의 8·9절 발췌를 추가했습니다. 제목과 본문을 비교할 때 Typography에 언어 태그, LineBreak, Hyphens를 함께 기록하세요. 같은 폰트 크기와 줄 높이만으로 줄 끝 위치를 재현하기 어렵습니다.
+
+| 변경 위치 | 기존 View 앱 | 기존 Compose 앱 |
+| --- | --- | --- |
+| TextView 기본 전략과 전용 금칙 처리 | 기본값·해당 경로 사용 시 영향 | BasicText에 직접 전파되지 않음 |
+| 공유 ICU 데이터와 플랫폼 줄바꿈 엔진 | 언어와 호출 경로에 따라 영향 | 같은 경로를 쓰면 영향 |
+| 앱에 포함된 AndroidX와 공통 Compose 타이포그래피 | 일반 TextView에는 직접 영향 없음 | 정책을 바꾼 라이브러리로 앱 갱신 필요 |
+
+같은 APK로 OS만 바꾼 결과와 같은 OS에서 앱만 갱신한 결과를 분리합니다. [단락 스타일](https://developer.android.com/develop/ui/compose/text/style-paragraph) · [플랫폼 금칙 설정](https://developer.android.com/reference/android/graphics/text/LineBreakConfig)
+
+회귀 검사에서는 줄별 시작·끝 오프셋과 폭, 전체 줄 수, 말줄임 여부를 함께 저장하세요. 편집 중에는 이미 입력한 줄 중 다시 배치된 줄 수를 세고, 같은 기기에서 레이아웃 시간의 중앙값과 95백분위수를 비교합니다. 아직 실측한 수치는 없습니다.

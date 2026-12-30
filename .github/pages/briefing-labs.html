@@ -202,4 +202,22 @@
   <noscript>고정 그림에서 앞과 중간을 생략하면 Toolkit이 남습니다.</noscript>
   <a href="../guide/measurement.html#말줄임과-잘라내기">측정 코드와 다중 행 제약</a>
 </section>
+<section id="lab-text49" data-briefing-lab="text49">
+  <h3>한 줄 라벨이 최소 크기에서도 넘칠까요?</h3>
+  <label>문구 <input name="label" maxlength="100" value="Software update available"></label>
+  <label>폭(dp) <input type="range" name="width" min="100" max="320" step="5" value="180"><span>180</span></label>
+  <label>최소(sp) <input type="range" name="min" min="8" max="20" value="12"><span>12</span></label>
+  <label>최대(sp) <input type="range" name="max" min="13" max="36" value="24"><span>24</span></label>
+  <label>배율 <input type="range" name="scale" min="1" max="2" step="0.1" value="1"><span>1</span></label>
+  <label><input type="checkbox" name="auto" checked>자동 축소</label>
+  <svg viewBox="0 0 300 76" width="100%" role="img" aria-label="위 막대는 가용 폭, 아래 막대는 필요한 폭입니다. 수치는 결과에 표시합니다.">
+    <g fill="currentColor"><text x="0" y="23">가용</text><text x="0" y="59">필요</text>
+    <rect data-space x="50" y="10" width="240" height="14"/>
+    <rect data-need x="50" y="46" width="225.33" height="14" opacity=".7"/></g>
+  </svg>
+  <output aria-live="polite">선택 13sp · 가용 180 · 필요 169 · 초과 0</output>
+  <p>코드 포인트당 0.52em, 밀도 1인 선형 모델입니다. 실제 글꼴 및 시스템의 비선형 배율과 다릅니다.</p>
+  <noscript>기본 예제에서 축소를 끄면 24sp가 되어 필요한 폭 312가 가용 폭 180을 넘습니다.</noscript>
+  <a href="../guide/text-autosize.html#한-줄-라벨과-최소-가독성">한 줄 라벨의 Kotlin 코드</a>
+</section>
 </div>

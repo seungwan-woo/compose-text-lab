@@ -5,13 +5,13 @@ summary: "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하
 category: measurement
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-28"
+last_verified: "2026-12-30"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis"]
+keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "didOverflowHeight"]
 related: ["briefing-visuals", "multilingual-lines", "rich-text", "effects-motion", "oem-compatibility", "validation"]
 ---
 
@@ -704,6 +704,19 @@ View 예제에는 `Visible`을 포함하지 않았습니다. TextView에서 부�
 - 폭을 늘려 모두 들어가는 경우와 줄여서 넘치는 경우를 비교합니다. View의 getEllipsisStart는 줄 시작 기준이므로 전체 오프셋은 getLineStart를 더해 구합니다. 생략 개수가 0이면 위치를 해석하지 않습니다.
 - maxLines를 1에서 2로 바꾸고 명시적 개행, RTL, 이모지, 큰 글꼴에서 앞·중간 말줄임의 대체 동작과 주변 요소 겹침을 점검합니다.
 
-2026-12-28 · [#45 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/45)의 1~7절을 통합했습니다. 8절 이후와 원본 위젯은 미확보입니다. Visible은 공식 API의 1.0.0 표기로 정정했습니다.
+2026-12-28 · [#45 부분 원고](https://github.com/seungwan-woo/compose-text-lab/issues/45)의 1~7절을 통합했습니다. 전체 원문과 원본 위젯은 미확보입니다. Visible은 공식 API의 1.0.0 표기로 정정했습니다.
 
 [TextOverflow](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextOverflow) · [TextView](https://developer.android.com/reference/android/widget/TextView) · [Layout](https://developer.android.com/reference/android/text/Layout) · [TextUtils.TruncateAt](https://developer.android.com/reference/android/text/TextUtils.TruncateAt) · [TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult)
+
+### 말줄임 회귀 지표
+
+2026-12-30 · #45의 8·9절 발췌를 반영했습니다. 본문은 영역 확장과 줄바꿈, 제목은 여러 줄을 먼저 검토하세요. 버튼은 폭을 늘리기 어려울 때만 자동 축소를 검토하고 고정 위젯에서는 최소 가독성을 지킵니다. 접근성 안내는 사용자 글자 크기를 우선합니다. 화면 차이가 작아도 파일 확장자나 금액 단위가 사라지면 검토 대상으로 남깁니다.
+
+| 확인 항목 | 관찰 방법 |
+| --- | --- |
+| 영역 초과 | Compose에서 didOverflowWidth와 didOverflowHeight를 분리해 기록 |
+| 실제 생략 | Compose의 isLineEllipsized와 View의 getEllipsisCount를 줄마다 비교하고 View의 getEllipsisStart로 위치 확인 |
+| 정보 전달 | 접근성 노드와 실제 낭독에 중요한 정보가 남는지 별도 확인 |
+| 비용 | 폭을 반복해서 바꿀 때 레이아웃 시간과 측정 횟수를 기록 |
+
+[TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult) · [Layout](https://developer.android.com/reference/android/text/Layout). 위 항목은 시험 계획이며 실측값은 없습니다.
