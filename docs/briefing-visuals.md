@@ -11,7 +11,7 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["wght", "wdth", "가변 폰트", "Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성"]
+keywords: ["fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트", "Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -138,6 +138,12 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 2026-12-30 · [#49 자동 축소 실험](#lab-text49) · [두 Kotlin 예제](text-autosize.md#한-줄-라벨과-최소-가독성)
 
 기존 #20 실험과 별도로 #49의 선형 계산식을 사용합니다. 폭을 코드 포인트 수 × 0.52 × 배율로 나누고 내린 값을 허용 범위로 제한합니다. 빈 문자열이거나 자동 축소를 끄면 최대 크기를 선택합니다. 초기값은 예제에 맞춰 정했습니다. 실제 글리프 폭, 높이 제약, Android 14의 비선형 변환을 모사하지 않습니다.
+
+## 타이머의 숫자 폭
+
+2026-12-31 · [#53 숫자 폭 비교](#lab-text53) · [전체와 구간 설정 예제](text-performance.md#opentype-숫자-폭과-합자)
+
+11:11을 08:08로 바꾸고 두 막대의 길이를 비교하세요. 원고의 수치로 다시 만든 모델이며 실제 글꼴의 합자나 커닝을 재현하지 않습니다.
 
 ## 가변 폰트의 예상 폭
 

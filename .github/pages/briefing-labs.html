@@ -220,6 +220,18 @@
   <noscript>기본 예제에서 축소를 끄면 24sp가 되어 필요한 폭 312가 가용 폭 180을 넘습니다.</noscript>
   <a href="../guide/text-autosize.html#한-줄-라벨과-최소-가독성">한 줄 라벨의 Kotlin 코드</a>
 </section>
+<section id="lab-text53" data-briefing-lab="text53">
+  <h3>타이머에서 숫자를 바꾸면 폭이 달라질까요?</h3>
+  <label>시간 예시 <select name="time"><option>11:11</option><option>08:08</option><option>12:34</option><option>23:59</option></select></label>
+  <label>크기 <input type="range" name="size" min="16" max="60" value="40"><span>40</span></label>
+  <svg viewBox="0 0 320 80" role="img" aria-label="위는 비례 숫자, 아래는 표 숫자의 예상 폭">
+    <g fill="currentColor"><text x="0" y="24">pnum</text><text x="0" y="64">tnum</text>
+    <rect x="70" y="10" width="101.4" height="15"/><rect x="70" y="50" width="159" height="15" opacity=".7"/></g>
+  </svg>
+  <output aria-live="polite">11:11 · 비례 67.6 · 표 숫자 106</output>
+  <noscript>같은 크기에서 08:08은 비례 104.4, 표 숫자 106입니다.</noscript>
+  <a href="../guide/text-performance.html#opentype-숫자-폭과-합자">OpenType 설정과 모델의 한계</a>
+</section>
 <section id="lab-text51" data-briefing-lab="text51">
   <h3>굵기와 폭을 바꾸면 예상 폭은 어떻게 달라질까요?</h3>
   <label>문구 <input name="sample" maxlength="60" value="One UI 123"></label>

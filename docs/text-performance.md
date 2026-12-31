@@ -11,7 +11,7 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["wght", "wdth", "가변 폰트", "TextMeasurer", "StaticLayout", "PrecomputedText", "FrameMetrics", "Perfetto", "Macrobenchmark", "레이아웃 캐시", "FontFamily.Resolver", "Typeface", "glyph fallback", "FontVariation", "글꼴 캐시"]
+keywords: ["fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트", "TextMeasurer", "StaticLayout", "PrecomputedText", "FrameMetrics", "Perfetto", "Macrobenchmark", "레이아웃 캐시", "FontFamily.Resolver", "Typeface", "glyph fallback", "FontVariation", "글꼴 캐시"]
 related: ["measurement", "effects-motion", "multilingual-lines", "oem-compatibility"]
 ---
 
@@ -113,6 +113,138 @@ flowchart TD
 | 사용자 fallback | Android 글꼴을 사용하고 실제 fallback을 기기에서 확인 | API 29+ `Typeface.CustomFallbackBuilder`로 제어하는 경로도 가능 |
 
 가변 글꼴의 `wght`, `wdth`, `slnt`, `opsz` 지원과 범위는 파일에 따라 다릅니다. 축을 바꿀 때의 레이아웃 비용은 [Effects 가변 글꼴 실험](effects-motion.md)처럼 실제 호출을 기록합니다. Lab에서 계측한 Roboto Variable의 `wght`·`wdth` 결과를 임의 글꼴·축이나 실제 단말에 일반화할 수 없습니다.
+
+## OpenType 숫자 폭과 합자
+
+타이머가 11:11에서 08:08로 넘어갈 때 자릿수는 같아도 표시 폭은 달라질 수 있습니다. 숫자만 같은 전진 폭으로 표시하려면 글꼴의 `tnum` 지원부터 확인합니다. 글자 전체의 폭 축을 바꾸는 `wdth`와 구분하세요.
+
+| 선택 | Compose | View | 확인할 결과 |
+|---|---|---|---|
+| 비례 숫자 pnum | TextStyle | TextView | 숫자마다 전진 폭이 다를 수 있음 |
+| 표 숫자 tnum | TextStyle | TextView | 숫자의 전진 폭을 통일. 구두점은 별도 |
+| 표준 합자 liga | SpanStyle | MetricAffectingSpan | office의 글리프 결합이 달라져도 원래 문자열은 유지 |
+
+### 처리 경로
+
+```mermaid
+flowchart TD
+  subgraph APK["Application APK"]
+  A["Compose BasicText"]
+  B["TextStyle / SpanStyle"]
+  C["AndroidX Paragraph"]
+  D["AndroidTextPaint"]
+  A --> B --> C --> D
+  E["View Application"]
+  end
+  subgraph OS["Android OS"]
+  V["TextView"]
+  T["TextPaint"]
+  L["Platform Text Layout"]
+  M["Minikin / Font Selection"]
+  H["HarfBuzz / OpenType Shaping"]
+  R["Canvas / Rendering"]
+  F["System Font / Fallback Font"]
+  V --> T --> L
+  L --> M --> H --> R
+  F --> M
+  end
+  E --> V
+  D --> L
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class A,B,C,D,E apk
+  class V view
+  class T,L,M,H,R,F shared
+```
+
+공개 API를 기준으로 책임을 나눈 개념도입니다. OEM의 TextView 기본 설정만 바뀌어도 앱에 포함된 Compose가 이를 자동 상속한다고 가정할 수 없습니다. 기존 APK에서도 OS의 대체 글꼴이 바뀌면 지원 기능이 달라질 수 있습니다.
+
+### Compose 전체와 구간 설정
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun FontFeatureSample() {
+    val baseStyle = TextStyle(fontSize = 32.sp, fontFamily = FontFamily.SansSerif)
+    Column {
+        BasicText("11:11 08:08", style = baseStyle.copy(fontFeatureSettings = "'pnum' 1"))
+        BasicText("11:11 08:08", style = baseStyle.copy(fontFeatureSettings = "'tnum' 1"))
+        BasicText(text = buildAnnotatedString {
+            withStyle(SpanStyle(fontFeatureSettings = "'liga' 0")) { append("office") }
+            append(" / ")
+            withStyle(SpanStyle(fontFeatureSettings = "'liga' 1")) { append("office") }
+        }, style = baseStyle)
+    }
+}
+```
+
+### View 측정과 그리기
+
+원고에서 확인한 범위입니다. 마지막 구간을 화면에 붙이는 부분은 확보하지 못해 코드가 중간에서 끝납니다.
+
+```kotlin
+import android.content.Context
+import android.graphics.Typeface
+import android.os.Build
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.MetricAffectingSpan
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class FontFeatureSpan(private val features: String) : MetricAffectingSpan() {
+    override fun updateMeasureState(textPaint: TextPaint) { applyFeatures(textPaint) }
+    override fun updateDrawState(textPaint: TextPaint) { applyFeatures(textPaint) }
+    private fun applyFeatures(paint: TextPaint) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            paint.fontFeatureSettings = features
+        }
+    }
+}
+
+fun createFontFeatureSample(context: Context): LinearLayout {
+    return LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        fun addSample(features: String) {
+            addView(TextView(context).apply {
+                text = "11:11 08:08"
+                textSize = 32f
+                typeface = Typeface.SANS_SERIF
+                if (Build.VERSION.SDK_INT >= 21) {
+                    fontFeatureSettings = features
+                }
+            })
+        }
+        addSample("'pnum' 1")
+        addSample("'tnum' 1")
+        val content = SpannableString( "office / office" ).apply {
+            setSpan( FontFeatureSpan("'liga' 0"), 0, 6, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE )
+            setSpan( FontFeatureSpan("'liga' 1"), 9, 15, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE )
+        }
+```
+
+### 검증 조건
+
+Android TextView와 Paint의 설정은 API 21 이상입니다. Compose는 채택한 UI Text에서 TextStyle과 SpanStyle을 확인하세요. 이 저장소의 BOM 2025.12.00과 minSdk 26은 예제의 최소 요구 버전을 뜻하지 않습니다. 동일한 파일과 배율로 숫자 폭과 합자 표시를 각각 비교하세요. [숫자 폭 비교 실험](briefing-visuals.md#lab-text53)의 합성 모델은 0~9 순서로 0.58, 0.36, 0.56, 0.56, 0.58, 0.56, 0.58, 0.52, 0.60, 0.58em을 사용합니다. 표 숫자는 0.60em, 콜론은 두 경우 모두 0.25em입니다.
+
+2026-12-31 공식 문서 확인. 예제 빌드 및 기기 실행 미확인.
+
+- [OpenType pnum·tnum](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt)
+- [OpenType liga](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ko)
+- [SpanStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle)
+- [TextView](https://developer.android.com/reference/android/widget/TextView)
+- [TextStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle)
 
 ## 가변 폰트의 굵기와 폭
 
@@ -428,6 +560,7 @@ fun probeViewFont(view: TextView, face: Typeface, report: (Int, Int, Int) -> Uni
 - 2026-12-05 · 측정과 Effects 문서의 실험을 캐시·프레임 분석 가이드로 연결했습니다.
 - 2026-12-09 · 공개용 브리핑 초안의 글꼴 해석, fallback, 가변 글꼴과 캐시 수명 분석을 기존 성능 문서에 통합했습니다. [Briefing inbox #21](https://github.com/seungwan-woo/compose-text-lab/issues/21)
 
+- 2026-12-31 · [#53](https://github.com/seungwan-woo/compose-text-lab/issues/53)에서 숫자 폭과 합자 설정 발췌를 추가했습니다.
 - 2026-12-31 · [#51](https://github.com/seungwan-woo/compose-text-lab/issues/51) 발췌에서 굵기·폭 비교, 두 예제와 측정 한계를 추가했습니다. 전체 원문과 위젯은 미확보입니다.
 
 ## 브리핑 시각 자료

@@ -74,6 +74,10 @@
         "samsung_device": false
       },
       "keywords": [
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
         "wght",
         "wdth",
         "가변 폰트",
@@ -136,6 +140,10 @@
         "samsung_device": false
       },
       "keywords": [
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
         "wght",
         "wdth",
         "가변 폰트",
@@ -668,6 +676,10 @@
         "samsung_device": false
       },
       "keywords": [
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
         "wght",
         "wdth",
         "가변 폰트",

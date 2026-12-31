@@ -234,6 +234,16 @@
       ],
       "original": "partial-transcript; tables-code-mermaid-and-formula; full-original-and-widget-missing",
       "source_sha256": "74d916a1215acc0a8265a4ea68ea37c6a7e1b64593647762a9060e0e0f99a796"
+    },
+    {
+      "number": 53,
+      "status": "missing-original",
+      "guides": [
+        "text-performance",
+        "briefing-visuals"
+      ],
+      "original": "partial-transcript; view-tail-full-original-and-widget-missing",
+      "source_sha256": "93c5cf0715f54bb2e72d76272a2dc6c4dab5b5ef5d45f8f102151ee6822e0190"
     }
   ]
 }
