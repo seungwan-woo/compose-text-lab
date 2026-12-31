@@ -228,6 +228,18 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         output.textContent = `폭 ${width}px · FontScale ${scale}% · ${fit ? `선택 후보 ${fit}sp` : '최소 후보도 넘침'} (근사)`;
         break;
       }
+      case 'text51': {
+        const sample = control('sample').value;
+        const glyphs = lab.querySelector('svg text');
+        glyphs.textContent = sample;
+        glyphs.setAttribute('font-weight', a);
+        glyphs.setAttribute('transform', 'scale(' + b / 100 + ' 1)');
+        glyphs.setAttribute('font-size', c);
+        const count = Array.from(sample).length;
+        const estimate = Math.round(count * c * 0.55 * b) / 100;
+        output.textContent = count + '자 · 굵기 ' + a + ' · 폭 ' + b + '% · 크기 ' + c + ' · 예상 폭 ' + estimate;
+        break;
+      }
       case 'variable': {
         const weight = number('weight');
         const width = number('width');

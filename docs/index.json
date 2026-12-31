@@ -66,7 +66,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": false,
         "build": false,
@@ -74,6 +74,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "wght",
+        "wdth",
+        "가변 폰트",
         "Mermaid",
         "Draw.io",
         "SVG",
@@ -125,7 +128,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -133,6 +136,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "wght",
+        "wdth",
+        "가변 폰트",
         "변경 이력",
         "Android Text Engineering",
         "GitHub Actions",
@@ -654,7 +660,7 @@
       "category": "performance",
       "language": "ko",
       "created": "2026-12-05",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -662,6 +668,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "wght",
+        "wdth",
+        "가변 폰트",
         "TextMeasurer",
         "StaticLayout",
         "PrecomputedText",

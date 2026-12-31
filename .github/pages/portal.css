@@ -46,7 +46,8 @@ main{padding:clamp(20px,4.2vw,64px);min-width:0}
 .card .terms,.article-meta{color:var(--muted);font-size:.83rem}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{padding:2px 7px;border:1px solid var(--line);border-radius:5px;font-size:.72rem;color:var(--muted);background:var(--paper)}
-.prose{max-width:880px;margin:auto}
+.prose{max-width:880px;margin:auto;overflow-wrap:anywhere}
+.prose pre,.prose table{overflow-wrap:normal}
 .prose h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:0 0 15px;letter-spacing:-.035em}
 .prose h2{margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.3em;scroll-margin-top:90px}
 .prose h3{scroll-margin-top:90px}

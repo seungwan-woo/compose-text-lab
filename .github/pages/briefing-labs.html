@@ -220,4 +220,18 @@
   <noscript>기본 예제에서 축소를 끄면 24sp가 되어 필요한 폭 312가 가용 폭 180을 넘습니다.</noscript>
   <a href="../guide/text-autosize.html#한-줄-라벨과-최소-가독성">한 줄 라벨의 Kotlin 코드</a>
 </section>
+<section id="lab-text51" data-briefing-lab="text51">
+  <h3>굵기와 폭을 바꾸면 예상 폭은 어떻게 달라질까요?</h3>
+  <label>문구 <input name="sample" maxlength="60" value="One UI 123"></label>
+  <label>굵기 <input type="range" name="weight" min="100" max="900" step="10" value="400"><span>400</span></label>
+  <label>폭(%) <input type="range" name="width" min="50" max="150" step="5" value="100"><span>100</span></label>
+  <label>크기 <input type="range" name="size" min="16" max="60" value="40"><span>40</span></label>
+  <svg viewBox="0 0 320 90" role="img" aria-label="문구의 굵기와 가로 배율 예시. 긴 문구는 오른쪽에서 잘립니다.">
+    <text x="0" y="65" fill="currentColor" font-size="40">One UI 123</text>
+  </svg>
+  <output aria-live="polite">10자 · 굵기 400 · 폭 100% · 크기 40 · 예상 폭 220</output>
+  <p>긴 문구는 그림에서 잘려도 계산에 모두 포함됩니다. 코드 포인트 수에 기반한 예시이며 실제 글리프 폭과 자간을 측정하지 않습니다.</p>
+  <noscript>같은 조건에서 폭을 90%로 줄이면 예상 폭은 198입니다.</noscript>
+  <a href="../guide/text-performance.html#가변-폰트의-굵기와-폭">가변 폰트의 굵기와 폭 비교 코드</a>
+</section>
 </div>
