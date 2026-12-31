@@ -74,13 +74,9 @@
         "samsung_device": false
       },
       "keywords": [
-        "fontFeatureSettings",
-        "tnum",
-        "pnum",
-        "liga",
-        "wght",
-        "wdth",
-        "가변 폰트",
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "Mermaid",
         "Draw.io",
         "SVG",
@@ -108,7 +104,16 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "최소 가독성"
+        "최소 가독성",
+        "fillPathForRange",
+        "getSelectionPath",
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
+        "wght",
+        "wdth",
+        "가변 폰트"
       ],
       "related": [
         "multilingual-lines",
@@ -140,13 +145,9 @@
         "samsung_device": false
       },
       "keywords": [
-        "fontFeatureSettings",
-        "tnum",
-        "pnum",
-        "liga",
-        "wght",
-        "wdth",
-        "가변 폰트",
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "변경 이력",
         "Android Text Engineering",
         "GitHub Actions",
@@ -163,7 +164,16 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "AutoSize"
+        "AutoSize",
+        "fillPathForRange",
+        "getSelectionPath",
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
+        "wght",
+        "wdth",
+        "가변 폰트"
       ],
       "related": [
         "measurement",
@@ -368,7 +378,7 @@
       "category": "measurement",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -396,7 +406,9 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "didOverflowHeight"
+        "didOverflowHeight",
+        "fillPathForRange",
+        "getSelectionPath"
       ],
       "related": [
         "briefing-visuals",
@@ -415,7 +427,7 @@
       "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
       "category": "line-breaking",
       "language": "ko",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": true,
@@ -423,6 +435,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "ICU",
         "BiDi",
         "LineBreak",

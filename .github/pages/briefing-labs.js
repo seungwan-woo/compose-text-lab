@@ -4,6 +4,13 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
   const control = name => lab.querySelector(`[name="${name}"]`);
   const number = name => Number(control(name).value);
 
+  if (lab.dataset.briefingLab === 'text41') {
+    lab.querySelector('button').addEventListener('click', () => {
+      control('radius').value = '8';
+      control('merge').checked = true;
+      update();
+    });
+  }
   function update(event) {
     if (lab.dataset.briefingLab === 'text40') {
       if (event?.target === control('mode')) {
@@ -24,6 +31,39 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text55': {
+        const gap = control('alignment').value === 'justify' ? (a - 185) / 3 : 8;
+        lab.querySelector('rect').setAttribute('width', a);
+        let left = 10;
+        lab.querySelectorAll('g text').forEach((word, index) => {
+          const width = [65, 28, 43, 49][index];
+          word.setAttribute('x', left + width / 2);
+          left += width + gap;
+        });
+        const done = lab.querySelectorAll('input:checked').length;
+        output.textContent = '간격 ' + gap.toFixed(1) + 'px · 사용 폭 ' + Math.round(185 + 3 * gap) + 'px · 확인 ' + done + '/6';
+        break;
+      }
+      case 'text41': {
+        const merged = control('merge').checked;
+        const contour = points => {
+          const commands = points.map(([x,y],i) => {
+            const near = ([u,v]) => [x + Math.sign(u-x)*a, y + Math.sign(v-y)*a].join(' ');
+            const prev = points[(i+points.length-1)%points.length];
+            const next = points[(i+1)%points.length];
+            return (i ? 'L' : 'M') + near(prev) + ' Q' + x + ' ' + y + ' ' + near(next);
+          });
+          return commands.join(' ') + ' Z';
+        };
+        const path = merged
+          ? contour([[20,10],[210,10],[210,46],[280,46],[280,82],[90,82],[90,46],[20,46]])
+          : contour([[20,10],[210,10],[210,46],[20,46]]) + ' ' +
+            contour([[90,46],[280,46],[280,82],[90,82]]);
+        lab.querySelector('[data-outline]').setAttribute('d',path);
+        lab.querySelectorAll('rect').forEach(r => r.setAttribute('rx',a));
+        output.textContent = '위 ' + (merged ? 1 : 2) + '개 · 아래 2개 · 반경 ' + a + 'px';
+        break;
+      }
       case 'text45': {
         const chars = Array.from(control('sample').value);
         const width = number('width');

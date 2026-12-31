@@ -190,7 +190,8 @@
       "number": 41,
       "status": "missing-original",
       "guides": [
-        "measurement"
+        "measurement",
+        "briefing-visuals"
       ],
       "original": "english-supplement-only; original-code-and-visuals-missing",
       "source_sha256": "9ca90e7e83e83208da6ed829325dd1804f110dab62fd3a11e04cfd17ff0f11df"
@@ -244,6 +245,16 @@
       ],
       "original": "partial-transcript; view-tail-full-original-and-widget-missing",
       "source_sha256": "93c5cf0715f54bb2e72d76272a2dc6c4dab5b5ef5d45f8f102151ee6822e0190"
+    },
+    {
+      "number": 55,
+      "status": "published",
+      "guides": [
+        "multilingual-lines",
+        "briefing-visuals"
+      ],
+      "original": "full-technical-text; interaction-specification",
+      "source_sha256": "f0c52b35b26c3f70e7330e81763a1faeeda993e9e91df67ac85f74943474ff3f"
     }
   ]
 }
