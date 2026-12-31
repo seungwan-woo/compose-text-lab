@@ -5,13 +5,13 @@ summary: "DynamicLayout과 두 툴킷의 공유 레이아웃 경로를 구분하
 category: measurement
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-30"
+last_verified: "2026-12-31"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "didOverflowHeight"]
+keywords: ["TextLayoutResult", "StaticLayout", "BoringLayout", "DynamicLayout", "FontMetrics", "Baseline", "FontScale", "Density", "TextMeasurer", "PrecomputedText", "LineHeightStyle", "PerLine", "setFallbackLineSpacing", "getBoundingBox", "TextGeometricTransform", "graphicsLayer", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "didOverflowHeight", "fillPathForRange", "getSelectionPath"]
 related: ["briefing-visuals", "multilingual-lines", "rich-text", "effects-motion", "oem-compatibility", "validation"]
 ---
 
@@ -720,3 +720,56 @@ View 예제에는 `Visible`을 포함하지 않았습니다. TextView에서 부�
 | 비용 | 폭을 반복해서 바꿀 때 레이아웃 시간과 측정 횟수를 기록 |
 
 [TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult) · [Layout](https://developer.android.com/reference/android/text/Layout). 위 항목은 시험 계획이며 실측값은 없습니다.
+
+## 선택 범위의 윤곽
+
+2026-12-31 · [#41 영문 보충 자료](https://github.com/seungwan-woo/compose-text-lab/issues/41)를 편집했습니다. 12월 22~23일 원래 브리핑과 위젯은 미확보입니다.
+
+여러 줄에 걸친 선택 영역을 둥글게 강조하려면 먼저 같은 줄에서 떨어진 구간을 보존하세요. 모든 상자를 하나의 사각형으로 감싸면 양방향 텍스트에서 선택하지 않은 문자까지 칠할 수 있습니다.
+
+```mermaid
+flowchart LR
+  R[Logical text range] --> C[Compose TextLayoutResult]
+  R --> V[View Layout]
+  C --> P[getPathForRange]
+  C --> F[fillPathForRange: radius and mergeLines]
+  V --> S[getSelectionPath]
+  P --> G[Layout-local drawing geometry]
+  F --> G
+  S --> G
+```
+
+| 목적 | Compose UI Text | Android View |
+|---|---|---|
+| 기본 강조 경로 | getPathForRange | Layout.getSelectionPath, API 1. 시작과 끝이 같으면 빈 경로 |
+| 모서리와 줄 연결 | 1.14.0-alpha03의 fillPathForRange에서 cornerRadius, mergeLines 지정 | 같은 옵션이 없어 별도 그리기 정책 필요 |
+
+```kotlin
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.text.TextLayoutResult
+
+fun plainRangePath(layout: TextLayoutResult, start: Int, end: Int): Path =
+    layout.getPathForRange(start, end)
+
+// Requires Compose UI Text 1.14.0-alpha03 or a compatible later API.
+fun roundedRangePath(
+    layout: TextLayoutResult,
+    start: Int,
+    end: Int,
+    radiusPx: Float,
+    mergeLines: Boolean,
+): Path = Path().also { target ->
+    layout.fillPathForRange(start, end, target,
+        CornerRadius(radiusPx), mergeLines)
+}
+
+fun viewRangePath(layout: android.text.Layout, start: Int, end: Int) =
+    android.graphics.Path().also { layout.getSelectionPath(start, end, it) }
+```
+
+[모서리 실험](briefing-visuals.md#lab-text41)에서 먼저 반경을 0으로 놓고 병합을 끄세요. 반경을 키우면 각 상자의 모서리가 따로 보입니다. 병합을 켜면 수평으로 겹치고 수직으로 맞닿은 연속 줄의 바깥 윤곽과 안쪽 꺾임을 둥글게 처리합니다. 같은 줄의 떨어진 두 구간은 그대로입니다.
+
+실제 테스트에서는 동일 문자열·폰트·폭을 고정하고 빈 범위, 줄바꿈, RTL 혼합 구간을 비교하세요. 레이아웃 원점 이동은 한 번만 적용합니다. 강조 경로를 바꿔도 선택 핸들, 입력 판정과 접근성 동작은 각각 검증해야 합니다. OEM의 TextView 그리기 수정만으로 기존 APK에 포함된 Compose 라이브러리의 호출 코드가 바뀌지는 않습니다.
+
+[TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult) · [Layout](https://developer.android.com/reference/android/text/Layout) · 2026-12-31 API 문서 확인. 알파 예제는 별도 호환 의존성이 필요하며 Kotlin 빌드와 단말 검증은 미실행입니다.

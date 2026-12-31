@@ -5,13 +5,13 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-30"
+last_verified: "2026-12-31"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize"]
+keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize", "fillPathForRange", "getSelectionPath"]
 related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication", "briefing-visuals"]
 ---
 
@@ -84,7 +84,7 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#36](https://github.com/seungwan-woo/compose-text-lab/issues/36) | [문단 들여쓰기와 가용 폭](rich-text.md#문단-들여쓰기와-가용-폭) · [개념 실험](briefing-visuals.md#lab-text36) | 이슈 제출 원고 |
 | [#39](https://github.com/seungwan-woo/compose-text-lab/issues/39) | [TextDecoration과 Paint 렌더링 책임](rich-text.md#textdecoration과-플랫폼-paint-렌더링-책임) · [개념 실험](briefing-visuals.md#lab-text39) | 공개용 재구성 원고 · 전체 원문과 원본 위젯/SVG 미확보, 새 개념 모델 |
 | [#40](https://github.com/seungwan-woo/compose-text-lab/issues/40) | [기준선 이동과 크기](rich-text.md#위첨자와-아래첨자) · [첨자 실험](briefing-visuals.md#lab-text40) | 2026-12-26 오전 원고 · Kotlin 두 예제와 Mermaid 보존, 원본 위젯 미확보 · 재현 모델 |
-| [#41](https://github.com/seungwan-woo/compose-text-lab/issues/41) | [문자 상자와 잉크 경계](measurement.md#문자-상자와-잉크-경계) 관련 검토 대기 | 영문 보충 자료만 확인. 한국어 원문·원본 코드·도식 미확보, 본문 미반영 |
+| [#41](https://github.com/seungwan-woo/compose-text-lab/issues/41) | [선택 범위의 윤곽](measurement.md#선택-범위의-윤곽) · [모서리 실험](briefing-visuals.md#lab-text41) | 2026-12-31 · 영문 보충 자료를 한국어로 편집하고 웹 모델 추가. 과거 원본과 위젯 미확보 |
 | [#43](https://github.com/seungwan-woo/compose-text-lab/issues/43) | [CJK 금칙 처리](multilingual-lines.md#cjk-금칙-처리와-줄바꿈-전략) · [줄 채움 실험](briefing-visuals.md#lab-text43) | 2026-12-27 오전 공개 원고 1~7절 · Kotlin 두 예제와 Mermaid 보존. 12월 30일 8·9절 발췌 추가, 전체 원문과 위젯 미확보 |
 | [#45](https://github.com/seungwan-woo/compose-text-lab/issues/45) | [말줄임과 잘라내기](measurement.md#말줄임과-잘라내기) · [표시 범위 실험](briefing-visuals.md#lab-text45) | 2026-12-28 오전 1~7절 · 양쪽 Kotlin과 Mermaid 보존, 12월 30일 8·9절 발췌 추가, 전체 원문과 위젯 미확보 |
 | [#49](https://github.com/seungwan-woo/compose-text-lab/issues/49) | [한 줄 라벨과 최소 가독성](text-autosize.md#한-줄-라벨과-최소-가독성) · [자동 축소 실험](briefing-visuals.md#lab-text49) | 2026-12-29 오후 · Kotlin 두 예제와 Mermaid, 계산식 발췌. 전체 원문과 위젯 미확보 |

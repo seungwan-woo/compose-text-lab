@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-30"
+last_verified: "2026-12-31"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성"]
+keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성", "fillPathForRange", "getSelectionPath"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -138,6 +138,12 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 2026-12-30 · [#49 자동 축소 실험](#lab-text49) · [두 Kotlin 예제](text-autosize.md#한-줄-라벨과-최소-가독성)
 
 기존 #20 실험과 별도로 #49의 선형 계산식을 사용합니다. 폭을 코드 포인트 수 × 0.52 × 배율로 나누고 내린 값을 허용 범위로 제한합니다. 빈 문자열이거나 자동 축소를 끄면 최대 크기를 선택합니다. 초기값은 예제에 맞춰 정했습니다. 실제 글리프 폭, 높이 제약, Android 14의 비선형 변환을 모사하지 않습니다.
+
+## 선택 경로의 모서리
+
+2026-12-31 · [#41 실험](#lab-text41) · [양쪽 Kotlin 코드](measurement.md#선택-범위의-윤곽)
+
+위쪽은 두 줄이 일부 겹치는 예시이고 아래쪽은 같은 줄에서 떨어진 두 구간입니다. 위쪽만 병합할 수 있습니다. 공개 보충 명세로 재구성한 SVG로, 실제 Android 경로나 글꼴을 측정하지 않습니다.
 
 ## 원본과 검증 상태
 
