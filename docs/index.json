@@ -66,7 +66,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": false,
         "build": false,
@@ -101,7 +101,9 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "최소 가독성"
+        "최소 가독성",
+        "fillPathForRange",
+        "getSelectionPath"
       ],
       "related": [
         "multilingual-lines",
@@ -125,7 +127,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -149,7 +151,9 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "AutoSize"
+        "AutoSize",
+        "fillPathForRange",
+        "getSelectionPath"
       ],
       "related": [
         "measurement",
@@ -354,7 +358,7 @@
       "category": "measurement",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -382,7 +386,9 @@
         "말줄임",
         "Ellipsize",
         "MiddleEllipsis",
-        "didOverflowHeight"
+        "didOverflowHeight",
+        "fillPathForRange",
+        "getSelectionPath"
       ],
       "related": [
         "briefing-visuals",
