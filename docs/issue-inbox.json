@@ -225,6 +225,36 @@
       ],
       "original": "partial-transcript; code-and-mermaid; full-original-and-widget-missing",
       "source_sha256": "93f5c15c5aa1d3fecbb82893bfbdd1c33f196deabfe4a85114914af69e95a11d"
+    },
+    {
+      "number": 51,
+      "status": "missing-original",
+      "guides": [
+        "text-performance",
+        "briefing-visuals"
+      ],
+      "original": "partial-transcript; tables-code-mermaid-and-formula; full-original-and-widget-missing",
+      "source_sha256": "74d916a1215acc0a8265a4ea68ea37c6a7e1b64593647762a9060e0e0f99a796"
+    },
+    {
+      "number": 53,
+      "status": "missing-original",
+      "guides": [
+        "text-performance",
+        "briefing-visuals"
+      ],
+      "original": "partial-transcript; view-tail-full-original-and-widget-missing",
+      "source_sha256": "93c5cf0715f54bb2e72d76272a2dc6c4dab5b5ef5d45f8f102151ee6822e0190"
+    },
+    {
+      "number": 55,
+      "status": "published",
+      "guides": [
+        "multilingual-lines",
+        "briefing-visuals"
+      ],
+      "original": "full-technical-text; interaction-specification",
+      "source_sha256": "f0c52b35b26c3f70e7330e81763a1faeeda993e9e91df67ac85f74943474ff3f"
     }
   ]
 }

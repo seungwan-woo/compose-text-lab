@@ -11,7 +11,7 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize", "fillPathForRange", "getSelectionPath"]
+keywords: ["Justification", "TextAlign.Justify", "양쪽 정렬", "변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
 related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication", "briefing-visuals"]
 ---
 
@@ -88,6 +88,9 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#43](https://github.com/seungwan-woo/compose-text-lab/issues/43) | [CJK 금칙 처리](multilingual-lines.md#cjk-금칙-처리와-줄바꿈-전략) · [줄 채움 실험](briefing-visuals.md#lab-text43) | 2026-12-27 오전 공개 원고 1~7절 · Kotlin 두 예제와 Mermaid 보존. 12월 30일 8·9절 발췌 추가, 전체 원문과 위젯 미확보 |
 | [#45](https://github.com/seungwan-woo/compose-text-lab/issues/45) | [말줄임과 잘라내기](measurement.md#말줄임과-잘라내기) · [표시 범위 실험](briefing-visuals.md#lab-text45) | 2026-12-28 오전 1~7절 · 양쪽 Kotlin과 Mermaid 보존, 12월 30일 8·9절 발췌 추가, 전체 원문과 위젯 미확보 |
 | [#49](https://github.com/seungwan-woo/compose-text-lab/issues/49) | [한 줄 라벨과 최소 가독성](text-autosize.md#한-줄-라벨과-최소-가독성) · [자동 축소 실험](briefing-visuals.md#lab-text49) | 2026-12-29 오후 · Kotlin 두 예제와 Mermaid, 계산식 발췌. 전체 원문과 위젯 미확보 |
+| [#53](https://github.com/seungwan-woo/compose-text-lab/issues/53) | [OpenType 숫자 폭과 합자](text-performance.md#opentype-숫자-폭과-합자) · [숫자 폭 비교](briefing-visuals.md#lab-text53) | 2026-12-30 오후 · 31일 발췌 이관. View 후반과 전체 원문, 원본 위젯 미확보 |
+| [#51](https://github.com/seungwan-woo/compose-text-lab/issues/51) | [가변 폰트의 굵기와 폭](text-performance.md#가변-폰트의-굵기와-폭) · [폭 계산 실험](briefing-visuals.md#lab-text51) | 2026-12-31 오전 · 비교표, 양쪽 Kotlin 예제, Mermaid와 계산식 발췌. 전체 원문과 위젯 미확보 |
+| [#55](https://github.com/seungwan-woo/compose-text-lab/issues/55) | [줄바꿈 이후의 양쪽 정렬](multilingual-lines.md#줄바꿈-이후의-양쪽-정렬) · [단어 간격과 회귀 검사](briefing-visuals.md#lab-text55) | 2026-12-31 오후 · 공개 기술 원고와 계산 명세 이관. 예제 빌드·단말 미검증 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
 

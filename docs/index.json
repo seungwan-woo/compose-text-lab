@@ -74,6 +74,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "Mermaid",
         "Draw.io",
         "SVG",
@@ -103,7 +106,14 @@
         "MiddleEllipsis",
         "최소 가독성",
         "fillPathForRange",
-        "getSelectionPath"
+        "getSelectionPath",
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
+        "wght",
+        "wdth",
+        "가변 폰트"
       ],
       "related": [
         "multilingual-lines",
@@ -135,6 +145,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "변경 이력",
         "Android Text Engineering",
         "GitHub Actions",
@@ -153,7 +166,14 @@
         "MiddleEllipsis",
         "AutoSize",
         "fillPathForRange",
-        "getSelectionPath"
+        "getSelectionPath",
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
+        "wght",
+        "wdth",
+        "가변 폰트"
       ],
       "related": [
         "measurement",
@@ -407,7 +427,7 @@
       "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
       "category": "line-breaking",
       "language": "ko",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": true,
@@ -415,6 +435,9 @@
         "samsung_device": false
       },
       "keywords": [
+        "Justification",
+        "TextAlign.Justify",
+        "양쪽 정렬",
         "ICU",
         "BiDi",
         "LineBreak",
@@ -660,7 +683,7 @@
       "category": "performance",
       "language": "ko",
       "created": "2026-12-05",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-31",
       "verification": {
         "source": true,
         "build": false,
@@ -668,6 +691,13 @@
         "samsung_device": false
       },
       "keywords": [
+        "fontFeatureSettings",
+        "tnum",
+        "pnum",
+        "liga",
+        "wght",
+        "wdth",
+        "가변 폰트",
         "TextMeasurer",
         "StaticLayout",
         "PrecomputedText",

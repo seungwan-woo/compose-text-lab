@@ -236,4 +236,55 @@
   <p>병합을 끄면 위쪽도 두 개의 둥근 사각형이 됩니다. 아래 두 구간 사이의 빈 공간은 항상 유지합니다.</p>
   <a href="../guide/measurement.html#선택-범위의-윤곽">선택 경로 Kotlin 예제</a>
 </section>
+<section id="lab-text53" data-briefing-lab="text53">
+  <h3>타이머에서 숫자를 바꾸면 폭이 달라질까요?</h3>
+  <label>시간 예시 <select name="time"><option>11:11</option><option>08:08</option><option>12:34</option><option>23:59</option></select></label>
+  <label>크기 <input type="range" name="size" min="16" max="60" value="40"><span>40</span></label>
+  <svg viewBox="0 0 320 80" role="img" aria-label="위는 비례 숫자, 아래는 표 숫자의 예상 폭">
+    <g fill="currentColor"><text x="0" y="24">pnum</text><text x="0" y="64">tnum</text>
+    <rect x="70" y="10" width="101.4" height="15"/><rect x="70" y="50" width="159" height="15" opacity=".7"/></g>
+  </svg>
+  <output aria-live="polite">11:11 · 비례 67.6 · 표 숫자 106</output>
+  <noscript>같은 크기에서 08:08은 비례 104.4, 표 숫자 106입니다.</noscript>
+  <a href="../guide/text-performance.html#opentype-숫자-폭과-합자">OpenType 설정과 모델의 한계</a>
+</section>
+<section id="lab-text51" data-briefing-lab="text51">
+  <h3>굵기와 폭을 바꾸면 예상 폭은 어떻게 달라질까요?</h3>
+  <label>문구 <input name="sample" maxlength="60" value="One UI 123"></label>
+  <label>굵기 <input type="range" name="weight" min="100" max="900" step="10" value="400"><span>400</span></label>
+  <label>폭(%) <input type="range" name="width" min="50" max="150" step="5" value="100"><span>100</span></label>
+  <label>크기 <input type="range" name="size" min="16" max="60" value="40"><span>40</span></label>
+  <svg viewBox="0 0 320 90" role="img" aria-label="문구의 굵기와 가로 배율 예시. 긴 문구는 오른쪽에서 잘립니다.">
+    <text x="0" y="65" fill="currentColor" font-size="40">One UI 123</text>
+  </svg>
+  <output aria-live="polite">10자 · 굵기 400 · 폭 100% · 크기 40 · 예상 폭 220</output>
+  <p>긴 문구는 그림에서 잘려도 계산에 모두 포함됩니다. 코드 포인트 수에 기반한 예시이며 실제 글리프 폭과 자간을 측정하지 않습니다.</p>
+  <noscript>같은 조건에서 폭을 90%로 줄이면 예상 폭은 198입니다.</noscript>
+  <a href="../guide/text-performance.html#가변-폰트의-굵기와-폭">가변 폰트의 굵기와 폭 비교 코드</a>
+</section>
+<section id="lab-text55" data-briefing-lab="text55">
+  <h3>줄바꿈 후 남은 폭은 어디로 갈까요?</h3>
+  <label>가용 폭(px) <input type="range" name="width" min="220" max="340" step="5" value="310"><span>310</span></label>
+  <label>정렬 <select name="alignment"><option value="justify">양쪽</option><option value="start">시작</option></select></label>
+  <svg viewBox="0 0 360 108" role="img" aria-label="첫 줄의 세 간격만 바뀌고 마지막 줄은 자연 폭을 유지합니다." fill="currentColor">
+    <rect x="10" y="5" width="310" height="98" stroke="currentColor" fill="none" stroke-dasharray="4 3"/>
+    <g font-size="10" text-anchor="middle">
+      <text x="42.5" y="35">Android</text><text x="130.67" y="35">text</text>
+      <text x="207.83" y="35">layout</text><text x="295.5" y="35">engine</text>
+    </g>
+    <text x="10" y="78" font-size="12">Last line stays natural.</text>
+  </svg>
+  <output aria-live="polite">간격 41.7px · 사용 폭 310px · 확인 0/6</output>
+  <p>단어 폭을 고정한 모델입니다. 아래 항목은 직접 시험한 뒤 표시하세요.</p>
+  <fieldset><legend>회귀 검사</legend>
+    <label><input type="checkbox">한글·영문·일본어·아랍어 비교</label>
+    <label><input type="checkbox">마지막 줄과 명시적 개행 비교</label>
+    <label><input type="checkbox">fontScale 100%, 150%, 200% 비교</label>
+    <label><input type="checkbox">좁은 화면 및 폴더블 너비 변경</label>
+    <label><input type="checkbox">동일 APK에서 OS 변경 전후 비교</label>
+    <label><input type="checkbox">AndroidX 업데이트 전후 비교</label>
+  </fieldset>
+  <noscript>시작 정렬의 간격은 8px, 사용 폭은 209px입니다. 확인 수는 자동 집계되지 않습니다.</noscript>
+  <a href="../guide/multilingual-lines.html#줄바꿈-이후의-양쪽-정렬">양쪽 정렬 코드와 비교 조건</a>
+</section>
 </div>

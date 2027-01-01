@@ -11,7 +11,7 @@ verification:
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성", "fillPathForRange", "getSelectionPath"]
+keywords: ["Justification", "TextAlign.Justify", "양쪽 정렬", "Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -144,6 +144,24 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 2026-12-31 · [#41 실험](#lab-text41) · [양쪽 Kotlin 코드](measurement.md#선택-범위의-윤곽)
 
 위쪽은 두 줄이 일부 겹치는 예시이고 아래쪽은 같은 줄에서 떨어진 두 구간입니다. 위쪽만 병합할 수 있습니다. 공개 보충 명세로 재구성한 SVG로, 실제 Android 경로나 글꼴을 측정하지 않습니다.
+
+## 타이머의 숫자 폭
+
+2026-12-31 · [#53 숫자 폭 비교](#lab-text53) · [전체와 구간 설정 예제](text-performance.md#opentype-숫자-폭과-합자)
+
+11:11을 08:08로 바꾸고 두 막대의 길이를 비교하세요. 원고의 수치로 다시 만든 모델이며 실제 글꼴의 합자나 커닝을 재현하지 않습니다.
+
+## 가변 폰트의 예상 폭
+
+2026-12-31 · [#51 폭 계산 실험](#lab-text51) · [축 설정과 두 Kotlin 예제](text-performance.md#가변-폰트의-굵기와-폭)
+
+폭을 100에서 90으로 바꾸면 예상 폭이 10% 줄어듭니다. 굵기만 바꾸면 예상 폭은 그대로입니다. 기존 글꼴 실험과 달리 이 도식은 가로 배율을 바꾸며 실제 폰트의 축을 설정하지 않습니다. 원본 위젯 없이 발췌한 계산식을 새로 구현했습니다.
+
+## 단어 사이의 남은 폭
+
+2026-12-31 · [#55 정렬 실험](#lab-text55) · [Compose와 View 비교](multilingual-lines.md#줄바꿈-이후의-양쪽-정렬)
+
+310px에서 시작 정렬은 209px를 쓰고, 양쪽 정렬은 세 간격을 각각 약 41.7px로 늘립니다. 마지막 줄은 그대로 둡니다. 체크 목록은 사용자가 직접 표시하며 새로고침하면 초기화됩니다.
 
 ## 원본과 검증 상태
 

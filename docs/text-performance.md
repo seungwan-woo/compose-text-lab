@@ -5,13 +5,13 @@ summary: "Compose와 View의 글꼴 선택·fallback, 캐시 수명과 레이아
 category: performance
 language: ko
 created: "2026-12-05"
-last_verified: "2026-12-09"
+last_verified: "2026-12-31"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["TextMeasurer", "StaticLayout", "PrecomputedText", "FrameMetrics", "Perfetto", "Macrobenchmark", "레이아웃 캐시", "FontFamily.Resolver", "Typeface", "glyph fallback", "FontVariation", "글꼴 캐시"]
+keywords: ["fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트", "TextMeasurer", "StaticLayout", "PrecomputedText", "FrameMetrics", "Perfetto", "Macrobenchmark", "레이아웃 캐시", "FontFamily.Resolver", "Typeface", "glyph fallback", "FontVariation", "글꼴 캐시"]
 related: ["measurement", "effects-motion", "multilingual-lines", "oem-compatibility"]
 ---
 
@@ -114,6 +114,368 @@ flowchart TD
 
 가변 글꼴의 `wght`, `wdth`, `slnt`, `opsz` 지원과 범위는 파일에 따라 다릅니다. 축을 바꿀 때의 레이아웃 비용은 [Effects 가변 글꼴 실험](effects-motion.md)처럼 실제 호출을 기록합니다. Lab에서 계측한 Roboto Variable의 `wght`·`wdth` 결과를 임의 글꼴·축이나 실제 단말에 일반화할 수 없습니다.
 
+## OpenType 숫자 폭과 합자
+
+타이머가 11:11에서 08:08로 넘어갈 때 자릿수는 같아도 표시 폭은 달라질 수 있습니다. 숫자만 같은 전진 폭으로 표시하려면 글꼴의 `tnum` 지원부터 확인합니다. 글자 전체의 폭 축을 바꾸는 `wdth`와 구분하세요.
+
+| 선택 | Compose | View | 확인할 결과 |
+|---|---|---|---|
+| 비례 숫자 pnum | TextStyle | TextView | 숫자마다 전진 폭이 다를 수 있음 |
+| 표 숫자 tnum | TextStyle | TextView | 숫자의 전진 폭을 통일. 구두점은 별도 |
+| 표준 합자 liga | SpanStyle | MetricAffectingSpan | office의 글리프 결합이 달라져도 원래 문자열은 유지 |
+
+### 처리 경로
+
+```mermaid
+flowchart TD
+  subgraph APK["Application APK"]
+  A["Compose BasicText"]
+  B["TextStyle / SpanStyle"]
+  C["AndroidX Paragraph"]
+  D["AndroidTextPaint"]
+  A --> B --> C --> D
+  E["View Application"]
+  end
+  subgraph OS["Android OS"]
+  V["TextView"]
+  T["TextPaint"]
+  L["Platform Text Layout"]
+  M["Minikin / Font Selection"]
+  H["HarfBuzz / OpenType Shaping"]
+  R["Canvas / Rendering"]
+  F["System Font / Fallback Font"]
+  V --> T --> L
+  L --> M --> H --> R
+  F --> M
+  end
+  E --> V
+  D --> L
+  classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+  classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+  classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+  class A,B,C,D,E apk
+  class V view
+  class T,L,M,H,R,F shared
+```
+
+공개 API를 기준으로 책임을 나눈 개념도입니다. OEM의 TextView 기본 설정만 바뀌어도 앱에 포함된 Compose가 이를 자동 상속한다고 가정할 수 없습니다. 기존 APK에서도 OS의 대체 글꼴이 바뀌면 지원 기능이 달라질 수 있습니다.
+
+### Compose 전체와 구간 설정
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun FontFeatureSample() {
+    val baseStyle = TextStyle(fontSize = 32.sp, fontFamily = FontFamily.SansSerif)
+    Column {
+        BasicText("11:11 08:08", style = baseStyle.copy(fontFeatureSettings = "'pnum' 1"))
+        BasicText("11:11 08:08", style = baseStyle.copy(fontFeatureSettings = "'tnum' 1"))
+        BasicText(text = buildAnnotatedString {
+            withStyle(SpanStyle(fontFeatureSettings = "'liga' 0")) { append("office") }
+            append(" / ")
+            withStyle(SpanStyle(fontFeatureSettings = "'liga' 1")) { append("office") }
+        }, style = baseStyle)
+    }
+}
+```
+
+### View 측정과 그리기
+
+원고에서 확인한 범위입니다. 마지막 구간을 화면에 붙이는 부분은 확보하지 못해 코드가 중간에서 끝납니다.
+
+```kotlin
+import android.content.Context
+import android.graphics.Typeface
+import android.os.Build
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.MetricAffectingSpan
+import android.widget.LinearLayout
+import android.widget.TextView
+
+class FontFeatureSpan(private val features: String) : MetricAffectingSpan() {
+    override fun updateMeasureState(textPaint: TextPaint) { applyFeatures(textPaint) }
+    override fun updateDrawState(textPaint: TextPaint) { applyFeatures(textPaint) }
+    private fun applyFeatures(paint: TextPaint) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            paint.fontFeatureSettings = features
+        }
+    }
+}
+
+fun createFontFeatureSample(context: Context): LinearLayout {
+    return LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        fun addSample(features: String) {
+            addView(TextView(context).apply {
+                text = "11:11 08:08"
+                textSize = 32f
+                typeface = Typeface.SANS_SERIF
+                if (Build.VERSION.SDK_INT >= 21) {
+                    fontFeatureSettings = features
+                }
+            })
+        }
+        addSample("'pnum' 1")
+        addSample("'tnum' 1")
+        val content = SpannableString( "office / office" ).apply {
+            setSpan( FontFeatureSpan("'liga' 0"), 0, 6, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE )
+            setSpan( FontFeatureSpan("'liga' 1"), 9, 15, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE )
+        }
+```
+
+### 검증 조건
+
+Android TextView와 Paint의 설정은 API 21 이상입니다. Compose는 채택한 UI Text에서 TextStyle과 SpanStyle을 확인하세요. 이 저장소의 BOM 2025.12.00과 minSdk 26은 예제의 최소 요구 버전을 뜻하지 않습니다. 동일한 파일과 배율로 숫자 폭과 합자 표시를 각각 비교하세요. [숫자 폭 비교 실험](briefing-visuals.md#lab-text53)의 합성 모델은 0~9 순서로 0.58, 0.36, 0.56, 0.56, 0.58, 0.56, 0.58, 0.52, 0.60, 0.58em을 사용합니다. 표 숫자는 0.60em, 콜론은 두 경우 모두 0.25em입니다.
+
+2026-12-31 공식 문서 확인. 예제 빌드 및 기기 실행 미확인.
+
+- [OpenType pnum·tnum](https://learn.microsoft.com/en-us/typography/opentype/spec/features_pt)
+- [OpenType liga](https://learn.microsoft.com/en-us/typography/opentype/spec/features_ko)
+- [SpanStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle)
+- [TextView](https://developer.android.com/reference/android/widget/TextView)
+- [TextStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle)
+
+## 가변 폰트의 굵기와 폭
+
+정적 글꼴에서 별도 파일로 제공하던 여러 굵기를 가변 글꼴은 한 파일의 축 값으로 표현할 수 있습니다. 예를 들어 550 굵기에 폭 90을 요청할 때는 파일이 두 축을 모두 지원하는지 먼저 확인합니다.
+
+### 주요 Variation Axis
+
+| Axis | 의미 | 일반적인 값 예시 |
+|---|---|---|
+| `wght` | Weight, 굵기 | 100~900 |
+| `wdth` | Width, 글자 폭 | 75~125 |
+| `opsz` | Optical Size | 8~72 |
+| `slnt` | Slant, 기울기 | -12~0 |
+| `ital` | Italic | 0 또는 1 |
+| 사용자 정의 Axis | 폰트별 고유 디자인 속성 | 폰트마다 다름 |
+
+위 범위는 설명용 예시입니다. 실제 지원 범위는 폰트의 `fvar` 테이블에 정의됩니다.
+
+### OpenType Feature와의 차이
+
+| 구분 | Font Feature | Font Variation |
+|---|---|---|
+| 대표 설정 | `tnum`, `liga` | `wght`, `wdth` |
+| 주요 목적 | 글리프 선택 및 배치 | 글리프 디자인 변형 |
+| Compose | `fontFeatureSettings` | `FontVariation.Settings` |
+| View | `fontFeatureSettings` | `fontVariationSettings` |
+| 값의 형태 | 활성화·비활성화 또는 정수 | 축별 수치 |
+| 폰트 지원 필요 | 필요 | 필요 |
+
+
+### Compose·View API 대응표
+
+| 기능 | Compose | Android View |
+|---|---|---|
+| 가변 폰트 로드 | `Font()` | `Resources.getFont()` 또는 `Typeface.Builder` |
+| Variation 설정 | `FontVariation.Settings` | `setFontVariationSettings()` |
+| 굵기 선택 | `FontWeight` | `Typeface.create()` |
+| 굵기 축 직접 제어 | `FontVariation.weight()` | `'wght' 550` |
+| 폭 축 제어 | `FontVariation.width()` | `'wdth' 90` |
+| Optical Size | `FontVariation.opticalSizing(24.sp)` | `'opsz' 24` |
+| 사용자 정의 축 | `FontVariation.Setting()` | 축 태그 문자열 |
+| 폰트 패밀리 | `FontFamily` | `Typeface` |
+| 결과 측정 | `TextMeasurer` | `TextPaint` |
+| 런타임 변경 | Compose State 및 재구성 | TextView 속성 변경 |
+
+주의할 점은 Compose의 `FontWeight`가 폰트 선택을 위한 논리적 속성이고, `FontVariation.weight()`는 실제 Variation Axis 설정이라는 것입니다. 두 값을 일관되게 관리해야 합니다.
+
+
+
+### APK와 OS의 책임
+
+```mermaid
+flowchart TD
+    subgraph APK["Application APK"]
+        A["Compose Text / BasicText"]
+        B["TextStyle / FontFamily"]
+        C["FontVariation.Settings"]
+        D["AndroidX Font Resolver"]
+        E["Bundled Variable Font"]
+
+        A --> B --> C --> D
+        E --> D
+    end
+
+    subgraph OS["Android OS"]
+        V["TextView"]
+        S["fontVariationSettings"]
+        T["Typeface / Font Builder"]
+        F["System Font / Fallback"]
+        M["Minikin / HarfBuzz"]
+        R["Glyph Rendering"]
+
+        V --> S --> T
+        F --> T
+        T --> M --> R
+    end
+
+    D --> T
+
+    classDef apk fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef view fill:#fee2e2,stroke:#dc2626,color:#450a0a
+    classDef shared fill:#dcfce7,stroke:#16a34a,color:#052e16
+
+    class A,B,C,D,E apk
+    class V,S view
+    class T,F,M,R shared
+```
+
+글꼴 선택과 렌더링의 개념도입니다. 실제 호출 순서나 모든 글리프의 폴백을 보장하지 않습니다. 공통 라이브러리에서는 타이포그래피 토큰과 글꼴 선택 정책을 분리하고 양쪽 어댑터에 같은 축 값을 전달하는 방식을 제안합니다. OEM이 TextView 기본값만 바꾸면 기존 APK에 포함된 Compose의 명시적 축 설정까지 바뀐다고 볼 수 없습니다. 시스템 폴백 글꼴 변경은 양쪽의 미지원 문자에 영향을 줄 수 있습니다.
+
+[가변 폰트 실험](briefing-visuals.md#lab-text51)에서 문구, 굵기, 폭, 크기를 조절하세요. 예상 폭은 코드 포인트 수 × 크기 × 0.55 × 폭 / 100입니다. 이 계산은 굵기를 무시하지만 실제 굵기 변경은 자간과 줄바꿈에도 영향을 줄 수 있습니다.
+
+### Kotlin 구현 예제
+
+두 예제 모두 `res/font/variable_font.ttf`에 `wght`, `wdth` 축을 지원하는 동일한 폰트를 배치하는 것을 전제로 합니다.
+
+#### 6.1 Compose
+
+```kotlin
+import android.os.Build
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.unit.sp
+
+@OptIn(ExperimentalTextApi::class)
+@Composable
+fun VariableFontSample(
+    weight: Int = 550,
+    width: Float = 90f
+) {
+    val fontFamily = remember(weight, width) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            FontFamily(
+                Font(
+                    resId = R.font.variable_font,
+                    weight = FontWeight(weight),
+                    variationSettings =
+                        FontVariation.Settings(
+                            FontVariation.weight(weight),
+                            FontVariation.width(width)
+                        )
+                )
+            )
+        } else {
+            FontFamily.SansSerif
+        }
+    }
+
+    BasicText(
+        text = "Variable Font 123",
+        style = TextStyle(
+            fontFamily = fontFamily,
+            fontWeight = FontWeight(weight),
+            fontSize = 32.sp
+        ),
+        onTextLayout = { result ->
+            android.util.Log.d(
+                "VariableFont",
+                "width=${result.size.width}"
+            )
+        }
+    )
+}
+```
+
+실제 프로젝트에서는 `weight`와 `width`의 범위를 폰트가 지원하는 값으로 제한해야 합니다. `R`은 프로젝트의 리소스 클래스이며, 채택 Compose 버전에 따라 실험 API opt-in 요구사항이 달라질 수 있습니다.
+
+#### 6.2 Android View
+
+```kotlin
+import android.content.Context
+import android.graphics.Typeface
+import android.os.Build
+import android.widget.TextView
+
+fun createVariableFontView(
+    context: Context,
+    weight: Int = 550,
+    width: Float = 90f
+): TextView {
+    return TextView(context).apply {
+        text = "Variable Font 123"
+        textSize = 32f
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            typeface = context.resources.getFont(
+                R.font.variable_font
+            )
+
+            val applied = setFontVariationSettings(
+                "'wght' $weight, 'wdth' $width"
+            )
+
+            android.util.Log.d(
+                "VariableFont",
+                "settingsApplied=$applied"
+            )
+        } else {
+            typeface = Typeface.SANS_SERIF
+        }
+
+        post {
+            android.util.Log.d(
+                "VariableFont",
+                "width=${paint.measureText(text.toString())}"
+            )
+        }
+    }
+}
+```
+
+`setFontVariationSettings()`의 반환값만으로 모든 축이 시각적으로 적용되었는지 판단하지 말고, 실제 측정 결과와 렌더링 결과를 함께 검사해야 합니다.
+
+### 버전 및 빌드 조건
+
+| 항목 | 조건 |
+|---|---|
+| 플랫폼 Variable Font | Android API 26 이상 |
+| `TextView.setFontVariationSettings()` | API 26 이상 |
+| `Resources.getFont()` | API 26 이상 |
+| Compose `FontVariation` | UI Text 1.3.0부터 weight·width 제공 |
+| Compose BOM | 채택 버전의 공식 매핑 확인 필요 |
+| View 예제 compileSdk | 26 이상 |
+| Compose minSdk | 채택 AndroidX 릴리스에 따름 |
+| API 26 미만 | 예제에서는 시스템 폰트 fallback |
+| AGP / Kotlin | AAR metadata 및 Compose Compiler 호환 조건 적용 |
+
+
+### 비교 절차와 한계
+
+Compose 로그는 제약이 반영된 레이아웃 폭이고 View 로그는 문자열의 전진 폭입니다. 두 숫자를 직접 빼지 마세요. 같은 컨테이너 폭과 글꼴 배율에서 두 레이아웃의 첫 줄 끝 인덱스와 줄 수, 잘림을 비교하고 한글과 이모지를 섞어 폴백을 별도로 확인합니다.
+
+[기존 FX-07 실험](effects-motion.md)은 앱 0.2.0의 Roboto 리소스를 사용합니다. 앱 설정(Compose BOM 2025.12.00, compileSdk 36, minSdk 26)과 위 예제의 별도 리소스를 구분하세요. API 26 미만 분기는 이 앱에서 실행되지 않습니다.
+
+2026-12-31 공개 API 문서 확인. 두 스니펫 컴파일, 에뮬레이터 및 삼성 단말 실측은 미수행입니다.
+
+- [FontVariation](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/font/FontVariation)
+- [TextView](https://developer.android.com/reference/android/widget/TextView)
+- [Resources](https://developer.android.com/reference/android/content/res/Resources)
+- [TextStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle)
+- [Paint](https://developer.android.com/reference/android/graphics/Paint)
+- [OpenType fvar](https://learn.microsoft.com/en-us/typography/opentype/spec/fvar)
+- [Compose 글꼴](https://developer.android.com/develop/ui/compose/text/fonts)
+
 ## 캐시 수명과 갱신
 
 | 소유 계층 | 확인할 값 | 동작을 해석하는 방법 |
@@ -197,6 +559,9 @@ fun probeViewFont(view: TextView, face: Typeface, report: (Int, Int, Int) -> Uni
 
 - 2026-12-05 · 측정과 Effects 문서의 실험을 캐시·프레임 분석 가이드로 연결했습니다.
 - 2026-12-09 · 공개용 브리핑 초안의 글꼴 해석, fallback, 가변 글꼴과 캐시 수명 분석을 기존 성능 문서에 통합했습니다. [Briefing inbox #21](https://github.com/seungwan-woo/compose-text-lab/issues/21)
+
+- 2026-12-31 · [#53](https://github.com/seungwan-woo/compose-text-lab/issues/53)에서 숫자 폭과 합자 설정 발췌를 추가했습니다.
+- 2026-12-31 · [#51](https://github.com/seungwan-woo/compose-text-lab/issues/51) 발췌에서 굵기·폭 비교, 두 예제와 측정 한계를 추가했습니다. 전체 원문과 위젯은 미확보입니다.
 
 ## 브리핑 시각 자료
 

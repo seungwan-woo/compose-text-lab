@@ -31,6 +31,19 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text55': {
+        const gap = control('alignment').value === 'justify' ? (a - 185) / 3 : 8;
+        lab.querySelector('rect').setAttribute('width', a);
+        let left = 10;
+        lab.querySelectorAll('g text').forEach((word, index) => {
+          const width = [65, 28, 43, 49][index];
+          word.setAttribute('x', left + width / 2);
+          left += width + gap;
+        });
+        const done = lab.querySelectorAll('input:checked').length;
+        output.textContent = '간격 ' + gap.toFixed(1) + 'px · 사용 폭 ' + Math.round(185 + 3 * gap) + 'px · 확인 ' + done + '/6';
+        break;
+      }
       case 'text41': {
         const merged = control('merge').checked;
         const contour = points => {
@@ -253,6 +266,29 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
         sample.style.width = `${width}px`;
         sample.style.fontSize = `${(fit ?? 12) * multiplier}px`;
         output.textContent = `폭 ${width}px · FontScale ${scale}% · ${fit ? `선택 후보 ${fit}sp` : '최소 후보도 넘침'} (근사)`;
+        break;
+      }
+      case 'text53': {
+        const time = control('time').value;
+        const units = [58,36,56,56,58,56,58,52,60,58];
+        const digits = time.replace(':', '');
+        const proportional = Array.from(digits).reduce((sum, digit) => sum + units[Number(digit)], 25);
+        const tabular = 25 + digits.length * 60;
+        const widths = [proportional, tabular].map(unit => unit * a / 100);
+        lab.querySelectorAll('rect').forEach((bar, i) => bar.setAttribute('width', widths[i] * 1.5));
+        output.textContent = time + ' · 비례 ' + widths[0] + ' · 표 숫자 ' + widths[1];
+        break;
+      }
+      case 'text51': {
+        const sample = control('sample').value;
+        const glyphs = lab.querySelector('svg text');
+        glyphs.textContent = sample;
+        glyphs.setAttribute('font-weight', a);
+        glyphs.setAttribute('transform', 'scale(' + b / 100 + ' 1)');
+        glyphs.setAttribute('font-size', c);
+        const count = Array.from(sample).length;
+        const estimate = Math.round(count * c * 0.55 * b) / 100;
+        output.textContent = count + '자 · 굵기 ' + a + ' · 폭 ' + b + '% · 크기 ' + c + ' · 예상 폭 ' + estimate;
         break;
       }
       case 'variable': {
