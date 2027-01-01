@@ -1,0 +1,31 @@
+name: Close verified briefings
+on:
+  schedule:
+    - cron: '20 1,7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: verified-briefing-closure
+  cancel-in-progress: false
+
+jobs:
+  close:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check reviewed sources and live Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_PAGES_URL: ${{ vars.PUBLISHED_PAGES_URL }}
+        run: python .github/pages/close-reviewed.py

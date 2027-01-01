@@ -293,7 +293,7 @@ def verified_issue_publication(repository, commit, index, guides):
         summary(f"Verified mapped guide: {base}/{routes[guide]}")
 
 
-def close_inbox_issue(repository, number, publication, record, index):
+def close_inbox_issue(repository, number, publication, record, index, *, automatic=False):
     if record.get("status") != "published":
         raise ValueError("Issue must have a published disposition in the reviewed registry")
     checksum = record.get("source_sha256")
@@ -315,9 +315,18 @@ def close_inbox_issue(repository, number, publication, record, index):
     check_issue()
     verified_issue_publication(repository, publication, index, guides)
     check_issue()
+    if automatic:
+        if latest_main() != publication:
+            raise ValueError("Main moved during verification")
+        if api_pages(endpoint + "/comments?per_page=100"):
+            raise ValueError("Follow-up comments require manual review")
+        check_issue()
     closed = api(endpoint, "-X", "PATCH", "-f", "state=closed", "-f", "state_reason=completed")
     if closed.get("state") != "closed" or issue_metadata(repository, closed)["source_sha256"] != checksum:
         raise ValueError("Issue closure did not return the expected reviewed source; inspect the Issue")
+    if automatic:
+        links = "\n".join(f"- {pages_url(repository)}/guide/{guide}.html" for guide in guides)
+        api(endpoint + "/comments", "-f", f"body=원고 해시와 Pages 배포 커밋 `{publication}`을 확인해 마감했습니다.\n\n{links}")
     summary(f"Closed reviewed Issue #{number} after verifying Pages revision `{publication}`.")
 
 
