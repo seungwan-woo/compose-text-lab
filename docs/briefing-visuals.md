@@ -5,13 +5,13 @@ summary: "APK와 플랫폼 경계, 레이아웃, 편집, 선택 및 글꼴 도�
 category: briefings
 language: ko
 created: "2026-12-09"
-last_verified: "2026-12-31"
+last_verified: "2027-01-02"
 verification:
   source: false
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Justification", "TextAlign.Justify", "양쪽 정렬", "Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
+keywords: ["서브픽셀", "isLinearText", "TextDirection", "LayoutDirection", "getHorizontalPosition", "getSecondaryHorizontal", "Justification", "TextAlign.Justify", "양쪽 정렬", "Mermaid", "Draw.io", "SVG", "PNG", "Focus Restoration", "Semantics", "AutoSize", "Variable Fonts", "Font Cache", "PerLine", "TextLinkStyles", "InlineTextContent", "Text Geometry", "TextGeometricTransform", "TextIndent", "TextDecoration", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "최소 가독성", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
 related: ["multilingual-lines", "oem-compatibility", "measurement", "selection-toolbar", "ime-composition", "text-accessibility", "text-autosize", "text-performance", "briefing-publication", "rich-text"]
 ---
 
@@ -162,6 +162,28 @@ Mermaid 렌더러가 연결되지 않아도 아래 SVG와 PNG를 열 수 있습�
 2026-12-31 · [#55 정렬 실험](#lab-text55) · [Compose와 View 비교](multilingual-lines.md#줄바꿈-이후의-양쪽-정렬)
 
 310px에서 시작 정렬은 209px를 쓰고, 양쪽 정렬은 세 간격을 각각 약 41.7px로 늘립니다. 마지막 줄은 그대로 둡니다. 체크 목록은 사용자가 직접 표시하며 새로고침하면 초기화됩니다.
+
+## 이동과 다국어 커서 실험
+
+2027-01-02 · 원고의 계산 명세로 만든 개념 모델입니다. 실제 Android 측정값은 각 정본의 절차로 확인하세요.
+
+### 서브픽셀 이동과 TextMotion
+
+[#56 실험](#lab-text56) · [서브픽셀 이동과 TextMotion](effects-motion.md#서브픽셀-이동과-textmotion)
+
+위치 10.4px를 반올림하면 10px입니다. 그림에서 두 위치의 차이는 12배로 확대됩니다.
+
+### 배치 방향과 문단 방향
+
+[#57 실험](#lab-text57) · [배치 방향과 문단 방향](multilingual-lines.md#배치-방향과-문단-방향)
+
+RTL 화면에서 숫자만 있는 문단을 Content에서 LTR로 바꿔 보세요. 배치 기준은 그대로입니다.
+
+### BiDi 경계의 두 커서 좌표
+
+[#59 실험](#lab-text59) · [BiDi 경계의 두 커서 좌표](multilingual-lines.md#bidi-경계의-두-커서-좌표)
+
+고정 폭 35px에서 오프셋 3의 두 좌표는 105px와 210px입니다. 오프셋 4에서는 같은 위치를 가리킵니다.
 
 ## 원본과 검증 상태
 

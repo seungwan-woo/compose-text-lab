@@ -11,6 +11,12 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       update();
     });
   }
+  if (lab.dataset.briefingLab === 'text57') {
+    lab.querySelector('button').addEventListener('click', () => {
+      lab.querySelectorAll('select').forEach(select => { select.selectedIndex = 0; });
+      update();
+    });
+  }
   function update(event) {
     if (lab.dataset.briefingLab === 'text40') {
       if (event?.target === control('mode')) {
@@ -31,6 +37,37 @@ for (const lab of document.querySelectorAll('[data-briefing-lab]')) {
       output.textContent = description;
     }
     switch (lab.dataset.briefingLab) {
+      case 'text56': {
+        const group = lab.querySelector('g');
+        group.setAttribute('font-size', 18 + b);
+        group.children[0].setAttribute('x', 55 + Math.round(a) * 12);
+        group.children[1].setAttribute('x', 55 + a * 12);
+        output.textContent = '정수 ' + Math.round(a) + 'px · 소수 ' + a.toFixed(1) + 'px · 글자 크기 ' + (18 + b);
+        break;
+      }
+      case 'text57': {
+        const layout = control('layout').value;
+        const policy = control('policy').value;
+        const sample = control('sample');
+        const direction = policy === 'Content' ? [layout, 'LTR', 'RTL', 'LTR'][sample.selectedIndex] : policy;
+        const label = lab.querySelector('svg text');
+        label.textContent = sample.value;
+        label.setAttribute('direction', direction.toLowerCase());
+        label.setAttribute('x', direction === 'RTL' ? 270 : 50);
+        lab.querySelector('rect').setAttribute('x', layout === 'RTL' ? 286 : 12);
+        const arrow = value => value === 'RTL' ? 'RTL ←' : 'LTR →';
+        output.textContent = '배치 ' + arrow(layout) + ' · 문단 ' + arrow(direction);
+        break;
+      }
+      case 'text59': {
+        const primary = [0,1,2,3,5,4,6][a] * b;
+        const secondary = [0,1,2,6,5,4,3][a] * b;
+        const points = control('focus').value === 'Primary' ? [secondary, primary] : [primary, secondary];
+        lab.querySelectorAll('g text').forEach((glyph, i) => glyph.setAttribute('x', 20 + (i + 0.5) * b));
+        lab.querySelectorAll('path').forEach((line, i) => line.setAttribute('d', 'M' + (20 + points[i]) + ' 12v60'));
+        output.textContent = 'Primary ' + primary + 'px · Secondary ' + secondary + 'px · 차이 ' + Math.abs(primary - secondary) + 'px';
+        break;
+      }
       case 'text55': {
         const gap = control('alignment').value === 'justify' ? (a - 185) / 3 : 8;
         lab.querySelector('rect').setAttribute('width', a);

@@ -255,6 +255,36 @@
       ],
       "original": "full-technical-text; interaction-specification",
       "source_sha256": "f0c52b35b26c3f70e7330e81763a1faeeda993e9e91df67ac85f74943474ff3f"
+    },
+    {
+      "number": 56,
+      "status": "published",
+      "guides": [
+        "effects-motion",
+        "briefing-visuals"
+      ],
+      "original": "full-technical-text; interaction-specification",
+      "source_sha256": "d0ec48a637970096f1ce2efdac5561f35a30f500c355473576876a99ff6310e5"
+    },
+    {
+      "number": 57,
+      "status": "published",
+      "guides": [
+        "multilingual-lines",
+        "briefing-visuals"
+      ],
+      "original": "full-technical-text; interaction-specification",
+      "source_sha256": "584f82690c6a1b95688841de8894d97377a9ef7f10142c73a9a9036cd976cddb"
+    },
+    {
+      "number": 59,
+      "status": "published",
+      "guides": [
+        "multilingual-lines",
+        "briefing-visuals"
+      ],
+      "original": "full-technical-text; interaction-specification",
+      "source_sha256": "7cd1fb9fe464975372df493d2d22755e7d5d2cbf44ac736d4873b477f647398f"
     }
   ]
 }
