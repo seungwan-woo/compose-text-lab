@@ -66,7 +66,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-12-09",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-02",
       "verification": {
         "source": false,
         "build": false,
@@ -74,6 +74,12 @@
         "samsung_device": false
       },
       "keywords": [
+        "서브픽셀",
+        "isLinearText",
+        "TextDirection",
+        "LayoutDirection",
+        "getHorizontalPosition",
+        "getSecondaryHorizontal",
         "Justification",
         "TextAlign.Justify",
         "양쪽 정렬",
@@ -137,7 +143,7 @@
       "category": "briefings",
       "language": "ko",
       "created": "2026-11-29",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-02",
       "verification": {
         "source": true,
         "build": false,
@@ -145,6 +151,12 @@
         "samsung_device": false
       },
       "keywords": [
+        "서브픽셀",
+        "isLinearText",
+        "TextDirection",
+        "LayoutDirection",
+        "getHorizontalPosition",
+        "getSecondaryHorizontal",
         "Justification",
         "TextAlign.Justify",
         "양쪽 정렬",
@@ -227,7 +239,7 @@
       "summary": "레이어 이동, Canvas 다시 그리기, 가변 폰트의 호출 횟수와 첫 줄 폭을 비교합니다.",
       "category": "effects",
       "language": "ko",
-      "last_verified": null,
+      "last_verified": "2027-01-02",
       "verification": {
         "source": true,
         "build": true,
@@ -235,6 +247,8 @@
         "samsung_device": false
       },
       "keywords": [
+        "서브픽셀",
+        "isLinearText",
         "Shadow",
         "Gradient",
         "Stroke",
@@ -427,7 +441,7 @@
       "summary": "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다.",
       "category": "line-breaking",
       "language": "ko",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-02",
       "verification": {
         "source": true,
         "build": true,
@@ -435,6 +449,10 @@
         "samsung_device": false
       },
       "keywords": [
+        "TextDirection",
+        "LayoutDirection",
+        "getHorizontalPosition",
+        "getSecondaryHorizontal",
         "Justification",
         "TextAlign.Justify",
         "양쪽 정렬",

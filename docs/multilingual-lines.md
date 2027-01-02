@@ -4,13 +4,13 @@ title: "ICU · BiDi · 다국어 줄바꿈"
 summary: "ICU 경계와 실제 줄바꿈, BiDi 커서를 같은 폭의 Compose와 TextView에서 비교합니다."
 category: line-breaking
 language: ko
-last_verified: "2026-12-31"
+last_verified: "2027-01-02"
 verification:
   source: true
   build: true
   emulator: true
   samsung_device: false
-keywords: ["Justification", "TextAlign.Justify", "양쪽 정렬", "ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode", "CJK", "금칙", "LineBreakConfig", "Hyphens", "줄바꿈 정책"]
+keywords: ["TextDirection", "LayoutDirection", "getHorizontalPosition", "getSecondaryHorizontal", "Justification", "TextAlign.Justify", "양쪽 정렬", "ICU", "BiDi", "LineBreak", "Hyphenation", "BreakIterator", "Unicode", "CJK", "금칙", "LineBreakConfig", "Hyphens", "줄바꿈 정책"]
 related: ["briefing-visuals", "measurement", "text-input", "unicode-grapheme"]
 ---
 
@@ -392,3 +392,353 @@ One UI 공통 컴포넌트에서는 정렬 정책과 플랫폼 구현을 분리�
 첫 줄의 좌우 좌표 차이와 View의 줄 폭은 후행 공백 처리 등이 달라 직접 비교하기 어렵습니다. 같은 줄 끝 인덱스를 먼저 확인하고, 양쪽에서 getLineLeft와 getLineRight를 기록한 뒤 마지막 줄과 중간 줄을 구분하세요. View에서 시작 정렬로 돌아갈 때는 gravity와 별도로 justificationMode를 NONE으로 되돌립니다.
 
 2026-12-31 · [#55 양쪽 정렬](https://github.com/seungwan-woo/compose-text-lab/issues/55)을 추가했습니다. 문서 상단 빌드·에뮬레이터 기록은 기존 실험에만 해당합니다.
+
+## 배치 방향과 문단 방향
+
+[#57 실험](briefing-visuals.md#lab-text57) · 숫자만 있는 문단에서 Content와 Ltr을 번갈아 설정한 뒤 문단 방향과 정렬 위치를 따로 기록합니다.
+
+기존 RTL·BiDi 분석을 확장하여, UI의 배치 방향과 텍스트 문단의 방향을 독립적으로 제어하는 방법을 살펴봅니다.
+
+RTL 화면에서도 전화번호 문단에 LTR을 지정할 수 있습니다.
+
+전화번호, URL, 제품 모델명, 아랍어와 영어가 혼합된 문자열에서 이 차이가 중요합니다.
+
+### 아키텍처 비교
+
+View에서는 TextView와 EditText가 View.textDirection과 방향 판정 정책을 거쳐 Layout으로 연결됩니다. Compose에서는 APK 안의 BasicText와 Text가 TextStyle.textDirection을 통해 문단 방향을 결정합니다. 두 경로 모두 Android의 텍스트 배치와 BiDi 처리에 의존할 수 있습니다. 8절 그림은 논리적 책임을 나타내며 실제 호출 경로는 버전에 따라 다릅니다.
+
+### API 대응표
+
+| 기능 | Compose | Android View |
+|---|---|---|
+| UI 배치 방향 | `LocalLayoutDirection` | `layoutDirection` |
+| 문단 방향 | `TextStyle.textDirection` | `textDirection` |
+| LTR 강제 | `TextDirection.Ltr` | `TEXT_DIRECTION_LTR` |
+| RTL 강제 | `TextDirection.Rtl` | `TEXT_DIRECTION_RTL` |
+| 내용 기반 LTR fallback | `ContentOrLtr` | `TEXT_DIRECTION_FIRST_STRONG_LTR` |
+| 내용 기반 RTL fallback | `ContentOrRtl` | `TEXT_DIRECTION_FIRST_STRONG_RTL` |
+| 정렬 | `TextAlign` | `gravity`, `textAlignment` |
+
+두 API의 대응 관계는 의미상 유사하지만 모든 입력에 대한 픽셀 단위 동일성을 보장하지 않습니다.
+
+### 방향 제어 인터랙티브 Lab
+
+UI 방향은 LTR·RTL, 문단 정책은 LTR·RTL·Content를 선택합니다. 입력 예시는 123-456, Galaxy 123, مرحبا 123, 모델 123입니다. 초기값과 초기화 결과는 RTL UI, Content, 123-456입니다.
+
+고정 문단 방향은 선택한 값을 따릅니다. 이 예제의 Content는 첫 강한 방향 문자로 결정하며, 숫자와 하이픈만 있으면 UI 방향을 따릅니다. RTL UI에서 123-456의 문단은 Content일 때 RTL, Ltr을 지정하면 LTR입니다. 숫자의 표시 순서를 뒤집는다는 뜻은 아닙니다. Compose Paragraph를 직접 생성할 때는 강한 방향 문자가 없으면 LocaleList가 기준이 될 수 있습니다.
+
+배치 방향에 따라 시작 쪽에 사각형을 놓고 문단 방향에 맞춰 예시 문자열을 표시합니다. 두 결과를 화살표와 텍스트로 함께 읽을 수 있게 하고 키보드로 선택과 초기화를 지원합니다. 네 입력을 설명하는 모델이며 Unicode BiDi 전체나 커서 이동을 모사하지 않습니다.
+
+### Kotlin 구현
+
+#### Compose
+
+```kotlin
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun DirectionProbe() {
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Rtl
+    ) {
+        BasicText(
+            text = "123-456",
+            style = TextStyle(
+                fontSize = 20.sp,
+                textDirection = TextDirection.Ltr
+            )
+        )
+    }
+}
+```
+
+#### Android View
+
+```kotlin
+import android.content.Context
+import android.view.View
+import android.widget.TextView
+
+fun createDirectionProbe(context: Context): TextView {
+    return TextView(context).apply {
+        text = "123-456"
+        textSize = 20f
+
+        layoutDirection = View.LAYOUT_DIRECTION_RTL
+        textDirection = View.TEXT_DIRECTION_LTR
+    }
+}
+```
+
+두 예제는 RTL UI에서 LTR 문단을 명시적으로 요청합니다. 실제 정렬 위치와 문단 방향을 동일한 개념으로 해석하면 안 됩니다.
+
+### OEM 상품화 관점
+
+| 변경 계층 | 기존 View APK | 기존 Compose APK |
+|---|---|---|
+| TextView 방향 결정 정책 | 적용 가능 | 직접 적용되지 않음 |
+| Compose TextStyle 기본 정책 | 해당 없음 | 라이브러리 업데이트 필요 |
+| 공유 플랫폼 BiDi 처리 | 영향 가능 | 영향 가능 |
+| 시스템 글꼴 및 shaping | 영향 가능 | 영향 가능 |
+
+One UI에서 방향 처리 정책을 상품화할 경우, TextView 수정만으로 기존 서드파티 Compose APK까지 동일한 동작을 보장하기 어렵습니다.
+
+특히 명시적인 `TextDirection.Ltr` 같은 앱의 의도를 OEM 기본 정책으로 덮어쓰지 않도록 해야 합니다.
+
+### 회귀 테스트
+
+| 테스트 입력 | 검증 대상 |
+|---|---|
+| `123-456` | 강한 방향 문자가 없는 문자열 |
+| `Galaxy 123` | LTR 문단 |
+| `مرحبا 123` | RTL 문단과 숫자 혼합 |
+| `모델 123` | 한국어 문단 |
+| `ABC مرحبا` | 혼합 방향 문자열 |
+| URL 및 괄호 포함 문자열 | 중립 문자 및 구두점 처리 |
+
+각 입력에 대해 UI 방향 2종과 문단 방향 정책 3종을 조합하면 총 36개 기본 테스트 케이스를 구성할 수 있습니다.
+
+추가로 편집 가능한 텍스트에서는 커서 이동, 선택 범위, 복사 결과를 확인해야 합니다.
+
+### 버전 및 검증 범위
+
+| 항목 | 적용 조건 |
+|---|---|
+| Compose TextDirection | Compose UI Text 1.0.0부터 제공 |
+| View 배치 방향 및 강제 LTR·RTL | Android API 17 이상 |
+| TEXT_DIRECTION_FIRST_STRONG_LTR 및 RTL | Android API 23 이상 |
+| Compose 예제 | Foundation 및 UI Text 의존성 필요 |
+| BOM | 채택한 Compose 릴리스에 맞춰 선택 |
+| AGP/Kotlin | 채택한 라이브러리 및 컴파일러 요구사항에 종속 |
+
+공식 API 문서 확인. Kotlin 빌드, 에뮬레이터 및 삼성 단말 검증은 미실행입니다.
+
+최신 릴리스 변경사항으로 확인된 내용은 아니며 기존 API의 심화 분석입니다.
+
+### Mermaid 원본
+
+```mermaid
+flowchart TD
+    subgraph APK
+        C[Compose BasicText] --> S[TextStyle]
+        S --> D[Paragraph direction]
+        V[View API call]
+    end
+    subgraph OS
+        V --> T[TextView]
+        T --> H[Direction heuristic]
+        H --> L[Android text layout]
+        D --> L
+        L --> R[BiDi and shaping]
+    end
+    classDef view fill:#fce8e6,stroke:#c44
+    classDef compose fill:#e5eeff,stroke:#4682b4
+    classDef shared fill:#e4f4e9,stroke:#39854a
+    class V,T,H view
+    class C,S,D compose
+    class L,R shared
+```
+
+### 공식 출처
+
+공식 문서 조회 기준일: 2027-01-01.
+
+- [Compose TextDirection API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextDirection)
+- [Compose TextStyle API](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle)
+- [Android TextView API](https://developer.android.com/reference/android/widget/TextView)
+- [Android View 방향 상수](https://developer.android.com/reference/android/view/View#TEXT_DIRECTION_FIRST_STRONG_LTR)
+
+2027-01-02 · [#57 원고](https://github.com/seungwan-woo/compose-text-lab/issues/57)의 공개 API를 확인했습니다. 저장소 설정은 BOM 2025.12.00, AGP 8.13.2, Kotlin 2.2.21, minSdk 26, compileSdk 36입니다. 문서 상단의 기존 검증 기록은 이 예제에 적용되지 않습니다. 새 예제의 컴파일·에뮬레이터·삼성 단말 검증은 수행하지 않았습니다.
+
+## BiDi 경계의 두 커서 좌표
+
+[#59 실험](briefing-visuals.md#lab-text59) · 기존 다국어 실험의 carets 데이터와 비교합니다. 오프셋 3에서 두 좌표가 달라도 실제 커서가 두 개 그려져야 한다는 뜻은 아닙니다. 좌표 변환은 [측정 가이드](measurement.md)도 참고하세요.
+
+앞 절의 `TextDirection`과 `LayoutDirection` 분석을 확장하여 **하나의 논리적 텍스트 offset이 서로 다른 두 개의 시각적 커서 위치를 가질 수 있는 문제**를 살펴봅니다.
+
+고정 폭 예시에서 오프셋 3은 C 다음이자 히브리어 구간의 논리적 시작입니다. 같은 경계를 왼쪽 구간의 끝으로 보면 3칸, 오른쪽에서 시작하는 구간의 시작으로 보면 6칸입니다.
+
+### 논리적 offset과 시각적 좌표
+
+영문과 히브리어가 혼합된 LTR 문단을 예로 들어보겠습니다.
+
+논리적 순서는 A, B, C, 알레프, 베트, 기멜입니다. LTR 문단에서 화면 왼쪽부터 A, B, C, 기멜, 베트, 알레프가 보입니다.
+
+BiDi 방향 전환 지점에서는 문단의 기본 방향에 대응하는 위치와 반대 방향에 대응하는 위치가 달라질 수 있습니다. Compose와 View 모두 이를 조회하는 API를 제공합니다.
+
+### Compose와 View API 비교
+
+| 기능 | Compose | Android View |
+|---|---|---|
+| Primary 좌표 | `getHorizontalPosition(offset, true)` | `Layout.getPrimaryHorizontal()` |
+| Secondary 좌표 | `getHorizontalPosition(offset, false)` | `Layout.getSecondaryHorizontal()` |
+| 문단 방향 | `getParagraphDirection(offset)` | `getParagraphDirection(line)` |
+| Run 방향 | `getBidiRunDirection()` | `isRtlCharAt()` |
+| 좌표 → offset | `getOffsetForPosition()` | `getOffsetForHorizontal()` |
+| 커서 영역 | `getCursorRect()` | `getCursorPath()` |
+
+주의할 점은 Compose의 상대 좌표 계약과 View Layout의 좌표계를 무조건 동일하다고 가정하면 안 된다는 것입니다. 특히 RTL 문단과 padding, 스크롤, 부모 좌표 변환을 함께 확인해야 합니다.
+
+### 처리 구조
+
+```mermaid
+flowchart TD
+    subgraph APK["Application APK"]
+        C["Compose BasicText"]
+        R["TextLayoutResult"]
+        P["Primary / Secondary 조회"]
+        C --> R --> P
+    end
+    subgraph OS["Android Framework"]
+        V["TextView / EditText"]
+        L["Layout"]
+        B["BiDi Run 및 문자 배치"]
+        V --> L --> B
+    end
+    P -.-> L
+    classDef apk fill:#dbeafe,stroke:#2563eb
+    classDef view fill:#fee2e2,stroke:#dc2626
+    classDef shared fill:#dcfce7,stroke:#16a34a
+    class C,R,P apk
+    class V view
+    class L,B shared
+```
+
+파랑은 APK 내장 Compose, 빨강은 View 종속, 초록은 공유 가능한 플랫폼 계층입니다. 점선은 조건부 연계이며 실제 버전별 호출 스택을 확정한 것은 아닙니다.
+
+### Kotlin 예제
+
+#### Compose
+
+```kotlin
+import android.util.Log
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun BidiCursorProbe() {
+    val sample = "ABC\u05D0\u05D1\u05D2"
+
+    BasicText(
+        text = sample,
+        style = TextStyle(
+            fontSize = 24.sp,
+            textDirection = TextDirection.Ltr
+        ),
+        onTextLayout = { result ->
+            for (offset in 0..sample.length) {
+                val primary =
+                    result.getHorizontalPosition(
+                        offset, true
+                    )
+                val secondary =
+                    result.getHorizontalPosition(
+                        offset, false
+                    )
+
+                Log.d(
+                    "BidiProbe",
+                    "$offset: $primary / $secondary"
+                )
+            }
+        }
+    )
+}
+```
+
+#### Android View
+
+```kotlin
+import android.content.Context
+import android.util.Log
+import android.view.View
+import android.widget.TextView
+
+fun createBidiCursorProbe(
+    context: Context
+): TextView = TextView(context).apply {
+    text = "ABC\u05D0\u05D1\u05D2"
+    textSize = 24f
+    textDirection = View.TEXT_DIRECTION_LTR
+    includeFontPadding = false
+    setPadding(0, 0, 0, 0)
+
+    addOnLayoutChangeListener {
+        _, _, _, _, _, _, _, _, _ ->
+        layout?.let { result ->
+            for (offset in 0..text.length) {
+                val primary =
+                    result.getPrimaryHorizontal(offset)
+                val secondary =
+                    result.getSecondaryHorizontal(offset)
+
+                Log.d(
+                    "BidiProbe",
+                    "$offset: $primary / $secondary"
+                )
+            }
+        }
+    }
+}
+```
+
+두 예제는 기존 Activity에 추가하는 컴포넌트 단위 프로브입니다. 한 줄에 전체 문자열이 들어가는 충분한 너비를 제공해야 합니다. 실제 빌드는 미실행입니다.
+
+### 인터랙티브 BiDi Lab
+
+초기 offset은 3, 폭은 35px(25~45px, 5px 간격)이고 Primary를 강조합니다. 논리 순서와 시각 순서를 함께 보여 주며 고정 폭 모델로 한정합니다. 입력 offset 0~6, 문자 폭 w, primary 선택 여부. Primary 인덱스 배열 `[0,1,2,3,5,4,6]`, Secondary 배열 `[0,1,2,6,5,4,3]`. 각 인덱스에 w를 곱하여 SVG 커서 좌표를 출력한다. 좌표 차이는 두 값의 절댓값 차이다.
+
+### One UI/OEM 호환성
+
+| OEM 수정 대상 | 기존 View APK | 기존 Compose APK |
+|---|---|---|
+| Editor 커서 위치 정책 | 영향 가능 | 직접 적용 안 됨 |
+| TextView 커서 Drawable | 영향 가능 | 직접 적용 안 됨 |
+| 공유 Layout 좌표 계산 | 조건부 적용 | 조건부 적용 |
+| 플랫폼 BiDi 처리 | 영향 가능 | 영향 가능 |
+| Compose 커서 선택 정책 | 해당 없음 | APK 업데이트 필요 |
+
+OEM에서 커서 위치 문제를 수정할 때는 **문자 배치 엔진의 오류인지, 편집기가 커서 좌표를 선택하는 정책의 오류인지** 먼저 분리해야 합니다.
+
+공유 플랫폼의 좌표 계산이 정확하더라도 Compose 내부에서 다른 좌표를 선택하면 TextView 수정만으로 해결되지 않습니다.
+
+### 회귀 테스트
+
+| 입력 | 검증 목적 |
+|---|---|
+| `ABC` | 단일 방향 기준값 |
+| `ABCאבג` | LTR → RTL 경계 |
+| `אבגABC` | RTL → LTR 경계 |
+| `ABC123אבג` | 숫자 혼합 |
+| Emoji 포함 문자열 | UTF-16 및 Grapheme 경계 |
+| 강제 줄바꿈 문자열 | 줄 경계와 방향 경계 중첩 |
+
+실제 검증 시 offset, primary/secondary 좌표, 문단 방향, Run 방향, 커서 스크린샷을 함께 기록합니다. 문자열의 모든 UTF-16 offset이 사용자에게 유효한 커서 정지점이라는 가정은 금지합니다.
+
+### 버전 및 공식 출처
+
+| 항목 | 확인 결과 |
+|---|---|
+| Compose `getHorizontalPosition()` | 1.0.0 도입 |
+| View `getSecondaryHorizontal()` | API 1 도입 |
+| View 예제 방향 설정 | API 17 이상 |
+| BOM·AGP·Kotlin·compileSdk | 아래 저장소 설정 참고 |
+| Compose minSdk | 채택 라이브러리 요구사항에 종속 |
+
+2027-01-02에 확인한 Compose UI 릴리스 표에는 2026-12-16 기준 안정판 1.13.1과 알파판 1.14.0-alpha03이 표시됩니다. 두 버전은 이 실험의 실행 기록과 구분합니다.
+
+- [TextLayoutResult](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextLayoutResult)
+- [Android Layout](https://developer.android.com/reference/android/text/Layout)
+- [Compose UI 릴리스 노트](https://developer.android.com/jetpack/androidx/releases/compose-ui)
+
+2027-01-02 · [#59 원고](https://github.com/seungwan-woo/compose-text-lab/issues/59)의 공개 API를 확인했습니다. 저장소 설정은 BOM 2025.12.00, AGP 8.13.2, Kotlin 2.2.21, minSdk 26, compileSdk 36입니다. 문서 상단의 기존 검증 기록은 이 예제에 적용되지 않습니다. 새 예제의 컴파일·에뮬레이터·삼성 단말 검증은 수행하지 않았습니다.

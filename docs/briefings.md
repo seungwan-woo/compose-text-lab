@@ -5,13 +5,13 @@ summary: "저장소에서 확인할 수 있는 기술 문서와 실험 변경을
 category: briefings
 language: ko
 created: "2026-11-29"
-last_verified: "2026-12-31"
+last_verified: "2027-01-02"
 verification:
   source: true
   build: false
   emulator: false
   samsung_device: false
-keywords: ["Justification", "TextAlign.Justify", "양쪽 정렬", "변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
+keywords: ["서브픽셀", "isLinearText", "TextDirection", "LayoutDirection", "getHorizontalPosition", "getSecondaryHorizontal", "Justification", "TextAlign.Justify", "양쪽 정렬", "변경 이력", "Android Text Engineering", "GitHub Actions", "APK", "GitHub Pages", "BaselineShift", "SuperscriptSpan", "SubscriptSpan", "CJK", "금칙", "LineBreakConfig", "Hyphens", "TextOverflow", "말줄임", "Ellipsize", "MiddleEllipsis", "AutoSize", "fillPathForRange", "getSelectionPath", "fontFeatureSettings", "tnum", "pnum", "liga", "wght", "wdth", "가변 폰트"]
 related: ["measurement", "text-input", "oem-compatibility", "rich-text", "selection-toolbar", "multilingual-lines", "effects-motion", "validation", "briefing-publication", "briefing-visuals"]
 ---
 
@@ -91,6 +91,9 @@ related: ["measurement", "text-input", "oem-compatibility", "rich-text", "select
 | [#53](https://github.com/seungwan-woo/compose-text-lab/issues/53) | [OpenType 숫자 폭과 합자](text-performance.md#opentype-숫자-폭과-합자) · [숫자 폭 비교](briefing-visuals.md#lab-text53) | 2026-12-30 오후 · 31일 발췌 이관. View 후반과 전체 원문, 원본 위젯 미확보 |
 | [#51](https://github.com/seungwan-woo/compose-text-lab/issues/51) | [가변 폰트의 굵기와 폭](text-performance.md#가변-폰트의-굵기와-폭) · [폭 계산 실험](briefing-visuals.md#lab-text51) | 2026-12-31 오전 · 비교표, 양쪽 Kotlin 예제, Mermaid와 계산식 발췌. 전체 원문과 위젯 미확보 |
 | [#55](https://github.com/seungwan-woo/compose-text-lab/issues/55) | [줄바꿈 이후의 양쪽 정렬](multilingual-lines.md#줄바꿈-이후의-양쪽-정렬) · [단어 간격과 회귀 검사](briefing-visuals.md#lab-text55) | 2026-12-31 오후 · 공개 기술 원고와 계산 명세 이관. 예제 빌드·단말 미검증 |
+| [#56](https://github.com/seungwan-woo/compose-text-lab/issues/56) | [서브픽셀 이동과 TextMotion](effects-motion.md#서브픽셀-이동과-textmotion) · [#56 실험](briefing-visuals.md#lab-text56) | 2027-01-01 오전 · 비교표, 양쪽 Kotlin, Mermaid 및 실험 명세. 단말 미검증 |
+| [#57](https://github.com/seungwan-woo/compose-text-lab/issues/57) | [배치 방향과 문단 방향](multilingual-lines.md#배치-방향과-문단-방향) · [#57 실험](briefing-visuals.md#lab-text57) | 2027-01-01 오후 · 비교표, 양쪽 Kotlin, Mermaid 및 실험 명세. 단말 미검증 |
+| [#59](https://github.com/seungwan-woo/compose-text-lab/issues/59) | [BiDi 경계의 두 커서 좌표](multilingual-lines.md#bidi-경계의-두-커서-좌표) · [#59 실험](briefing-visuals.md#lab-text59) | 2027-01-02 오전 · 비교표, 양쪽 Kotlin, Mermaid 및 실험 명세. 단말 미검증 |
 
 재구성 도식과 시뮬레이터는 웹 검증 범위에 속합니다. 신규 Kotlin 스니펫의 컴파일, Android 에뮬레이터 실행 및 삼성 단말 검증은 별도로 수행해야 합니다. 기존 APK와 실험 결과는 종전 검증 범위를 유지합니다. [Issue 발행·마감 규칙](briefing-publication.md)
 
